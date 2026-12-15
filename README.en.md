@@ -39,9 +39,12 @@ Portuguese, English, Spanish and French.
 | Item | Minimum | Recommended |
 | --- | --- | --- |
 | System | Windows 10 or 11, 64-bit | Windows 11 |
+| System (Mac) | macOS 12 or later, with Apple silicon (M1 or later) | · |
 | Memory (RAM) | 8 GB | 16 GB |
 | Free disk space | 4 GB | 6 GB or more |
 | Graphics card | Not required | · |
+
+### Windows
 
 IATexto is a portable application: it has no installer and writes nothing
 outside its own folder.
@@ -53,6 +56,22 @@ outside its own folder.
 3. Open **IATexto.exe** in the extracted folder.
 4. If Windows shows “Windows protected your PC”, use *More info* ›
    *Run anyway*, because the application does not have a digital signature yet.
+
+### macOS
+
+1. Download `IATexto-<version>-mac-arm64.zip` from
+   [Releases](https://github.com/yurisos/IATexto/releases) or from
+   [iatexto.com.br](https://iatexto.com.br).
+2. Open the `.zip` and drag **IATexto** to the *Applications* folder.
+3. On first launch, macOS blocks the application, because it does not have
+   an Apple signature yet. Go to *System Settings* › *Privacy & Security* ›
+   *Open Anyway*.
+4. If macOS says the application is damaged, run
+   `xattr -dr com.apple.quarantine /Applications/IATexto.app` in Terminal and
+   open it again.
+
+On macOS, projects, models and preferences are kept in
+`~/Library/Application Support/IATexto`, outside the application.
 
 The Stage 05 language models are downloaded only once, the first time each one
 is run. Details in

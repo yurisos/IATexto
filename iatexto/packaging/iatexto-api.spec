@@ -22,6 +22,7 @@ import importlib.util
 import os
 import re
 import shutil
+import sys
 from pathlib import Path
 from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
 
@@ -230,7 +231,12 @@ a = Analysis(
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
-    runtime_hooks=[os.path.join(SPECPATH, "rthook_torch_externo.py")],
+    # O segundo hook importa o torch: vem depois do que o põe no sys.path.
+    runtime_hooks=[
+        os.path.join(SPECPATH, hook)
+        for hook in ["rthook_torch_externo.py"]
+        + (["rthook_mac_cpu.py"] if sys.platform == "darwin" else [])
+    ],
     excludes=[
         # PyTorch vai em pasta própria (ver o bloco "PyTorch fora do bundle").
         *TORCH_PACOTES,

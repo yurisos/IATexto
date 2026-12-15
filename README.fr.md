@@ -40,9 +40,12 @@ portugais, anglais, espagnol et français.
 | Élément | Minimum | Recommandé |
 | --- | --- | --- |
 | Système | Windows 10 ou 11, 64 bits | Windows 11 |
+| Système (Mac) | macOS 12 ou ultérieur, avec puce Apple (M1 ou ultérieure) | · |
 | Mémoire (RAM) | 8 Go | 16 Go |
 | Espace libre sur le disque | 4 Go | 6 Go ou plus |
 | Carte graphique | Pas nécessaire | · |
+
+### Windows
 
 IATexto est une application portable : elle n’a pas de programme d’installation
 et n’écrit rien en dehors de son propre dossier.
@@ -56,6 +59,23 @@ et n’écrit rien en dehors de son propre dossier.
 4. Si Windows affiche « Windows a protégé votre ordinateur », utilisez
    *Informations complémentaires* › *Exécuter quand même*, car l’application n’a
    pas encore de signature numérique.
+
+### macOS
+
+1. Téléchargez `IATexto-<version>-mac-arm64.zip` depuis les
+   [Releases](https://github.com/yurisos/IATexto/releases) ou depuis
+   [iatexto.com.br](https://iatexto.com.br).
+2. Ouvrez le `.zip` et faites glisser **IATexto** dans le dossier
+   *Applications*.
+3. À la première ouverture, macOS bloque l’application, car elle n’a pas
+   encore de signature Apple. Allez dans *Réglages Système* ›
+   *Confidentialité et sécurité* › *Ouvrir quand même*.
+4. Si macOS indique que l’application est endommagée, exécutez
+   `xattr -dr com.apple.quarantine /Applications/IATexto.app` dans le
+   Terminal et ouvrez-la de nouveau.
+
+Sous macOS, les projets, les modèles et les préférences sont conservés dans
+`~/Library/Application Support/IATexto`, en dehors de l’application.
 
 Les modèles de langue de l’Étape 05 sont téléchargés une seule fois, lors de la
 première exécution avec chacun d’eux. Détails dans
