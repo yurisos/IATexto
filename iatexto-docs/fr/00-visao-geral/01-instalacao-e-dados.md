@@ -10,11 +10,11 @@ keywords: "configuration requise installation windows portable 7z mémoire ram d
 | --- | --- | --- |
 | Système | Windows 10 ou 11, 64 bits | Windows 11 |
 | Mémoire (RAM) | 8 Go | 16 Go |
-| Espace libre sur le disque | 4 Go | 6 Go ou plus |
+| Espace libre sur le disque | 5 Go | 6 Go ou plus |
 | Carte graphique | Pas nécessaire | · |
 | Internet | Pour télécharger l'application et les modèles de langue et, si l'option est activée, pour rechercher de nouvelles versions | · |
 
-L'application occupe environ 1,6 Go après l'extraction. Les modèles SBERT (0,5 à 1,4 Go) et Qwen3-Embedding (environ 1,2 Go) sont téléchargés une seule fois, à la première exécution de l'Étape 05 avec chacun d'eux. LSA et Doc2Vec ne demandent pas de téléchargement.
+L'application occupe environ 1,8 Go après l'extraction. Les modèles SBERT (0,5 à 1,4 Go) et Qwen3-Embedding (environ 1,2 Go) sont téléchargés une seule fois, à la première exécution de l'Étape 05 avec chacun d'eux. LSA et Doc2Vec ne demandent pas de téléchargement.
 
 ## Installation (Windows)
 

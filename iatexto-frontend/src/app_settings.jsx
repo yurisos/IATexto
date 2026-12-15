@@ -648,6 +648,58 @@ function UpdateStatus({ estado, bridge, onInstall, verificar }) {
   return null;
 }
 
+// Última versão anunciada no popup da tela inicial: cada uma aparece uma
+// vez; depois fica o link abaixo da logo.
+const CHAVE_VERSAO_ANUNCIADA = "iatexto.atualizacao.anunciada";
+
+// Popup de versão nova na tela inicial. ``onOpenUpdates`` leva à aba
+// Atualizações, onde o download é acompanhado e instalado.
+export function AvisoDeVersaoNova({ onOpenUpdates }) {
+  const { bridge, estado } = useAtualizacao();
+  const [anunciada, setAnunciada] = useState(() => localStorage.getItem(CHAVE_VERSAO_ANUNCIADA));
+  const versao = versaoParaAvisar(estado);
+  if (!versao || versao === anunciada) return null;
+  const fechar = () => {
+    localStorage.setItem(CHAVE_VERSAO_ANUNCIADA, versao);
+    setAnunciada(versao);
+  };
+  return <PopupDeVersao bridge={bridge} estado={estado} onClose={fechar} onOpenUpdates={onOpenUpdates} />;
+}
+
+// O modal do aviso: versão, notas e a ação da fase. No modo ``link`` o
+// botão abre o site, sem passar pela aba.
+function PopupDeVersao({ bridge, estado, onClose, onOpenUpdates }) {
+  const { t } = useTranslation("app");
+  useLayer(onClose);
+  const { fase, modo, disponivel } = estado;
+  const link = modo === "link";
+  const baixar = () => {
+    onClose();
+    if (fase === "disponivel") bridge.downloadUpdate();
+    if (!link) onOpenUpdates();
+  };
+  let rotulo = t("settings.sections.updates");
+  if (fase === "disponivel") {
+    rotulo = link ? t("settings.updates.openSite") : t("settings.updates.download", { mb: mb(disponivel.bytes) });
+  }
+  return (
+    <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="modal-card" role="dialog" aria-modal="true" aria-labelledby="update-popup-title">
+        <div className="modal-header">
+          <h2 id="update-popup-title" className="modal-title">{t("settings.updates.available", { versao: disponivel.versao })}</h2>
+        </div>
+        <div className="modal-body">
+          <UpdateNotes notas={disponivel.notas} />
+        </div>
+        <div className="modal-actions">
+          <button className="btn ghost" onClick={onClose}>{t("settings.close")}</button>
+          <button className="btn primary" onClick={baixar} autoFocus>{rotulo}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Notas da versão (texto simples do manifesto, no idioma da interface).
 function UpdateNotes({ notas }) {
   const { t } = useTranslation("app");

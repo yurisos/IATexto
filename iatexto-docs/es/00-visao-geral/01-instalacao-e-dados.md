@@ -10,11 +10,11 @@ keywords: "requisitos instalación windows portátil 7z memoria ram disco descar
 | --- | --- | --- |
 | Sistema | Windows 10 u 11, 64 bits | Windows 11 |
 | Memoria (RAM) | 8 GB | 16 GB |
-| Espacio libre en disco | 4 GB | 6 GB o más |
+| Espacio libre en disco | 5 GB | 6 GB o más |
 | Tarjeta de video | No es necesaria | · |
 | Internet | Para descargar la aplicación y los modelos de lenguaje y, si la opción está activada, para buscar nuevas versiones | · |
 
-La aplicación ocupa cerca de 1,6 GB tras la extracción. Los modelos SBERT (0,5 a 1,4 GB) y Qwen3-Embedding (cerca de 1,2 GB) se descargan una sola vez, en la primera ejecución de la Etapa 05 con cada uno. LSA y Doc2Vec no requieren descarga.
+La aplicación ocupa cerca de 1,8 GB tras la extracción. Los modelos SBERT (0,5 a 1,4 GB) y Qwen3-Embedding (cerca de 1,2 GB) se descargan una sola vez, en la primera ejecución de la Etapa 05 con cada uno. LSA y Doc2Vec no requieren descarga.
 
 ## Instalación (Windows)
 

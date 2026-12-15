@@ -417,13 +417,16 @@ function criarAtualizador({ isDev, versaoAtual, idioma, pastaDeLogs, nomeDaAnter
 
   // PowerShell por ``cmd /c start``. Lançado direto pelo Electron ele não
   // serve: destacado (sem console) sai com 0 sem rodar o script; preso ao
-  // app, morre junto quando o app fecha. Caminhos vão entre aspas (o
-  // Windows não aceita aspas em nome de arquivo; "&", "(" e acentos
+  // app, morre junto quando o app fecha. O ``cmd`` não vai destacado: assim
+  // ganha um console oculto, herdado pelo PowerShell e pelo app reaberto
+  // (destacado, o Windows abriria um terminal visível, que ``-WindowStyle
+  // Hidden`` não esconde no Terminal do Windows). Caminhos vão entre aspas
+  // (o Windows não aceita aspas em nome de arquivo; "&", "(" e acentos
   // passam, conferido).
   function lancarNoWindows(argumentos) {
     const powershell = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
     const linha = `/d /s /c "start "" /b ${[powershell, ...argumentos].map((a) => `"${a}"`).join(" ")}"`;
-    spawn(process.env.ComSpec || "cmd.exe", [linha], { detached: true, stdio: "ignore", windowsHide: true, cwd: preparo, windowsVerbatimArguments: true }).unref();
+    spawn(process.env.ComSpec || "cmd.exe", [linha], { stdio: "ignore", windowsHide: true, cwd: preparo, windowsVerbatimArguments: true }).unref();
   }
 
   // No boot, depois de o backend responder. Aberto pela troca: grava a

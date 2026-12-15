@@ -57,6 +57,11 @@ Os corpora que orientaram o desenvolvimento e os testes dos procedimentos de an�
 - **Claiton Padilha** — prestação de serviços de planejamento e implementação da arquitetura do
   aplicativo e assistência na codificação do mecanismo de análise (backend) e da interface gráfica (frontend).
 
+## Identidade visual
+
+- **Edivan Menezes** (designer) — prestação de serviços de criação da marca do
+  IATexto.
+
 ## Software de terceiros
 
 - **IRaMuTeQ** (© Pierre Ratinaud) — uma das referências metodológicas do projeto;

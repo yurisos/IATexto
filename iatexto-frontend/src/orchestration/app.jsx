@@ -49,7 +49,7 @@ import { StepUnit } from "../steps/step2_unit.jsx";
 import { DocsView, docIdForHelp } from "../docs.jsx";
 import { HELP_EVENT, STEP_EVENT } from "../shortcuts.js";
 import { ProjectLogModal, erroNaoVisto, marcarErroVisto } from "../project_log.jsx";
-import { SettingsModal, useAtualizacao, versaoParaAvisar } from "../app_settings.jsx";
+import { AvisoDeVersaoNova, SettingsModal, useAtualizacao, versaoParaAvisar } from "../app_settings.jsx";
 import { RECOLHER, ReabrirColuna, SplitHandle, useRecolher, useSplit } from "../split.jsx";
 import { mensagemDeErro } from "../i18n/errors.js";
 import { idiomaEscolhido, setUiLanguage } from "../i18n/index.js";
@@ -571,11 +571,14 @@ function App() {
           onRefreshBackend={() => refreshProject(activeProject.id)}
         />
       ) : inicio ? (
-        <HomeView
-          onEnter={() => setInicio(false)}
-          onOpenAbout={() => setSettingsOpen("about")}
-          onOpenUpdates={() => setSettingsOpen("updates")}
-        />
+        <>
+          <HomeView
+            onEnter={() => setInicio(false)}
+            onOpenAbout={() => setSettingsOpen("about")}
+            onOpenUpdates={() => setSettingsOpen("updates")}
+          />
+          {!settingsOpen && <AvisoDeVersaoNova onOpenUpdates={() => setSettingsOpen("updates")} />}
+        </>
       ) : (
         <ProjectsView
           projects={projects}
@@ -713,7 +716,7 @@ const HOME_DICA_MS = 2000;
 // na lista grava o idioma em uso como escolha.
 // A marca é o
 // ``BrandMark`` na versão com luz, a de abertura do app. Com versão nova
-// (atualizador), um link abaixo da linha da versão leva à aba
+// (atualizador), um botão abaixo da linha da versão leva à aba
 // Atualizações, onde ficam as notas e o download.
 function HomeView({ onEnter, onOpenAbout, onOpenUpdates }) {
   const { t, i18n } = useTranslation("app");
@@ -794,8 +797,8 @@ function HomeView({ onEnter, onOpenAbout, onOpenUpdates }) {
           </button>
         </div>
         {novaVersao && (
-          <button type="button" className="home-more home-update" onClick={onOpenUpdates} title={novaVersao}>
-            {t("projectList.updateAvailable")}
+          <button type="button" className="home-more home-update" onClick={onOpenUpdates}>
+            {t("projectList.updateAvailable")} · {novaVersao}
           </button>
         )}
       </div>

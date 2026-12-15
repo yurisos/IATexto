@@ -10,11 +10,11 @@ keywords: "requirements installation windows portable 7z memory ram disk downloa
 | --- | --- | --- |
 | System | Windows 10 or 11, 64-bit | Windows 11 |
 | Memory (RAM) | 8 GB | 16 GB |
-| Free disk space | 4 GB | 6 GB or more |
+| Free disk space | 5 GB | 6 GB or more |
 | Graphics card | Not required | · |
 | Internet | To download the app and the language models and, if the option is on, to check for new versions | · |
 
-The app takes up about 1.6 GB after extraction. The SBERT models (0.5 to 1.4 GB) and Qwen3-Embedding (about 1.2 GB) are downloaded only once, on the first run of Step 05 with each one. LSA and Doc2Vec require no download.
+The app takes up about 1.8 GB after extraction. The SBERT models (0.5 to 1.4 GB) and Qwen3-Embedding (about 1.2 GB) are downloaded only once, on the first run of Step 05 with each one. LSA and Doc2Vec require no download.
 
 ## Installation (Windows)
 
