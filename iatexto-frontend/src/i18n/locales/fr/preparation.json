@@ -1,0 +1,606 @@
+{
+  "preview": {
+    "title": "Aperçu",
+    "original": "Original"
+  },
+  "toggle": {
+    "on": "activée",
+    "off": "désactivée"
+  },
+  "corpus": {
+    "kicker": "Étape 01 · Base de données",
+    "hdr": {
+      "texts_one": "<b>{{n}}</b> texte",
+      "texts_other": "<b>{{n}}</b> textes",
+      "variables_one": "<b>{{n}}</b> variable",
+      "variables_other": "<b>{{n}}</b> variables",
+      "emptyRows_one": "<b>{{n}}</b> ligne sans texte",
+      "emptyRows_other": "<b>{{n}}</b> lignes sans texte",
+      "emptyCells_one": "<b>{{n}}</b> cellule sans texte",
+      "emptyCells_other": "<b>{{n}}</b> cellules sans texte",
+      "textsTip": "Textes du corpus : une cellule de texte remplie chacun",
+      "variablesTip": "Variables de contexte qui accompagnent les textes",
+      "emptyRowsTip": "Lignes écartées au chargement parce que la colonne de texte était vide",
+      "emptyCellsTip": "Cellules de texte vides. La ligne n'est retirée que lorsqu'aucune colonne de texte n'est remplie · {{detail}}"
+    },
+    "noFileLoaded": "aucun fichier chargé",
+    "multiFilesTitle": "Plusieurs fichiers sélectionnés",
+    "multiFilesMessage": "Cette version accepte un fichier par envoi. Seul « {{name}} » sera envoyé.",
+    "variablesTitle": "Variables identifiées",
+    "colVariable": "Variable",
+    "typeHelp": {
+      "title": "Type",
+      "what": "Rôle de la variable dans l'analyse.\nCatégorielle : entre dans les calculs du khi-deux (χ²) et dans l'analyse des correspondances (AC).\nDescriptive : accompagne le document à la lecture, dans le filtre et à l'exportation, mais n'a pas d'effet sur l'analyse.\nTemporelle : active la série temporelle.\nLinguistique : indique la langue de chaque texte et active le mode multilingue.\nThème : ses valeurs peuvent servir à regrouper des documents en thèmes prédéfinis.\nTexte : définit une colonne de texte à inclure dans le corpus. S'il y en a plusieurs, chaque cellule remplie devient un texte, avec les variables de la ligne et une variable binaire qui indique la colonne d'origine."
+    },
+    "varTypes": {
+      "categorical": "catégorielle",
+      "descriptive": "descriptive",
+      "temporal": "temporelle",
+      "linguistic": "linguistique",
+      "topic": "thème",
+      "text": "texte",
+      "excluded": "exclue"
+    },
+    "tooManyModalities_one": "{{count}} valeur · vérifiez qu'elle est catégorielle",
+    "tooManyModalities_other": "{{count}} valeurs · elle est peut-être descriptive",
+    "dateFormat": {
+      "recognized": "{{formato}} · {{lidos}} lues sur {{total}}",
+      "ambiguous": "jour et mois ambigus · peut être {{alternativa}}",
+      "noYear": "sans année · suppose une seule année",
+      "unread": "non lues : {{exemplos}}",
+      "none": "aucun format de date reconnu · ex. : {{exemplos}}"
+    },
+    "uploading": "Envoi · {{pct}} %",
+    "reload": "Recharger",
+    "reloadHint": "Recharger depuis le disque · {{path}}",
+    "reloadPick": "Choisir à nouveau le fichier",
+    "reloadTitle": "Recharger le fichier ?",
+    "reloadMessage": "{{name}} sera relu depuis le disque. Les étapes déjà exécutées seront abandonnées.",
+    "reloadMissingTitle": "Fichier introuvable",
+    "reloadMissing": "Impossible de lire {{path}}. Choisissez à nouveau le fichier.",
+    "remove": "Retirer le fichier",
+    "removeTitle": "Retirer le fichier ?",
+    "removeMessage": "{{name}} quitte le projet, avec les variables identifiées.",
+    "removeMessageRan": "{{name}} quitte le projet, avec les variables identifiées. Les étapes déjà exécutées seront abandonnées.",
+    "removeFailedTitle": "Impossible de retirer le fichier",
+    "lastTextSource": "Seule colonne de texte : marquez-en une autre comme texte avant de modifier ici",
+    "codeSource": "Code -* du fichier : entre dans le corpus comme texte ou reste en dehors",
+    "noCode": "Sans code",
+    "dropzoneHint": "Cliquez ou faites glisser un fichier",
+    "fileHelp": {
+      "title": "Fichier",
+      "what": "Formats acceptés : TXT, DOCX, JSON, CSV et XLSX, ainsi que le corpus au format Alceste/IRaMuTeQ. Les feuilles de calcul (CSV, XLSX, JSON) ouvrent le tableau des variables à côté, une ligne par colonne."
+    },
+    "fileTexts_one": "{{n}} texte",
+    "fileTexts_other": "{{n}} textes",
+    "summaryTitle": "Résumé du corpus",
+    "kv": {
+      "documents": "fichiers",
+      "detectedTexts": "textes détectés",
+      "textSources_one": "source de texte",
+      "textSources_other": "sources de texte",
+      "rowsWithoutText": "lignes sans texte",
+      "cellsWithoutText": "cellules sans texte",
+      "variables": "variables",
+      "categorical": "catégorielles",
+      "descriptive": "descriptives",
+      "temporal": "temporelles",
+      "linguistic": "linguistiques",
+      "topics": "thèmes"
+    },
+    "about": "Charge la base de données et sépare la colonne de texte des variables de contexte. La colonne de texte est la variable marquée comme « texte » ou, sans marquage, la colonne <c>IATexto</c>. Le type de chaque variable définit son rôle dans les étapes suivantes."
+  },
+  "unit": {
+    "kicker": "Étape 02 · Préparation du texte",
+    "hdr": {
+      "documents": "<b>{{docs}}</b> documents issus de {{texts}} textes",
+      "noSeg": "<b>{{texts}}</b> textes · sans segmentation",
+      "excluded_one": "<b>{{n}}</b> extrait exclu",
+      "excluded_other": "<b>{{n}}</b> extraits exclus",
+      "documentsTip": "Unités d'analyse générées par la segmentation",
+      "excludedTip": "Phrases trop courtes ou trop longues et extraits sans contenu"
+    },
+    "langUndefined": "(non définie)",
+    "uploadFirst": "Chargez le corpus à l'Étape 01 pour le visualiser.",
+    "segmented": "Segmenté",
+    "segmentCount_one": "{{count}} document",
+    "segmentCount_other": "{{count}} documents",
+    "noSegments": "Aucun document généré.",
+    "preview": {
+      "marks": {
+        "short": "Phrase en dessous du minimum · exclue",
+        "long": "Phrase au-dessus du maximum · exclue",
+        "noContent": "Sans contenu après le nettoyage · exclu",
+        "merged": "Phrase courte · fusionnée avec la voisine",
+        "cut": "Coupure de la phrase longue"
+      },
+      "cleaned": {
+        "link": "Lien · retiré au nettoyage",
+        "hashtag": "#hashtag · retiré au nettoyage",
+        "mention": "@mention ou e-mail · retiré au nettoyage",
+        "emoji": "Emoji · retiré au nettoyage",
+        "underline": "Tiret bas · devient une espace au nettoyage"
+      }
+    },
+    "general": "Général",
+    "cleaning": "Nettoyage",
+    "removalOf": {
+      "label": "Retrait de",
+      "what": "Définit ce qui est retiré du texte avant toute étape ultérieure. Un texte qui reste vide après le nettoyage n'est pas traité comme document."
+    },
+    "removals": {
+      "underlines": "tirets bas",
+      "links": "liens",
+      "hashtags": "#hashtags",
+      "references": "@mentions"
+    },
+    "emojis": {
+      "label": "Emojis",
+      "what": "S'ils sont conservés, les emojis font partie du vocabulaire du corpus et sont pris en compte dans l'analyse 😁 Les modèles neuronaux pré-entraînés ne reconnaissent pas toujours tous les emojis : l'Étape 05 le signale.",
+      "onLabel": "conservés",
+      "offLabel": "retirés"
+    },
+    "langField": {
+      "label": "Langue du corpus",
+      "what": "Définit la langue utilisée pour la reconnaissance des phrases, le retrait des mots vides (stopwords), la lemmatisation et la racinisation. Dans un corpus multilingue, la langue de chaque texte provient de la variable linguistique définie à l'Étape 01."
+    },
+    "multilingual": "multilingue",
+    "multilingualColumn": "Multilingue · colonne <c>{{name}}</c>",
+    "sourcesNone": "aucune source de mots vides",
+    "sourcesCount_one": "{{count}} source de mots vides",
+    "sourcesCount_other": "{{count}} sources de mots vides",
+    "segmentation": "Segmentation",
+    "lineBreak": {
+      "label": "Saut de ligne",
+      "what": "Définit comment le saut de ligne est traité avant la reconnaissance des phrases.\nIgnorer : le saut devient une espace.\nFin de phrase : chaque ligne termine une phrase et la fenêtre peut réunir des lignes voisines.\nFin de paragraphe : aucune fenêtre ne traverse la ligne ; sans fenêtre, chaque paragraphe est un document.",
+      "ignore": "Ignorer",
+      "sentence": "Fin de phrase",
+      "paragraph": "Fin de paragraphe"
+    },
+    "applyWindow": {
+      "label": "Fenêtre glissante",
+      "what": "Reconnaît les phrases et regroupe des extraits consécutifs en documents, de taille plus régulière que ne le sont habituellement les paragraphes ou les textes entiers. Si elle est désactivée, le document est le paragraphe ou le texte entier, selon l'option de saut de ligne des paramètres avancés de cette étape."
+    },
+    "windowSize": {
+      "label": "Phrases par fenêtre",
+      "what": "Définit combien de phrases consécutives forment un document. Les fenêtres courtes tendent à produire des thèmes plus spécifiques ; les fenêtres longues rapprochent le document du paragraphe. Avec l'ajustement de taille, chaque morceau coupé compte comme une phrase et chaque phrase courte fusionnée compte comme une partie de la phrase qui l'a reçue."
+    },
+    "windowStep": {
+      "label": "Pas",
+      "what": "Définit de combien de phrases la fenêtre avance d'un document au suivant. Un pas inférieur à la fenêtre crée un chevauchement : des documents consécutifs partagent des phrases. Un pas égal à la fenêtre supprime le chevauchement.",
+      "noOverlap": "sans chevauchement",
+      "overlap_one": "chevauchement de {{count}} phrase",
+      "overlap_other": "chevauchement de {{count}} phrases"
+    },
+    "adjust": {
+      "range": "Plage de taille (occurrences)",
+      "what": "Définit les paramètres de la plage de taille des phrases, en nombre d'occurrences, y compris les mots du texte que l'Étape 03 retire du vocabulaire valide. La cible est la taille visée lorsqu'une phrase longue est coupée.\nCourtes (en dessous du minimum) : fusionner avec la précédente, exclure ou conserver.\nLongues (au-dessus du maximum) : couper près de la cible (sur ; : , ou une espace), exclure ou conserver.\nUne phrase longue exclue est traitée comme une frontière et la fenêtre ne réunit pas ce qui la précède et ce qui la suit. Une phrase courte exclue sort seulement du texte.",
+      "shortLabel": "Phrases courtes",
+      "shortWhat": "Définit que faire de la phrase en dessous du minimum : la fusionner avec la précédente (ou avec la suivante, au début du texte), l'exclure de l'analyse ou la conserver telle quelle.",
+      "longLabel": "Phrases longues",
+      "longWhat": "Définit que faire de la phrase au-dessus du maximum : la couper près de la cible, l'exclure de l'analyse ou la conserver telle quelle.",
+      "merge": "Fusionner",
+      "split": "Couper",
+      "exclude": "Exclure",
+      "keep": "Conserver",
+      "min": "min",
+      "max": "max",
+      "target": "cible",
+      "errDouble": "Pour couper, le maximum ({{max}}) doit être au moins le double du minimum ({{min}}).",
+      "errTarget": "La cible ({{alvo}}) doit se situer entre le minimum ({{min}}) et le maximum ({{max}}).",
+      "errOrder": "Le minimum ({{min}}) ne peut pas dépasser le maximum ({{max}})."
+    },
+    "tabs": {
+      "sizes": "Distribution",
+      "sizesUnavailable": "Disponible après l'exécution de l'étape."
+    },
+    "hist": {
+      "title": "Taille en occurrences",
+      "what": "Distribution de la taille, en occurrences, des phrases ou des documents de la dernière exécution de l'étape.\nPhrases : les barres pleines sont les phrases après l'ajustement, et le contour, les phrases originales. La partie de chaque barre qui reste en dehors apparaît dans la couleur du traitement (bleu-vert fusionne, carmin coupe, hachuré exclut).\nDocuments : le résultat de la segmentation.",
+      "sentences": "Phrases",
+      "documents": "Documents",
+      "stale": "obsolète · exécutez l'étape",
+      "outline": "avant l'ajustement",
+      "xSentences": "occurrences par phrase",
+      "xDocuments": "occurrences par document",
+      "sentencesCount_one": "<b>{{n}}</b> phrase",
+      "sentencesCount_other": "<b>{{n}}</b> phrases",
+      "below": "<b>{{n}}</b> en dessous du min",
+      "above": "<b>{{n}}</b> au-dessus du max",
+      "excluded_one": "<b>{{n}}</b> exclue · {{pct}} des occurrences",
+      "excluded_other": "<b>{{n}}</b> exclues · {{pct}} des occurrences",
+      "documentsCount_one": "<b>{{n}}</b> document · médiane {{median}}",
+      "documentsCount_other": "<b>{{n}}</b> documents · médiane {{median}}",
+      "noSentences": "Exécutez l'étape avec la fenêtre glissante activée pour voir les phrases."
+    },
+    "summaryTitle": "Résumé de la préparation",
+    "kv": {
+      "texts": "textes",
+      "cleaned": "retirés au nettoyage",
+      "cleanedItems": {
+        "links": "liens",
+        "hashtags": "#hashtags",
+        "references": "@mentions",
+        "emails": "e-mails",
+        "emojis": "emojis"
+      },
+      "sentences": "phrases",
+      "shortCount": "courtes",
+      "longCount": "longues",
+      "excludedCount": "exclues",
+      "noContent": "sans contenu",
+      "occPerDoc": "occurrences par document",
+      "docRangeValue": "{{min}} à {{max}}",
+      "kvRange": "intervalle",
+      "kvMedian": "médiane",
+      "kvMean": "moyenne",
+      "segments": "documents",
+      "docsPerText": "documents par texte",
+      "unit": "unité",
+      "windowSize": "taille",
+      "windowSizeValue_one": "{{count}} phrase",
+      "windowSizeValue_other": "{{count}} phrases",
+      "windowStep": "pas",
+      "language": "langue"
+    },
+    "unitValues": {
+      "paragraphWindow": "paragraphe + fenêtre",
+      "window": "fenêtre",
+      "paragraph": "paragraphe",
+      "wholeText": "texte entier"
+    },
+    "about": "Définit la langue du corpus, ce qui est retiré du texte au nettoyage et comment les textes sont divisés en documents. Le nettoyage intervient dans la segmentation, dans la composition du vocabulaire et dans toutes les approches de représentation sémantique. La division combine le saut de ligne, la fenêtre glissante et l'ajustement de taille des phrases. L'aperçu montre l'effet sur un texte du corpus avant de traiter l'ensemble du matériau.",
+    "excludedModal": {
+      "title_one": "{{count}} extrait exclu",
+      "title_other": "{{count}} extraits exclus",
+      "stale": "obsolète · exécutez l'étape",
+      "all": "tous",
+      "reasons": {
+        "short": "courtes",
+        "long": "longues",
+        "noContent": "sans contenu"
+      },
+      "reason": {
+        "short": "courte",
+        "long": "longue",
+        "noContent": "sans contenu"
+      },
+      "colText": "Texte",
+      "colPassage": "Extrait",
+      "colReason": "Motif",
+      "colOccurrences": "Occ.",
+      "rowTitle": "Voir le texte {{n}} dans l'aperçu",
+      "empty": "Aucun extrait exclu lors de la dernière exécution.",
+      "openTitle": "Voir les extraits exclus"
+    }
+  },
+  "preproc": {
+    "lexicalNormLabel": "Dictionnaire du projet",
+    "lexicalNormWhat": "Le terme final de chaque mot est ce qui reste après la normalisation lexicale (lemmatisation et/ou racinisation). On précise ici les termes de formes spécifiques et, dans un corpus multilingue, on résout les divergences de normalisation entre langues. Sans lemmatisation ni racinisation, le dictionnaire définit les règles de normalisation lexicale.",
+    "tiesRecalculating": "Recalcul pour la configuration actuelle…",
+    "tiesNone": "aucune divergence entre {{langs}} dans cette configuration",
+    "tiesRecalculatingNote": "recalcul des divergences pour la configuration actuelle…",
+    "stemNoLanguageChosen": "sans langue choisie, la racinisation n'a pas d'effet",
+    "stemNoCorpusLang": "définissez la langue du corpus pour utiliser Snowball",
+    "kicker": "Étape 03 · Prétraitement lexical",
+    "hdr": {
+      "valid": "<b>{{n}}</b> documents valides",
+      "validNoSeg": "<b>{{n}}</b> textes valides",
+      "empty_one": "<b>{{n}}</b> vide",
+      "empty_other": "<b>{{n}}</b> vides",
+      "lang": "langue <b>{{lang}}</b>",
+      "validTip": "Documents avec au moins un terme du vocabulaire : ils passent à l'analyse",
+      "validPendingTip": "Le nombre de documents sans vocabulaire valide est indiqué lors de l'exécution de l'Étape 04",
+      "emptyTip": "Documents restés sans aucun terme valide, qui sortent de l'analyse",
+      "langTip": "Langue des mots vides, de la lemmatisation et de la racinisation"
+    },
+    "lowercase": {
+      "label": "Casse",
+      "what": "Passe le texte en minuscules : « Démocratie » et « démocratie » comptent comme le même mot. Si la casse est conservée, la normalisation lexicale rend le terme avec la casse de la forme originale.",
+      "offLabel": "casse conservée",
+      "onLabel": "en minuscules"
+    },
+    "stripDiacritics": {
+      "label": "Diacritiques",
+      "what": "Retire les accents et autres signes diacritiques, comme le tilde et la cédille : « leçon » devient « lecon ». Réunit des graphies incohérentes dans des corpus mal relus, mais, dans un texte relu, uniformise des distinctions réelles : « a » avec « à ».",
+      "offLabel": "conservés",
+      "onLabel": "retirés"
+    },
+    "lemmatize": {
+      "label": "Lemmatisation",
+      "what": "Réduit chaque mot à la forme canonique du dictionnaire : « votèrent », « votant » et « vota » deviennent « voter ». Avec un vocabulaire moins hétérogène, les thèmes peuvent être plus cohérents.",
+      "offLabel": "formes originales"
+    },
+    "multilingualWaitSeg": "multilingue : exécutez l'Étape 02 pour savoir quelles langues contient le corpus",
+    "noLangDefined": "désactivée : définissez une langue à l'Étape 02",
+    "noLemmaDict": "désactivée : il n'y a pas de dictionnaire de lemmes pour {{langs}}",
+    "stemAlternative": " · la racinisation à côté est l'alternative disponible",
+    "lemmaSourceNoCover": "désactivée : {{source}} ne couvre pas {{langs}} · choisissez {{alternatives}}",
+    "otherSource": "une autre source",
+    "orSeparator": " ou ",
+    "partialLemma": "sans dictionnaire pour {{langs}} · ces langues restent sous leurs formes originales",
+    "stemmingField": {
+      "label": "Racinisation",
+      "what": "Réduit chaque mot à sa racine, en coupant les terminaisons par des règles fixes : « démocratie » et « démocratique » deviennent « démocrat ». Regroupe plus de mots que la lemmatisation, mais peut produire des termes illisibles ou réunir des occurrences de sens très différents."
+    },
+    "multilingualWaitSegShort": "multilingue : exécutez la segmentation à l'Étape 02 pour les langues du corpus ; en attendant, choisissez la langue de Snowball",
+    "noStemmer": "désactivée : Snowball n'a pas de raciniseur pour {{langs}}",
+    "tiesChipTitle": "Choisir, forme par forme, que faire des divergences entre langues",
+    "tiesChip": "✎ divergences ({{n}})",
+    "tiesUnified_one": "<b>{{count}}</b> unifiée · les autres restent non réduites",
+    "tiesUnified_other": "<b>{{count}}</b> unifiées · les autres restent non réduites",
+    "tiesDeltaCreated_one": "les corrections ont créé <b>{{count}}</b> divergence",
+    "tiesDeltaCreated_other": "les corrections ont créé <b>{{count}}</b> divergences",
+    "tiesDeltaResolved_one": "les corrections ont résolu <b>{{count}}</b> divergence",
+    "tiesDeltaResolved_other": "les corrections ont résolu <b>{{count}}</b> divergences",
+    "stopwordsField": {
+      "what": "Écarte les mots sans signification pertinente pour l'analyse. Conservés, ces mots dominent les comptes et peuvent produire des thèmes peu cohérents.",
+      "onLabel": "retirés",
+      "offLabel": "conservés",
+      "label": "Mots vides"
+    },
+    "swMultilingualWait": "Multilingue : les langues apparaissent ici après la segmentation de l'Étape 02",
+    "swNoLang": "Langue non définie : retire seulement les mots des listes du projet",
+    "swMultilingualInfo": "multilingue · <b>{{langs}}</b>",
+    "swSources": {
+      "label": "Sources",
+      "what": "Définit la source d'où provient la liste de mots vides de la langue. Les sources diffèrent par leur contenu ; en cochant plusieurs, les listes sont réunies et la couverture augmente."
+    },
+    "swNoSourceForLang": "aucune n'a de liste pour {{langs}} · cochez une autre source ou utilisez seulement les listes du projet",
+    "swPartial": "sans liste pour {{langs}} · dans ces langues seules les listes du projet s'appliquent",
+    "swNoSourcesCustomOnly": "aucune source · seules les listes du projet s'appliquent",
+    "swNoSourcesNothing": "aucune source et aucune liste du projet · rien ne sera retiré",
+    "customStopwords": {
+      "label": "Listes du projet",
+      "what": "Précise des termes à écarter en plus de la liste de la langue. Avec la lemmatisation activée, inclure un lemme retire toutes ses formes associées : « école » retire aussi « écoles ».",
+      "placeholder": "ex. : m, p, ibid (séparez par des virgules)"
+    },
+    "keepwords": {
+      "label": "Mots à conserver",
+      "what": "Précise des mots qui doivent rester dans le vocabulaire, même s'ils figurent dans une liste de mots vides. Chaque mot ne conserve que la forme écrite, même s'il est un lemme : « être » ne ramène ni « est » ni « fut ».",
+      "placeholder": "ex. : cent, groupe, vérité (séparez par des virgules)"
+    },
+    "customWords": {
+      "title": "Listes personnalisées",
+      "tab": {
+        "stop": "Filtrer",
+        "keep": "Ne pas filtrer"
+      },
+      "button": {
+        "stop": "filtrer",
+        "keep": "ne pas filtrer"
+      },
+      "fieldWhat": "Deux listes personnalisées, en plus de la liste de la langue. Dans « filtrer », on précise les mots à écarter : avec la lemmatisation active, inclure un lemme retire toutes ses formes associées. Dans « ne pas filtrer », on inclut les mots qui restent dans le vocabulaire, toujours sous leur forme originale.",
+      "editTitle": {
+        "stop": "Ouvrir la liste des mots à filtrer",
+        "keep": "Ouvrir la liste des mots à conserver"
+      },
+      "none": {
+        "stop": "Aucun mot à filtrer",
+        "keep": "Aucun mot à conserver"
+      },
+      "add": "ajouter",
+      "search": "rechercher dans la liste",
+      "clear": "effacer la liste",
+      "clearConfirmTitle": "Effacer la liste ?",
+      "clearConfirmMessage": {
+        "stop_one": "Le mot à filtrer sort de la liste.",
+        "stop_other": "Les {{count}} mots à filtrer sortent de la liste.",
+        "keep_one": "Le mot à conserver sort de la liste.",
+        "keep_other": "Les {{count}} mots à conserver sortent de la liste."
+      },
+      "inBothTitle": "Figure dans les deux listes · cette forme reste, le reste du groupe sort",
+      "removeTitle": "Retirer de la liste",
+      "emptySearch": "Aucun mot avec « {{query}} »",
+      "listName": {
+        "stop": "Mots à filtrer",
+        "keep": "Mots à conserver"
+      },
+      "import": {
+        "stop": "Importer des mots à filtrer (.txt, un par ligne, ou .csv, première colonne)",
+        "keep": "Importer des mots à conserver (.txt, un par ligne, ou .csv, première colonne)"
+      },
+      "imported_one": "{{count}} mot ajouté",
+      "imported_other": "{{count}} mots ajoutés",
+      "importedRepeated_one": "{{count}} était déjà dans la liste",
+      "importedRepeated_other": "{{count}} étaient déjà dans la liste",
+      "importFailed": "Impossible d'importer",
+      "importEmpty": "Le fichier ne contient pas de mots.",
+      "csvHeader": "mot",
+      "footer": "Chaque modification est enregistrée immédiatement · séparez par des virgules ou collez une colonne"
+    },
+    "termCount_one": "{{count}} terme",
+    "termCount_other": "{{count}} termes",
+    "entryCount_one": "{{count}} entrée",
+    "entryCount_other": "{{count}} entrées",
+    "close": "fermer",
+    "minFreq": {
+      "label": "Fréquence minimale",
+      "what": "Écarte les termes présents dans moins de documents que le nombre défini."
+    },
+    "maxFeatures": {
+      "label": "Taille maximale du vocabulaire",
+      "what": "Définit le nombre maximal de termes distincts dans le vocabulaire, en ne gardant que les plus fréquents. Zéro désactive la limite."
+    },
+    "maxDf": {
+      "label": "Fréquence maximale",
+      "what": "Écarte les termes présents dans plus que cette proportion des documents. 1,00 garde tout."
+    },
+    "onlyValidDocuments": {
+      "label": "Seulement les documents avec un vocabulaire valide",
+      "what": "Exclut de l'analyse les documents qui restent sans aucun terme du vocabulaire retenu.",
+      "sbertOnly": "désactivable seulement avec l'approche SBERT"
+    },
+    "ngrams": {
+      "label": "N-grammes",
+      "what": "Plage de taille des termes, en mots voisins : 1 à 1 ne compte que les mots isolés · 1 à 2 compte les mots et les paires · 2 à 2 ne compte que les paires de mots.",
+      "from": "de {{v}}",
+      "to": "à {{v}}"
+    },
+    "tfidfNorm": {
+      "what": "Met le vecteur de chaque document sur une échelle commune après le calcul du TF-IDF. Sans normalisation, les documents longs peuvent fausser les comparaisons.",
+      "l2Default": "L2 (par défaut)",
+      "none": "Aucune",
+      "label": "Normalisation"
+    },
+    "useIdf": {
+      "label": "Pondérer par la rareté",
+      "what": "Donne plus de poids aux termes présents dans peu de documents et moins de poids à ceux présents dans beaucoup (IDF)."
+    },
+    "smoothIdf": {
+      "label": "Lissage",
+      "what": "Évite la division par zéro dans le calcul de la rareté."
+    },
+    "sublinearTf": {
+      "label": "TF sous-linéaire (log)",
+      "what": "Applique un logarithme à la fréquence : la dixième occurrence pèse beaucoup moins que la deuxième."
+    },
+    "summaryTitle": "Résumé du prétraitement",
+    "kv": {
+      "case": "casse",
+      "lower": "minuscule",
+      "original": "originale",
+      "diacritics": "diacritiques",
+      "removed": "retirés",
+      "preserved": "conservés",
+      "lemmatization": "lemmatisation",
+      "stemming": "racinisation",
+      "lemmaDict": "dictionnaire du projet",
+      "active": "active",
+      "removals": "retraits",
+      "numbers": "nombres",
+      "stopwords": "retirés",
+      "stopwordLists": "listes",
+      "minFreq": "fréq. minimale",
+      "keepwords": "conservés",
+      "maxFreq": "fréq. maximale",
+      "vocabMax": "vocab. maximal",
+      "tfidfNorm": "norme",
+      "tfidfIdf": "idf",
+      "tfidfSmooth": "idf lissé",
+      "tfidfSublinear": "tf sous-linéaire",
+      "ngrams": "n-grammes",
+      "noCap": "sans limite",
+      "onlyValidDocuments": "vocab. valide seul.",
+      "activeM": "actif",
+      "inactive": "désactivé"
+    },
+    "docCount_one": "{{count}} doc",
+    "docCount_other": "{{count}} docs",
+    "about": "Définit le vocabulaire du corpus et la façon dont les mots sont comptés dans la représentation lexicale. L'aperçu montre l'effet des réglages sur un document du corpus avant de traiter l'ensemble du matériau.",
+    "cutReasons": {
+      "stopword": "mot vide",
+      "number": "nombre retiré",
+      "link": "adresse de site retirée",
+      "hashtag": "hashtag retiré à l'Étape 02",
+      "mention": "@mention retirée",
+      "emoji": "emoji retiré",
+      "empty": "il ne reste rien du mot après le prétraitement"
+    },
+    "removedInStep02": "{{reason}} au nettoyage de l'Étape 02",
+    "numbers": {
+      "label": "Nombres",
+      "what": "Retirés : seul le nombre isolé sort (2024, 10, 1er). Un chiffre collé à une lettre reste dans le terme (covid19, mp3, g20).",
+      "onLabel": "retirés",
+      "offLabel": "conservés"
+    },
+    "removedTitle": "{{reason}}",
+    "becomesTitle": "{{form}}",
+    "legendStruck": "barré",
+    "legendRemoved": "= retiré",
+    "legendUnderlined": "souligné",
+    "legendChanged": "= change de forme",
+    "processed": "Traité",
+    "keptTitle": "mots de l'extrait qui restent après le prétraitement",
+    "keptStats": "{{kept}}/{{total}} mots · {{pct}} %",
+    "calculating": "calcul…",
+    "formTag": {
+      "stopwordTitle": "Le mot « {{word}} » apparaît aussi dans le texte, mais il est retiré comme mot vide. Cette ligne ne réunit que les formes que la normalisation réduit à « {{word}} »",
+      "reducesTitle": "Le mot « {{word}} » apparaît aussi dans le texte, mais la normalisation le réduit à « {{target}} ». Cette ligne ne réunit que les formes qui s'arrêtent à « {{word}} ». Pour unir les deux, corrigez « {{word}} » en « {{target}} » dans le dictionnaire de l'Étape 03"
+    },
+    "sections": {
+      "cleaning": "Nettoyage du corpus",
+      "orthographic": "Normalisation de la graphie",
+      "lexical": "Normalisation lexicale",
+      "vocabFilters": "Filtres du vocabulaire",
+      "vocabSize": "Taille du vocabulaire",
+      "vectorization": "Matrice des termes"
+    }
+  },
+  "lexical": {
+    "kicker": "Étape 04 · Statistiques lexicales",
+    "hdr": {
+      "terms": "<b>{{retained}}</b>/{{original}} · <b>{{pct}} %</b> termes retenus",
+      "occurrences": "<b>{{pct}} %</b> des occurrences",
+      "termsTip": "Termes retenus dans le vocabulaire de l'analyse, par rapport au total des termes distincts du corpus prétraité",
+      "occurrencesTip": "Pourcentage des occurrences du corpus couvert par les termes retenus"
+    },
+    "noPageData": "Aucune donnée pour cette page.",
+    "tokenLangTitle": "Terme produit à partir des textes en {{langs}}",
+    "colFTitle": "F : occurrences du terme dans le corpus",
+    "colNTitle": "N : documents qui contiennent le terme dans le corpus",
+    "colTfidfTitle": "TF-IDF : moyenne du TF-IDF du terme dans tous les documents du corpus, divisée par la plus grande moyenne du vocabulaire",
+    "colOriginalForms": "Formes originales",
+    "moreForms_one": "Encore {{count}} forme non affichée (sur {{total}} au total)",
+    "moreForms_other": "Encore {{count}} formes non affichées (sur {{total}} au total)",
+    "emojiCopy": "cliquez pour copier et coller dans le dictionnaire de normalisation lexicale de l'Étape 03",
+    "emojiCopied": "copié",
+    "searchWord": "rechercher un terme…",
+    "noWordMatch": "Aucun terme ne contient « {{query}} ».",
+    "emptyVocab": "Vocabulaire vide.",
+    "loadingVocab": "Chargement du vocabulaire…",
+    "searchStopword": "rechercher une forme…",
+    "noStopwordMatch": "Aucune forme ne contient « {{query}} ».",
+    "noStopwords": "Aucun mot vide reconnu.",
+    "colStopword": "Forme",
+    "colFDiscardedTitle": "F : occurrences écartées du corpus",
+    "corpusVocabTitle": "Vocabulaire du corpus",
+    "uploadFirst": "Chargez le corpus à l'<b>Étape 01</b> avant de voir les statistiques lexicales.",
+    "computing": "Calcul des statistiques lexicales…",
+    "runHint": "Cliquez sur <b>Exécuter</b> pour calculer les statistiques lexicales.",
+    "recognizedStopwords": "Vocabulaire retiré",
+    "preprocFirst": "Exécutez le prétraitement (<b>Étape 03</b>) pour voir le vocabulaire retiré.",
+    "marks": {
+      "markStop": "Marquer comme mot vide · tout le groupe sort",
+      "markKeep": "Marquer comme mot valide. La forme entre dans la liste « ne pas filtrer ».",
+      "markKeepDropsCustom": "Marquer comme mot valide. La forme sort de la liste « filtrer ».",
+      "blockedDiscard": "Écartée dans le dictionnaire personnalisé. Pour la restaurer, modifiez la correction à l'Étape 03",
+      "unmark": "Décocher",
+      "reason": {
+        "list": "Forme présente dans la liste de mots vides de la langue",
+        "listVia": "Sort avec le groupe de « {{via}} », qui figure dans la liste de la langue",
+        "custom": "Mot vide des listes du projet",
+        "customGroup_one": "Mot vide des listes personnalisées · emporte {{count}} autre forme",
+        "customGroup_other": "Mot vide des listes personnalisées · emporte {{count}} autres formes",
+        "customVia": "Sort avec le groupe du mot vide « {{via}} », des listes personnalisées",
+        "discard": "Écartée dans le dictionnaire personnalisé (forme → ∅)"
+      },
+      "pendingStop_one": "{{count}} ligne à retirer",
+      "pendingStop_other": "{{count}} lignes à retirer",
+      "pendingKeep_one": "{{count}} forme à conserver",
+      "pendingKeep_other": "{{count}} formes à conserver",
+      "discard": "abandonner",
+      "apply": "appliquer",
+      "applyTitle": "Enregistre dans les listes de l'Étape 03. Le prétraitement reste obsolète jusqu'à la prochaine exécution.",
+      "staleHint": "Les listes ont changé depuis la dernière exécution. Cliquez sur <b>Exécuter</b> pour mettre à jour le vocabulaire."
+    },
+    "summaryTitle": "Résumé lexical",
+    "kv": {
+      "documents": "documents",
+      "texts": "textes",
+      "noVocab": "sans vocabulaire",
+      "excludedHint": "Les documents sans aucun terme du vocabulaire retenu sont exclus de l'analyse.",
+      "analyzed": "analysés",
+      "vocab": "vocabulaire",
+      "original": "original",
+      "pctRetained": "% retenu",
+      "occurrences": "occurrences",
+      "occOriginal": "originales",
+      "pctOccRetained": "% retenues",
+      "occMean": "moyenne d'occurrences",
+      "perText": "par texte",
+      "perDoc": "par document"
+    },
+    "about": "Affiche le vocabulaire retenu et le vocabulaire retiré après le prétraitement. Dans le tableau, les formes peuvent être marquées comme mots vides ou valides, ce qui met à jour les listes de l'Étape 03. Le résumé lexical présente des informations statistiques sur le vocabulaire et ses occurrences dans le corpus."
+  }
+}

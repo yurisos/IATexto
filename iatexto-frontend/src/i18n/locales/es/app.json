@@ -1,0 +1,548 @@
+{
+  "app": {
+    "backendUnavailable": "Motor de análisis no disponible: {{message}}",
+    "sessionExpired": "La sesión expiró en el motor de análisis."
+  },
+  "closeApp": {
+    "title": "Cerrar IATexto",
+    "message": "¿Seguro que desea cerrar la aplicación?",
+    "confirm": "Cerrar"
+  },
+  "projectDialogs": {
+    "newTitle": "Nuevo proyecto",
+    "nameLabel": "Nombre del proyecto",
+    "namePlaceholder": "ej.: Estudio piloto · marzo/2026",
+    "createOk": "Crear",
+    "nameRequired": "Indique un nombre para el proyecto.",
+    "createFailed": "No se pudo crear el proyecto",
+    "openFailedTitle": "No se pudo cargar la configuración del proyecto",
+    "openFailedMessage": "{{message}}\nEl proyecto no se abrió para no sobrescribir la configuración guardada.",
+    "editTitle": "Renombrar proyecto",
+    "editNameLabel": "Nombre",
+    "saveFailed": "No se pudo renombrar",
+    "exportFailed": "No se pudo exportar el proyecto",
+    "importedTitle": "\"{{name}}\" importado",
+    "importedMessage": "Abra el proyecto y use \"Reconstruir análisis\" para rehacer el pipeline.",
+    "importedReplay_one": "El refinamiento ({{count}} operación) se vuelve a aplicar al final.",
+    "importedReplay_other": "El refinamiento ({{count}} operaciones) se vuelve a aplicar al final.",
+    "importFailed": "No se pudo importar el proyecto",
+    "deleteTitle": "Quitar proyecto",
+    "deleteFallbackName": "este proyecto",
+    "deleteMessage": "¿Seguro que desea quitar \"{{name}}\"? El corpus, la configuración y el modelo entrenado se borrarán del disco. Esta acción no se puede deshacer.",
+    "deleteBackendFailed": "No se pudo quitar el proyecto",
+    "freeSpaceTitle": "Liberar espacio",
+    "freeSpaceMessage": "Borra los resultados procesados de \"{{name}}\" (segmentación, preprocesamiento, representación, modelo de tópicos) y mantiene el corpus y la configuración. El proyecto vuelve a la primera etapa y puede reprocesarse desde cero cuando quiera. Esta acción no se puede deshacer.",
+    "freeSpaceFailed": "No se pudo liberar espacio",
+    "duplicateFailed": "No se pudo duplicar",
+    "archiveFailed": "No se pudo archivar",
+    "unarchiveFailed": "No se pudo restaurar"
+  },
+  "topbar": {
+    "brandTitle": "IATexto v{{version}} · ir al inicio",
+    "openFolderFailed": "No se pudo abrir la carpeta",
+    "openFolderFailedMessage": "{{message}}\nRuta: {{path}}",
+    "pathCopied": "Ruta copiada",
+    "outputFolder": "Carpeta de salida",
+    "outputFolderTitle": "Carpeta de salida · {{path}}",
+    "syncError": "Error",
+    "backToProjects": "Volver a los proyectos"
+  },
+  "log": {
+    "link": "Registro (log)",
+    "title": "Registro del proyecto (log)",
+    "filterAll": "Todo",
+    "filterProblems": "Avisos y errores",
+    "loading": "Cargando…",
+    "empty": "Ningún evento registrado.",
+    "emptyProblems": "Ningún aviso ni error registrado.",
+    "copy": "Copiar",
+    "copied": "Registro copiado",
+    "copyFailed": "No se pudo copiar",
+    "close": "Cerrar",
+    "details": "detalles",
+    "unseenError": "Hay un error que aún no ha visto",
+    "stageFailedTitle": "La etapa falló",
+    "seeDetails": "Ver detalles",
+    "appLog": "Log de la aplicación",
+    "appLogTitle": "Abre la carpeta de backend.log, con lo que no pertenece a ningún proyecto",
+    "projectFolder": "Carpeta del proyecto",
+    "projectFolderTitle": "Abre la carpeta logs/ del proyecto, con el archivo eventos.jsonl",
+    "openFolderFailed": "No se pudo abrir la carpeta",
+    "levels": {
+      "info": "Información",
+      "ok": "Concluido",
+      "warning": "Aviso",
+      "error": "Error"
+    },
+    "events": {
+      "stage": {
+        "start": "Etapa iniciada",
+        "done": "Etapa concluida en {{seconds}}",
+        "error": "La etapa falló: {{message}}",
+        "cancelled": "Ejecución interrumpida por el usuario"
+      },
+      "stages": {
+        "skipped": "Etapas ya válidas, omitidas: {{stages}}"
+      },
+      "run": {
+        "failed": "La ejecución falló: {{message}}"
+      },
+      "action": {
+        "failed": "La acción falló: {{message}}"
+      },
+      "load": {
+        "dropped": "{{count}} textos vacíos descartados en la lectura"
+      },
+      "vectorize": {
+        "dropped": "{{count}} documentos descartados por quedarse sin vocabulario válido"
+      },
+      "embed": {
+        "encoded": "Representación semántica · {{approach}} ({{model}}) · {{seconds}}",
+        "reused": "Representación semántica reutilizada · {{approach}} ({{model}}) · solo se rehízo el UMAP",
+        "reduced": "Reducción de dimensionalidad · UMAP ({{components}} dimensiones) · {{seconds}}",
+        "warmup": {
+          "ready": "UMAP precargado al abrir la aplicación · {{seconds}}",
+          "running": "UMAP aún en precarga",
+          "off": "Precarga del UMAP desactivada · la primera reducción incluye el tiempo de preparación",
+          "failed": "La precarga del UMAP falló · la primera reducción incluye el tiempo de preparación"
+        },
+        "device": {
+          "gpu": "Representación semántica en la GPU · {{gpu}}",
+          "cpu": "Representación semántica en la CPU",
+          "oom": "La GPU se quedó sin memoria · la representación semántica se rehízo en la CPU"
+        }
+      },
+      "model": {
+        "clustered": "Agrupamiento · {{method}} · {{seconds}}",
+        "extracted": "Extracción y caracterización de los tópicos · {{seconds}}",
+        "labelSource": "Etiquetas automáticas por {{source}} (antes: {{previous}})"
+      },
+      "refine": {
+        "outliers": "Reducción de los no clasificados (similitud mínima {{min_similarity}}) · {{topics}} tópicos",
+        "fusion": "Tópicos fusionados · {{topics}} tópicos",
+        "labels": "Tópicos renombrados ({{renamed}})",
+        "exclude": "Tópicos excluidos: {{excluded}} · {{topics}} tópicos",
+        "restore": "Tópicos excluidos restaurados · {{topics}} tópicos",
+        "labels_pre_fusion": "Etiquetas previas a la fusión editadas ({{renamed}})",
+        "fusion_manual": "Tópicos fusionados por selección ({{groups}} grupos) · {{topics}} tópicos",
+        "fusion_restore": "Fusión deshecha · {{topics}} tópicos",
+        "replayed": "Refinamiento reaplicado: {{applied}} de {{total}} operaciones",
+        "outliers_restore": "Reducción de los no clasificados deshecha · {{topics}} tópicos"
+      },
+      "mask": {
+        "created": "Máscara de etiquetas creada: {{name}}",
+        "renamed": "Máscara de etiquetas renombrada: {{name}} → {{new_name}}",
+        "deleted": "Máscara de etiquetas eliminada: {{name}}",
+        "activated": "Máscara de etiquetas activa: {{name}}",
+        "labels": "Etiquetas de la máscara {{name}} editadas ({{renamed}})"
+      },
+      "coherence": {
+        "run": "Coherencia evaluada · {{source}} · {{metric}} ({{scope}})",
+        "cleared": "Evaluación de coherencia borrada ({{scope}})",
+        "curve": "Curva de coherencia · {{source}} · {{metric}} · N {{n}} ({{scope}})",
+        "curveCleared": "Curva de coherencia borrada ({{scope}})",
+        "external": {
+          "imported": "Tópicos externos importados: {{name}} · {{format}} · {{topics}} tópicos",
+          "deleted": "Tópicos externos eliminados: {{name}}"
+        }
+      },
+      "export": {
+        "report": "Informe metodológico generado",
+        "package": "Paquete de resultados generado · {{size}}",
+        "project": "Paquete del proyecto exportado · {{size}}",
+        "view": "Datos exportados · {{vista}} · {{formato}} · {{modo}}"
+      },
+      "lemmas": {
+        "edited": "Diccionario de normalización léxica ({{lang}}) editado · {{upserted}} cambios, {{removed}} eliminaciones",
+        "uploaded": "Diccionario de normalización léxica cargado de {{file}} · {{pairs}} pares ({{langs}})",
+        "cleared": "Diccionario de normalización léxica de {{lang}} borrado",
+        "deleted": "Diccionario de normalización léxica del proyecto borrado"
+      },
+      "project": {
+        "imported": "Proyecto importado de {{file}} (IATexto {{version}})",
+        "archived": "Proyecto archivado",
+        "unarchived": "Proyecto desarchivado",
+        "space_freed": "Espacio liberado · {{size}}",
+        "corpus_removed": "Archivo del corpus quitado · {{file}}"
+      },
+      "results": {
+        "afc": "Análisis de Correspondencias calculado · {{seconds}}",
+        "umap_hover": "Documentos del mapa semántico preparados · {{seconds}}",
+        "umap_projection": "Proyección UMAP {{dims}}D calculada",
+        "time_series_undated": "Serie temporal · {{n}} documentos sin fecha reconocible en {{column}} no se consideraron",
+        "network": "{{kind}} calculada · {{seconds}}"
+      }
+    },
+    "summary": {
+      "file": "{{value}}",
+      "texts": "{{value}} textos",
+      "columns": "{{value}} columnas",
+      "documents": "{{value}} documentos",
+      "vocabulary": "vocabulario de {{value}} términos",
+      "topics": "{{value}} tópicos",
+      "classified_pct": "{{value}}% clasificados"
+    },
+    "networks": {
+      "global_word": "Red de palabras del corpus",
+      "enriched": "Red de tópicos"
+    },
+    "methods": {
+      "hdbscan": "HDBSCAN",
+      "manual": "tópicos manuales"
+    },
+    "scopes": {
+      "initial": "Etapa 06",
+      "final": "Etapa 08"
+    }
+  },
+  "workspace": {
+    "changeFailed": "No se pudo cambiar la carpeta",
+    "unknownError": "Error desconocido.",
+    "changed": "Carpeta de proyectos cambiada",
+    "restored": "Carpeta predeterminada restaurada",
+    "changeTitle": "Cambiar carpeta de proyectos",
+    "changeMessage": "Los proyectos existentes permanecen en la carpeta actual: NO se mueven. Para llevarlos, copie después las subcarpetas manualmente a la nueva carpeta.\n\nCarpeta actual: {{dir}}",
+    "chooseOk": "Elegir nueva carpeta…",
+    "resetTitle": "Restaurar carpeta predeterminada",
+    "resetMessage": "¿Volver a usar la carpeta predeterminada?\n\n{{dir}}",
+    "resetOk": "Restaurar",
+    "folderLabel": "Carpeta de proyectos",
+    "kindCustom": "personalizada",
+    "kindDefault": "predeterminada",
+    "busyNote": "Reiniciando el motor de análisis con la nueva carpeta. Tarda hasta un minuto, como abrir la aplicación. Espere…",
+    "idleNote": "El cambio reinicia el motor de análisis (hasta ~1 min).",
+    "restarting": "↻ Reiniciando…",
+    "changeBtn": "Cambiar…",
+    "resetBtn": "Restaurar predeterminada"
+  },
+  "settings": {
+    "open": "Configuración",
+    "title": "Configuración",
+    "close": "Cerrar",
+    "sections": {
+      "general": "General",
+      "storage": "Almacenamiento y procesamiento",
+      "updates": "Actualizaciones",
+      "about": "Acerca de"
+    },
+    "language": "Idioma de la interfaz",
+    "languageSearch": "Buscar idioma",
+    "workspaceBrowserOnly": "La carpeta de proyectos solo se puede cambiar en la aplicación de escritorio.",
+    "scale": "Escala de la interfaz",
+    "scaleHint": "Aumenta o reduce los elementos de la interfaz.",
+    "layoutResetTitle": "¿Restablecer la interfaz?",
+    "layoutResetMessage": "Los elementos visuales de la aplicación vuelven a los valores predeterminados.",
+    "layoutRestored": "Interfaz restablecida",
+    "version": "Versión",
+    "betaNotice": "Por ser una versión beta, puede contener errores. Los informes pueden enviarse a través de las Issues del repositorio.",
+    "versionMismatch": "El motor de análisis responde con la versión {{backend}}.",
+    "openAppLogs": "Abrir carpeta de logs de la aplicación",
+    "licenses": "Licencias",
+    "licenseBackend": "Motor de análisis (backend): GPL-3.0-or-later (software libre).",
+    "licenseUi": "Interfaz gráfica (frontend): PolyForm Strict 1.0.0 (uso no comercial, sin modificación ni redistribución).",
+    "licenseDocs": "Documentación: CC BY-NC 4.0 (con atribución y sin fines comerciales).",
+    "howToCite": "Cómo citar",
+    "citeSoftware": "Software",
+    "citeVersion": "Versión",
+    "citeTitle": "IATexto - Análisis de Datos Textuales con Lexicometría y Aprendizaje Automático",
+    "citeType": "Software",
+    "umapWarmup": "Precargar UMAP",
+    "umapWarmupHint": "Prepara el UMAP en segundo plano al abrir la aplicación.",
+    "umapWarmupBrowserOnly": "En el navegador, la precarga está siempre activada.",
+    "gpu": {
+      "title": "Tarjeta gráfica (GPU)",
+      "browserOnly": "La GPU solo se puede configurar en la aplicación de escritorio.",
+      "noCard": "No se encontró ninguna tarjeta NVIDIA. La Etapa 05 se ejecuta en la CPU.",
+      "detectAgain": "Buscar de nuevo",
+      "card": "Tarjeta",
+      "memory": "Memoria",
+      "driver": "Controlador",
+      "notInstalled": "Soporte de GPU no instalado.",
+      "install": "Instalar ({{gb}} GB)",
+      "installHint": "Descarga PyTorch para CUDA del servidor oficial (download.pytorch.org) y ocupa {{gb}} GB en disco. Una descarga interrumpida continúa donde se detuvo.",
+      "oldVersions": "Hay archivos de una versión anterior del soporte de GPU. La instalación de la versión actual los borra.",
+      "tasks": {
+        "espaco": "Comprobando el espacio en disco…",
+        "baixando": "Descargando · {{pct}}% · {{feito}} de {{total}} GB",
+        "conferindo": "Comprobando el archivo descargado…",
+        "instalando": "Instalando…"
+      },
+      "cancel": "Cancelar",
+      "use": "Usar la GPU en la Etapa 05",
+      "useHint": "Solo la representación semántica (SBERT y Qwen3) usa la GPU. CPU y GPU dan vectores ligeramente diferentes, y los tópicos pueden cambiar.",
+      "statusOn": "En uso · {{gpu}}",
+      "statusFailed": "La GPU no respondió. La Etapa 05 se ejecuta en la CPU ({{motivo}}).",
+      "statusOff": "Desactivada. La Etapa 05 se ejecuta en la CPU",
+      "restarting": "Reiniciando el motor de análisis…",
+      "confirmTitle": "¿Reiniciar el motor de análisis?",
+      "confirmMessage": "Cambiar entre CPU y GPU reinicia el motor de análisis. Una etapa en ejecución se interrumpirá.",
+      "confirmOk": "Reiniciar",
+      "failedTitle": "La GPU no respondió",
+      "failedFallback": "El motor de análisis volvió a la CPU.",
+      "backendDownTitle": "No se pudo reiniciar el motor de análisis",
+      "backendDown": "La GPU se desactivó. Cierre y abra la aplicación para que el análisis vuelva a ejecutarse en la CPU ({{motivo}}).",
+      "remove": "Quitar",
+      "removeTitle": "¿Quitar el soporte de GPU?",
+      "removeMessage": "Borra {{gb}} GB en {{pasta}}. La Etapa 05 vuelve a la CPU.",
+      "removed": "Soporte de GPU quitado",
+      "erros": {
+        "falhou": "La GPU se desactivó porque el motor de análisis falló. La Etapa 05 se ejecuta en la CPU ({{motivo}}).",
+        "espaco": "Espacio insuficiente: se necesitan {{precisaGb}} GB libres, y hay {{livresGb}} GB.",
+        "download": "La descarga falló ({{motivo}}). Al intentarlo de nuevo, continúa donde se detuvo.",
+        "sha256": "El archivo descargado no coincide con el publicado. Inténtelo de nuevo.",
+        "descompactar": "No se pudo descomprimir ({{motivo}}).",
+        "versao": "El archivo descargado tiene otra versión de PyTorch."
+      }
+    },
+    "updates": {
+      "auto": "Buscar actualizaciones al abrir la aplicación",
+      "check": "Buscar actualizaciones",
+      "checking": "Comprobando…",
+      "upToDate": "Esta es la versión más reciente.",
+      "available": "Versión {{versao}} disponible",
+      "notes": "Novedades",
+      "download": "Descargar ({{mb}} MB)",
+      "openSite": "Abrir la página de descarga",
+      "linkHint": "Esta instalación no se actualiza sola: descargue la nueva versión en el sitio web.",
+      "cancel": "Cancelar",
+      "downloading": "Descargando · {{pct}}% ({{feito}} de {{total}} MB)",
+      "verifying": "Comprobando el archivo",
+      "extracting": "Preparando la nueva versión",
+      "ready": "Versión {{versao}} lista para instalar",
+      "install": "Reiniciar e instalar",
+      "installHint": "Al hacer clic en reiniciar e instalar, la aplicación se cierra, se actualiza y se vuelve a abrir en la nueva versión. Los proyectos, los modelos descargados y la instalación de la GPU quedan como estaban. La versión actual queda en una carpeta como versión anterior.",
+      "busyProcessing": "Hay una etapa en procesamiento. Instale cuando termine.",
+      "errors": {
+        "consulta": "No se pudo consultar la nueva versión ({{motivo}}).",
+        "assinatura": "El aviso de nueva versión no pasó la verificación de autenticidad y se ignoró.",
+        "download": "La descarga falló ({{motivo}}). Al intentarlo de nuevo, continúa donde se detuvo.",
+        "sha256": "El archivo descargado no coincide con el original y se borró. Inténtelo de nuevo.",
+        "espaco": "Falta espacio en disco: se necesitan {{precisaGb}} GB y hay {{livresGb}} GB libres.",
+        "extrair": "No se pudo descomprimir la nueva versión ({{motivo}}).",
+        "conteudo": "El archivo descargado no contiene la versión esperada.",
+        "naoPronta": "La nueva versión no está lista. Descárguela de nuevo.",
+        "trocaFalhou": "La versión {{versao}} no se abrió, y la aplicación volvió a la versión anterior.",
+        "voltaFalhou": "La versión {{versao}} no se abrió y la aplicación siguió en la versión {{atual}}."
+      },
+      "previous": {
+        "title": "Versión anterior",
+        "hint": "La versión {{versao}} está guardada. Volver a ella cierra la aplicación y la vuelve a abrir en esa versión, con los mismos proyectos, modelos descargados e instalación de la GPU.",
+        "revert": "Volver a la versión {{versao}}",
+        "confirmTitle": "¿Volver a la versión {{versao}}?",
+        "confirmMessage": "La aplicación se cierra y se vuelve a abrir en la versión {{versao}}. Los proyectos creados o modificados en la versión actual pueden no abrirse en la anterior.",
+        "confirmOk": "Volver y reiniciar",
+        "failed": "No se pudo volver a la versión anterior."
+      }
+    }
+  },
+  "projectList": {
+    "noneFoundForSearch": "Ningún proyecto encontrado para \"{{query}}\".",
+    "allArchived": "Todos los proyectos están archivados.",
+    "freeSpaceCardTitle": "Liberar espacio de \"{{name}}\" (borra los resultados procesados, mantiene corpus y configuración)",
+    "freeSpaceCardAria": "Liberar espacio de {{name}}",
+    "emptyNoProjects": "Aún no hay proyectos.",
+    "searchPlaceholder": "Buscar proyecto",
+    "title": "Proyectos de análisis",
+    "import": "Importar",
+    "create": "Nuevo proyecto",
+    "learnMore": "Saber más",
+    "updateAvailable": "Nueva versión disponible",
+    "openList": "Abrir proyectos",
+    "openHint": "Haga clic para acceder a los proyectos",
+    "introCount_one": "{{count}} proyecto",
+    "introCount_other": "{{count}} proyectos",
+    "editCardTitle": "Renombrar \"{{name}}\"",
+    "editCardAria": "Renombrar {{name}}",
+    "exportCardTitle": "Exportar \"{{name}}\" como paquete (.zip)",
+    "exportCardAria": "Exportar {{name}}",
+    "removeCardTitle": "Quitar \"{{name}}\"",
+    "removeCardAria": "Quitar {{name}}",
+    "opening": "abriendo…",
+    "tabActive": "Activos",
+    "tabArchived": "Archivados",
+    "restoreCardTitle": "Restaurar \"{{name}}\"",
+    "restoreCardAria": "Restaurar {{name}}",
+    "duplicateCardTitle": "Duplicar \"{{name}}\"",
+    "duplicateCardAria": "Duplicar {{name}}",
+    "archiveCardTitle": "Archivar \"{{name}}\"",
+    "archiveCardAria": "Archivar {{name}}",
+    "noneForFilters": "Ningún proyecto con estos filtros.",
+    "tagRebuild": "reconstruir análisis",
+    "tagError": "error",
+    "tagErrorStep": "error en la Etapa {{etapa}}",
+    "topicsCell": "{{topics}} · {{pct}}%",
+    "today": "hoy {{hora}}",
+    "yesterday": "ayer {{hora}}",
+    "dateNever": "nunca",
+    "col": {
+      "name": "Nombre",
+      "documents": "Documentos",
+      "topics": "Tópicos",
+      "method": "Método",
+      "step": "Etapa",
+      "size": "Tamaño",
+      "created": "Creado",
+      "analyzed": "Modificado",
+      "opened": "Abierto",
+      "actions": "Acciones"
+    },
+    "colHint": {
+      "created": "Cuándo se creó el proyecto",
+      "analyzed": "Última vez que una etapa terminó o el refinamiento guardó una operación",
+      "opened": "Última vez que se abrió el proyecto"
+    },
+    "dateTitle": {
+      "created": "Creado el {{data}}",
+      "analyzed": "Modificado el {{data}}",
+      "opened": "Abierto el {{data}}"
+    },
+    "situation": {
+      "label": "Situación",
+      "all": "Todos",
+      "setup": "En configuración",
+      "inProgress": "En curso",
+      "withTopics": "Con tópicos",
+      "rebuild": "Reconstruir",
+      "error": "Con error"
+    },
+    "approach": {
+      "sbert": "SBERT",
+      "qwen": "Qwen3",
+      "lsa": "LSA",
+      "doc2vec": "Doc2Vec"
+    },
+    "clustering": {
+      "hdbscan": "HDBSCAN",
+      "chd": "CHD",
+      "supervisionado": "Supervisado"
+    }
+  },
+  "steps": {
+    "corpus": "Base de datos",
+    "unit": "Preparación del texto"
+  },
+  "rebuild": {
+    "partial": "Refinamiento reaplicado parcialmente: {{applied}} de {{total}} operaciones. Se detuvo en: {{error}}",
+    "replayed": "Refinamiento del origen reaplicado: {{applied}} de {{total}} operaciones.",
+    "pendingTitle": "Proyecto importado. Falta reconstruir el análisis.",
+    "pendingBody": "El paquete trae el corpus y la configuración. Las etapas se rehacen en la aplicación y el tiempo de procesamiento puede ser largo, según el tamaño del corpus y los parámetros utilizados.",
+    "rebuilding": "↻ Reconstruyendo…",
+    "rebuildBtn": "Reconstruir análisis"
+  },
+  "wizard": {
+    "stageLabels": {
+      "segment": "segmentación",
+      "preprocess": "preprocesamiento",
+      "vectorize": "estadísticas léxicas",
+      "embed": "representación",
+      "model": "modelo de tópicos"
+    },
+    "stageFailed": "No se pudo ejecutar esta etapa.",
+    "lockedSuffix": " · concluya las etapas anteriores",
+    "firstStep": "Esta es la primera etapa.",
+    "backTo": "Volver a {{step}}",
+    "showSide": "Mostrar panel lateral",
+    "hideSide": "Ocultar panel lateral",
+    "corpusRequired": "Cargue al menos un archivo de corpus antes de continuar.",
+    "runAndAdvance": "Ejecutar {{stage}} y avanzar a {{step}}.",
+    "continueTo": "Continuar a {{step}}"
+  },
+  "railRun": {
+    "stepFallback": "etapa",
+    "running": "Ejecutando {{target}}…",
+    "failed": "Falló · haga clic para intentarlo de nuevo.\n{{error}}",
+    "rerun": "Volver a ejecutar {{target}}. Invalida las etapas siguientes.",
+    "run": "Ejecutar {{target}}. Ejecuta el pipeline hasta esta etapa, inclusive.",
+    "stale": "Ejecutar {{target}}. Los parámetros cambiaron desde la última ejecución · rehace {{stages}}.",
+    "waitOther": "Espere a que la etapa \"{{stage}}\" termine antes de ejecutar esta.",
+    "stop": "Haga clic para interrumpir.",
+    "stopping": "Interrumpiendo…",
+    "dropsTopics": "Descarta los tópicos actuales y el refinamiento"
+  },
+  "editable": {
+    "numberTitle": "Haga clic para escribir un valor",
+    "textTitleClick": "Haga clic para renombrar",
+    "textTitleDouble": "Doble clic para renombrar"
+  },
+  "toggle": {
+    "on": "activado",
+    "off": "desactivado"
+  },
+  "split": {
+    "handle": "Arrastre para redimensionar · doble clic vuelve al valor predeterminado",
+    "handleRecolher": "Arrastre para redimensionar o, más allá del límite, contraer · doble clic contrae",
+    "reabrirConfig": "Mostrar configuración",
+    "handleReabrir": "Arrastre o haga doble clic para volver a abrir"
+  },
+  "pager": {
+    "perPage": "por página",
+    "range": "{{from}}–{{to}} de {{total}}",
+    "first": "Primera página",
+    "prev": "Página anterior",
+    "next": "Página siguiente",
+    "last": "Última página"
+  },
+  "configPopover": {
+    "title": "Configuración"
+  },
+  "plotDims": {
+    "caption": "Tamaño del gráfico (px)",
+    "width": "Ancho",
+    "height": "Alto",
+    "auto": "automático"
+  },
+  "plotPoints": {
+    "section": "Marcadores",
+    "scale": "Escala",
+    "opacity": "Opacidad %",
+    "termsAndVariables": "Términos y variables"
+  },
+  "plotLabels": {
+    "section": "Etiquetas de las palabras",
+    "visibleSection": "Etiquetas visibles",
+    "visible": "Visibles",
+    "visibleHint": "Máximo de etiquetas en el área visible. 0 = solo el espacio limita.",
+    "gap": "Holgura",
+    "gapCompact": "Compacta",
+    "gapNormal": "Normal",
+    "gapWide": "Espaciada",
+    "gapExtraWide": "Muy espaciada"
+  },
+  "variableSelect": {
+    "selectAll": "Marcar todas",
+    "clear": "limpiar",
+    "expand": "Mostrar los valores",
+    "collapse": "Ocultar los valores",
+    "showMore_one": "+ {{count}} valor",
+    "showMore_other": "+ {{count}} valores",
+    "showLess": "− mostrar menos"
+  },
+  "configPrompt": {
+    "label": "Configurar y ejecutar"
+  },
+  "modal": {
+    "promptTitle": "Entrada",
+    "ok": "Aceptar"
+  },
+  "docs": {
+    "searchPlaceholder": "Buscar en la documentación…",
+    "empty": "Ningún tema encontrado.",
+    "findPlaceholder": "Buscar en esta página…",
+    "findCount": "{{current}} de {{total}}",
+    "findNone": "ningún resultado",
+    "findPrev": "Ocurrencia anterior (Shift + Enter)",
+    "findNext": "Ocurrencia siguiente (Enter)",
+    "fullLicense": {
+      "kicker": "Texto íntegro",
+      "note": "Texto oficial de la licencia, en inglés.",
+      "gpl": {
+        "label": "Motor de análisis (backend) · GPL-3.0",
+        "keywords": "licencia gpl gnu general public license texto íntegro backend software libre"
+      },
+      "polyform": {
+        "label": "Interfaz gráfica (frontend) · PolyForm Strict",
+        "keywords": "licencia polyform strict texto íntegro interfaz frontend source-available"
+      }
+    }
+  }
+}

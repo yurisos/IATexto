@@ -1,0 +1,327 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iatexto"
+version = "1.0.0-beta.1"
+description = "IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+authors = [
+  { name = "Yuri S. O. Sousa" },
+]
+keywords = [
+  "nlp", "topic-modeling", "bertopic", "text-analysis", "lsa", "umap", "hdbscan",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "bertopic",
+  # Lê e grava woff2 pelo ``fontTools``: recorte das fontes do app embutidas
+  # no relatório, nos HTMLs exportados e no viewer do pacote
+  # (``iatexto/fontes.py``).
+  "brotli",
+  "chardet",
+  # Recorta a fonte de emoji embutida no viewer do pacote de resultados
+  # (``api/internal/package_zip.py``); já vinha pelo matplotlib.
+  "fonttools",
+  "gensim",
+  "hdbscan",
+  # Só o Leiden das comunidades das redes (Etapa 08) usa; o resto segue
+  # em networkx (ver ``networks/comunidades.py``).
+  "igraph",
+  "jinja2",
+  "matplotlib",
+  "nbformat",
+  "networkx",
+  "nltk",
+  "numpy",
+  # Planilhas: exportar tabelas e ler o .xlsx da Etapa 01.
+  "openpyxl>=3.1",
+  "packaging",
+  "pandas",
+  # Artefatos por etapa: DataFrames são persistidos como parquet — exige pyarrow.
+  "pyarrow>=14",
+  "pydantic>=2.7",
+  "plotly",
+  "prince",
+  # Propriedade Unicode ``Extended_Pictographic``, que o ``re`` não conhece:
+  # monta a classe de emoji da regra de termo (``iatexto/termos.py``).
+  "regex",
+  "scikit-learn",
+  "scipy",
+  "sentence-transformers",
+  # Dicionários de lematização para 50 idiomas ISO 639-1 (MIT, sem
+  # dependências obrigatórias). Complementa os dicts do IRaMuTeQ, que
+  # cobrem 6 idiomas e continuam tendo precedência sobre ele — ver
+  # ``steps/preprocess/utils/lemma_sources.py``.
+  "simplemma>=1.1,<3",
+  "spacy",
+  # Versão fixa: a variante CPU (embarcada) e a CUDA (baixada pelo app para
+  # a GPU) precisam ser a mesma versão, só com outro sufixo (+cpu, +cu132).
+  # Instalar a CPU antes do ``pip install -e .``, pelo índice do PyTorch
+  # (ver README); o ``==`` aceita o sufixo local.
+  "torch==2.12.1",
+  "tqdm",
+  "umap-learn",
+  "unidecode",
+  # Versão fixa: os emojis da nuvem trocam o ``ImageDraw`` interno da
+  # biblioteca durante o arranjo (``model/utils/wordcloud.py``), e o
+  # teste de sobreposição prende esse comportamento.
+  "wordcloud==1.9.6",
+  "python-docx",
+  "ipywidgets",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "syrupy>=4.6",
+  "mypy>=1.13",
+  "pandas-stubs>=2.2",
+  "types-chardet>=5.0",
+  "ruff>=0.6",
+  "hypothesis>=6.100",
+  # extras ``api`` puxados para os testes. TestClient vive nos
+  # extras do fastapi e o starlette vem junto.
+  "iatexto[api]",
+  "httpx>=0.27",
+]
+api = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+iatexto-api = "iatexto.api.app:main"
+
+[project.urls]
+Homepage = "https://iatexto.com.br"
+Repository = "https://github.com/yurisos/IATexto"
+
+# ----------------------------------------------------------------------- #
+# Config de build do Hatchling                                            #
+# ----------------------------------------------------------------------- #
+[tool.hatch.build.targets.wheel]
+packages = ["src/iatexto"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# Arquivos de dados dentro do pacote (dicts JSON, templates HTML/JS) são
+# pegos automaticamente pelo hatchling porque vivem dentro de ``src/iatexto/``.
+# Este bloco está intencionalmente vazio — mantido como gancho para
+# arquivos de recurso futuros que precisem de inclusão explícita.
+
+# ----------------------------------------------------------------------- #
+# Ruff (lint + format)                                                    #
+# ----------------------------------------------------------------------- #
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [
+  ".venv",
+  "build",
+  "dist",
+  "tests/__snapshots__",
+]
+
+[tool.ruff.lint]
+# Conjunto conservador de regras:
+#   E   pycodestyle errors
+#   F   pyflakes (imports / vars não usados)
+#   I   isort (ordenação de imports)
+#   B   bugbear (prováveis bugs)
+#   UP  pyupgrade (sintaxe moderna)
+#   SIM simplify (refactors idiomáticos)
+#   RUF ruff-specific
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+  # E501 (linha longa demais) é governado pelo formatter; sinalizar de
+  # novo só geraria ruído em linhas longas de comentário em português.
+  "E501",
+]
+# Notação usada de propósito nos comentários: matriz fonte × métrica,
+# 1 − distância, intervalos 1–3 e união de conjuntos.
+allowed-confusables = ["×", "−", "–", "∪"]
+
+[tool.ruff.lint.isort]
+# Convenção de modelo de arquivo: imports em um
+# único bloco contíguo, sem linha em branco entre as seções. Sem isto o
+# isort do ruff reinsere brancos entre future/stdlib/third-party/local.
+no-lines-before = [
+  "future",
+  "standard-library",
+  "third-party",
+  "first-party",
+  "local-folder",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Testes podem usar ``assert`` e podem fazer shadow de nomes por design.
+# RUF012 também é suprimido: testes constroem pequenas subclasses fake de
+# Stage com sets literais ``inputs = {...}``, mesmo padrão dos stages reais.
+"tests/*.py" = ["B", "RUF012"]
+# As subclasses Stage dos steps declaram inputs/outputs como set literal:
+# semanticamente imutável (cada subclasse substitui o conjunto inteiro),
+# mas o RUF012 do ruff não sabe disso. Trocar por frozenset forçaria cada
+# subclasse a embrulhar o literal sem ganho real de segurança.
+"src/iatexto/steps/*/step_orchestration.py" = ["RUF012"]
+# Idioma do FastAPI: ``Depends(...)`` e ``File(...)`` são colocados nos
+# defaults de função por design. B008 sinaliza isso genericamente; em
+# rotas FastAPI é o padrão documentado.
+"src/iatexto/api/routes.py" = ["B008"]
+"src/iatexto/api/routers/*.py" = ["B008"]
+
+[tool.ruff.format]
+# Os defaults são bons. Explícitos para a posteridade.
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = false
+
+# ----------------------------------------------------------------------- #
+# Mypy                                                                    #
+# ----------------------------------------------------------------------- #
+# Estratégia: strict por default, com dois blocos de override:
+#   1) bibliotecas de terceiros sem stubs (só ignora missing imports)
+#   2) módulos ainda sem tipagem completa (ignore_errors)
+[tool.mypy]
+python_version = "3.11"
+strict = true
+# Mantemos `disallow_any_unimported = false` enquanto grandes trechos do
+# código ainda estão sob `ignore_errors`. Quando tudo estiver tipado, vira true.
+disallow_any_unimported = false
+files = ["src/iatexto", "tests"]
+exclude = [
+  ".venv/",
+  "build/",
+  "dist/",
+]
+
+# Bibliotecas de terceiros que não trazem type stubs.
+[[tool.mypy.overrides]]
+module = [
+  "bertopic.*",
+  "chardet.*",
+  "docx.*",
+  "fastapi.*",
+  "gensim.*",
+  "hdbscan.*",
+  "igraph.*",
+  "matplotlib.*",
+  "networkx.*",
+  "nltk.*",
+  "plotly.*",
+  "prince.*",
+  "scipy.*",
+  "sentence_transformers.*",
+  "sklearn.*",
+  "spacy.*",
+  "starlette.*",
+  "syrupy.*",
+  "umap.*",
+  "unidecode.*",
+  "uvicorn.*",
+  "wordcloud.*",
+]
+ignore_missing_imports = true
+
+# Módulos dispensados da checagem de tipos.
+[[tool.mypy.overrides]]
+module = [
+  "iatexto.iatexto_src",
+  "iatexto.corpus.core",
+  "iatexto.corpus.preprocessor",
+  "iatexto.bow",
+  "iatexto.utils.*",
+  "iatexto.redes.topicos",
+  "iatexto.redes.palavras",
+  "iatexto.modelo.core",
+  "iatexto.modelo._shared_imports",
+  "iatexto.modelo._text_helpers",
+  "iatexto.modelo._examples",
+  "iatexto.modelo._clustering",
+  "iatexto.modelo._topics",
+  "iatexto.modelo._similarities",
+  "iatexto.modelo._management",
+  "iatexto.modelo._redes_dispatch",
+  "iatexto.modelo._plots",
+  "iatexto.modelo._paineis",
+  "iatexto.modelo._report",
+]
+ignore_errors = true
+
+# As funções de backend de ``iatexto.embeddings`` recebem um ``iatexto``
+# não tipado.
+[[tool.mypy.overrides]]
+module = ["iatexto.embeddings.backends.*"]
+disable_error_code = ["no-untyped-def"]
+
+# Stages que adaptam classes não tipadas (``Corpus`` / ``BoW`` /
+# ``Embeddings`` / ``ModelagemTopicos``): toda chamada a elas dispara
+# ``no-untyped-call``, e ``ctx`` fica sem anotação porque importar
+# ``Context`` criaria uma dependência circular.
+[[tool.mypy.overrides]]
+module = ["iatexto.pipeline.stages.*"]
+disable_error_code = ["no-untyped-def", "no-untyped-call", "arg-type"]
+
+# Os extractors da API se apoiam na superfície de atributos, não tipada,
+# de ``IATexto`` / ``ModelagemTopicos`` / ``BoW``.
+[[tool.mypy.overrides]]
+module = ["iatexto.api.internal.results", "iatexto.api.internal.tasks", "iatexto.api.internal.exports", "iatexto.api.routes", "iatexto.api.routers.*", "iatexto.api.internal.persist"]
+disable_error_code = [
+  "no-untyped-def",
+  "no-untyped-call",
+  "no-any-return",
+  "arg-type",
+  "assignment",
+  "attr-defined",
+  "has-type",
+  "index",
+  "type-arg",
+  "union-attr",
+]
+
+# Módulos de teste que exercitam código não tipado: os checks mais ruidosos
+# ficam afrouxados. ``conftest.py`` segue estrito.
+[[tool.mypy.overrides]]
+module = [
+  "tests.test_smoke_pipeline",
+  "tests.test_regressions",
+  "tests.test_pipeline",
+]
+disable_error_code = [
+  "no-untyped-def",
+  "no-untyped-call",
+  "union-attr",
+  "has-type",
+  "index",
+  "attr-defined",
+  "assignment",
+  "arg-type",
+]
+
+# ----------------------------------------------------------------------- #
+# Pytest                                                                  #
+# ----------------------------------------------------------------------- #
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "-m", "not slow"]
+markers = [
+  "slow: heavy ML runs (SentenceTransformer, BERTopic, Doc2Vec) — opt-in via `pytest -m slow`",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::PendingDeprecationWarning",
+  "ignore::FutureWarning",
+]

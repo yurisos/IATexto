@@ -1,0 +1,33 @@
+/* Fontes do app, embutidas para não depender de
+   rede nem de fonte do sistema: o mesmo desenho em qualquer máquina, no
+   app, no visualizador do pacote, no relatório e nos HTMLs exportados.
+
+   As famílias ``IATexto *`` (Sans, Serif, Titulos, Marca, Mono, Rotulo,
+   Nuvem) vêm de ``./assets/fonts/iatexto/fontes.css``, arquivo gerado: o
+   zero liso e os algarismos alinhados estão no próprio arquivo (o canvas
+   ignora ``font-variant-numeric``), e persa, hebraico e armênio entram na
+   mesma família por ``unicode-range``. As pilhas ficam em ``styles.css``
+   (``--sans``, ``--serif``, ``--titulo``, ``--marca``, ``--mono``). O Vite
+   processa os url() como assets do build normal. */
+
+@import "./assets/fonts/iatexto/fontes.css";
+
+/* Emojis do app todo: Noto Color Emoji
+   2.057 em vetor (COLRv1), SIL OFL 1.1 (licença ao lado do arquivo). O
+   ``unicode-range`` limita a fonte aos emojis: entra no fim das pilhas de
+   fonte e nunca troca o desenho das letras nem dos algarismos. A Segoe UI
+   Emoji do Windows não tem bandeiras de país. O canvas nomeia a família
+   pela constante de ``fonte_emoji.js``. As fontes de texto geradas deixam
+   de fora os pontos desta faixa. */
+@font-face {
+  font-family: "IATexto Emoji";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/notocoloremoji-colrv1.ttf") format("truetype");
+  unicode-range: U+200D, U+203C, U+2049, U+20E3, U+2139, U+2194-2199, U+21A9-21AA,
+    U+231A-231B, U+2328, U+23CF, U+23E9-23F3, U+23F8-23FA, U+24C2, U+25AA-25AB,
+    U+25B6, U+25C0, U+25FB-25FE, U+2600-27BF, U+2934-2935, U+2B05-2B07, U+2B1B-2B1C,
+    U+2B50, U+2B55, U+3030, U+303D, U+3297, U+3299, U+FE0F, U+1F000-1FAFF,
+    U+E0020-E007F;
+}

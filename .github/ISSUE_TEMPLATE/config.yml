@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dúvidas de uso / Questions
+    url: https://github.com/yurisos/IATexto/tree/main/iatexto-docs
+    about: A documentação, a mesma do aplicativo, descreve cada etapa e cada parâmetro. / The documentation, the same as in the app, also available in English and Spanish.
+  - name: Contato por e-mail / Contact by e-mail
+    url: https://iatexto.com.br
+    about: Para dúvidas, sugestões ou um problema que envolva dados de pesquisa, escreva para contato@iatexto.com.br. / For questions, suggestions or a problem involving research data, write to contato@iatexto.com.br.

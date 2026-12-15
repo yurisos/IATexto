@@ -1,0 +1,8 @@
+{
+  "versao": "2.12.1",
+  "variante": "cu132",
+  "url": "https://download.pytorch.org/whl/cu132/torch-2.12.1%2Bcu132-cp312-cp312-win_amd64.whl",
+  "sha256": "5c6c00824a460bfc970d81fc869924b2510cc42e8857c4e87156b8b282e1f5c3",
+  "bytes": 1929153796,
+  "bytesInstalado": 2832275082
+}

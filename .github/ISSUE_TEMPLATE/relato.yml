@@ -1,0 +1,86 @@
+name: Relatar um problema / Report a problem
+description: Escreva em português, inglês ou espanhol. / Write in Portuguese, English or Spanish.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Nunca anexe o corpus nem dados de pesquisa
+
+        Esta página é **pública**. Não envie textos analisados, planilhas, projetos exportados, pacotes de resultados nem imagens em que apareçam trechos do corpus, nomes ou variáveis dos participantes.
+
+        Se o problema só puder ser explicado com dados, escreva para <contato@iatexto.com.br>, sem enviar dados sensíveis.
+
+        ## Never attach your corpus or research data
+
+        This page is **public**. Do not send analyzed texts, spreadsheets, exported projects, results packages or images showing corpus excerpts, names or participant variables.
+
+        If the problem can only be explained with data, write to <contato@iatexto.com.br>, without sending sensitive data.
+
+        ## Nunca adjunte el corpus ni datos de investigación
+
+        Esta página es **pública**. No envíe textos analizados, hojas de cálculo, proyectos exportados, paquetes de resultados ni imágenes en las que aparezcan fragmentos del corpus, nombres o variables de los participantes.
+
+        Si el problema solo puede explicarse con datos, escriba a <contato@iatexto.com.br>, sin enviar datos sensibles.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do IATexto / IATexto version
+      description: Em Configurações, no aplicativo. / In the app, under Settings.
+      placeholder: 1.0.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema / Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Onde aconteceu / Where it happened
+      options:
+        - Abertura, projetos ou configurações / Startup, projects or settings
+        - 01 · Banco de dados / Database
+        - 02 · Preparação do texto / Unit of analysis
+        - 03 · Pré-processamento lexical / Preprocessing
+        - 04 · Estatísticas lexicais / Lexical statistics
+        - 05 · Representação semântica / Semantic representation
+        - 06 · Modelagem de tópicos / Topic modeling
+        - 07 · Refinamento / Refinement
+        - 08 · Resultados e exportação / Results and export
+        - Atualização do aplicativo / App update
+        - Documentação / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que aconteceu / What happened
+      description: O que você fez, passo a passo, o que esperava e o que apareceu. / What you did, step by step, what you expected and what appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: corpus
+    attributes:
+      label: Tamanho do corpus / Corpus size
+      description: Só números aproximados e idioma, sem conteúdo. / Approximate numbers and language only, no content.
+      placeholder: cerca de 2.000 textos em português, 12 variáveis / about 2,000 texts in English, 12 variables
+  - type: textarea
+    id: erro
+    attributes:
+      label: Mensagem de erro / Error message
+      description: "O link Registro, no topo do projeto, tem o botão Copiar. Releia antes de colar: alguns avisos citam trechos do corpus, nomes de arquivo ou o caminho das pastas. / The Log link, at the top of the project, has a Copy button. Read it before pasting: some messages quote corpus excerpts, file names or folder paths."
+      render: text
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Antes de enviar / Before submitting
+      options:
+        - label: Este relato não contém textos do corpus, dados pessoais nem arquivos de pesquisa. / This report contains no corpus texts, personal data or research files.
+          required: true

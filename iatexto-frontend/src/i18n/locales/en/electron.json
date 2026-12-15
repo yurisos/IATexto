@@ -1,0 +1,33 @@
+{
+  "splash": {
+    "preparing": "preparing",
+    "stageProbe": "starting",
+    "stageSpawn": "starting the analysis engine",
+    "stageHealth": "loading the analysis libraries",
+    "stageHealthSlow": "still loading",
+    "stageWindow": "starting...",
+    "firstRun": "the first launch may be slow",
+    "version": "version {{version}}",
+    "close": "Close"
+  },
+  "errors": {
+    "startFailedTitle": "Could not start the analysis engine",
+    "healthTimeout": "The analysis engine did not respond within {{minutes}} minutes. See {{log}}",
+    "backendExited": "The analysis engine exited (code {{code}}) before responding. See {{log}}",
+    "spawnTimeout": "The analysis engine did not respond within 30 seconds of starting.",
+    "spawnExited": "The analysis engine was terminated (code {{code}}) during startup.",
+    "externalBackend": "The analysis engine is running outside the app (development mode). Restart it manually to apply the new folder.",
+    "gpuSemResposta": "The analysis engine did not respond with the GPU.",
+    "gpuBackendMorreu": "The analysis engine was interrupted while using the GPU (code {{code}}).",
+    "restartNoResponse": "The analysis engine did not respond after restarting: {{error}}",
+    "folderNotWritable": "Cannot write to the folder: {{error}}",
+    "emptyPath": "No path provided."
+  },
+  "dialogs": {
+    "chooseWorkspace": "Choose projects folder"
+  },
+  "updates": {
+    "previousFolder": "{{nome}} (previous version {{versao}})",
+    "undoneFolder": "{{nome}} (version {{versao}} undone)"
+  }
+}

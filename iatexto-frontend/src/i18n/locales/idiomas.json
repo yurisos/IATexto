@@ -1,0 +1,6 @@
+[
+  { "codigo": "pt", "nome": "Português", "sigla": "PT", "bcp47": "pt-BR", "milhar": ".", "decimal": "," },
+  { "codigo": "en", "nome": "English", "sigla": "EN", "bcp47": "en", "milhar": ",", "decimal": "." },
+  { "codigo": "es", "nome": "Español", "sigla": "ES", "bcp47": "es", "milhar": ".", "decimal": "," },
+  { "codigo": "fr", "nome": "Français", "sigla": "FR", "bcp47": "fr", "milhar": " ", "decimal": "," }
+]

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>IATexto</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      // Override the API base if the workbench is served from a
+      // different origin than the backend. With the dev server's
+      // proxy this is unnecessary; with production deployments
+      // behind a reverse proxy the empty string falls back to
+      // same-origin requests, which Just Works.
+      // window.IATEXTO_API_BASE = "http://127.0.0.1:8000";
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

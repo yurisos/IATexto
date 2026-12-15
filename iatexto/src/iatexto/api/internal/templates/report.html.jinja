@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t("title") }} — {{ projeto }}</title>
+<style>
+  /*FONTES-DO-APP*/
+  /* Fontes do app, embutidas por report.py:
+     texto e títulos em IATexto Sans, documentos em IATexto Leitura, dados
+     em IATexto Mono. */
+  body {
+    font-family: "IATexto Sans", sans-serif;
+    color: #1a1a1a;
+    max-width: 780px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3, .topico h4 { font-family: "IATexto Sans", sans-serif; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.2rem; }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-top: 2.2rem;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.3rem;
+  }
+  .subtitulo { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  p { margin: 0.6rem 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  th { color: #555; font-weight: 600; width: 45%; }
+  table.dados th { width: auto; font-weight: 600; border-bottom: 1px solid #999; }
+  h3 { font-size: 0.95rem; font-weight: 500; margin: 1.4rem 0 0.3rem; color: #333; }
+  .topico { margin-top: 1.6rem; padding-top: 0.2rem; }
+  .topico h4 { font-size: 0.92rem; font-weight: 400; margin: 0 0 0.4rem; }
+  .topico dl { margin: 0; font-size: 0.85rem; }
+  .topico dt { color: #555; font-weight: 600; margin-top: 0.5rem; }
+  .topico dd { margin: 0.15rem 0 0; line-height: 1.5; }
+  .topico ul { margin: 0.15rem 0 0; padding-left: 1.1rem; }
+  /* Textos característicos. A marcação inline segue a mesma convenção
+     da aba "Textos representativos" do app: χ² em negrito, similaridade
+     em itálico, N-TF-IDF sublinhado. Sem o fundo colorido por
+     convergência — em papel ele vira cinza e atrapalha a leitura. */
+  .textos { margin: 0.4rem 0 0; padding: 0; list-style: none; counter-reset: none; }
+  .texto {
+    margin: 0.5rem 0;
+    padding: 0.35rem 0 0.35rem 0.7rem;
+    border-left: 2px solid #ddd;
+    font-size: 0.85rem;
+  }
+  .texto .cabecalho {
+    color: #777;
+    font-size: 0.75rem;
+    font-family: "IATexto Mono", monospace;
+    margin-bottom: 0.2rem;
+  }
+  .texto .corpo { font-family: "IATexto Leitura", sans-serif; line-height: 1.5; }
+  .m-chi2 { font-weight: 700; }
+  .m-simi { font-style: italic; }
+  .m-tfidf { text-decoration: underline; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ccc;
+    font-size: 0.8rem;
+    color: #777;
+  }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <h1>{{ t("title") }}</h1>
+  <div class="subtitulo">{{ t("subtitle", project=projeto, date=gerado_em, version=iatexto_version) }}</div>
+
+  {% for paragrafo in introducao %}
+  <p>{{ paragrafo }}</p>
+  {% endfor %}
+
+  {% for secao in secoes %}
+  <h2>{{ loop.index }}. {{ secao.titulo }}</h2>
+  {% for paragrafo in secao.paragrafos %}
+  <p>{{ paragrafo }}</p>
+  {% endfor %}
+  {% if secao.parametros %}
+  <table>
+    {% for nome, valor in secao.parametros %}
+    <tr><th>{{ nome }}</th><td>{{ valor }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% for tabela in secao.tabelas|default([]) %}
+  {% if tabela.titulo %}<h3>{{ tabela.titulo }}</h3>{% endif %}
+  <table class="dados">
+    <tr>{% for coluna in tabela.colunas %}<th>{{ coluna }}</th>{% endfor %}</tr>
+    {% set destaques = tabela.destaques|default([]) %}
+    {% for linha in tabela.linhas %}{% set i = loop.index0 %}
+    <tr>{% for valor in linha %}{% if [i, loop.index0] in destaques %}<td><b>{{ valor }}</b></td>{% else %}<td>{{ valor }}</td>{% endif %}{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+  {% for topico in secao.topicos|default([]) %}
+  <div class="topico">
+    <h4>{{ t("topic.heading", n=topico.n, label=topico.label) }}</h4>
+    <dl>
+      <dt>N-TF-IDF</dt><dd>{{ topico.n_tfidf }}</dd>
+      <dt>N-Simi</dt><dd>{{ topico.n_simi }}</dd>
+      <dt>χ²</dt><dd>{{ topico.chi2 }}</dd>
+      {% if topico.associadas_positivas %}
+      <dt>{{ t("topic.overrepresented") }}</dt>
+      <dd><ul>{% for item in topico.associadas_positivas %}<li>{{ item }}</li>{% endfor %}</ul></dd>
+      {% endif %}
+      {% if topico.associadas_negativas %}
+      <dt>{{ t("topic.underrepresented") }}</dt>
+      <dd><ul>{% for item in topico.associadas_negativas %}<li>{{ item }}</li>{% endfor %}</ul></dd>
+      {% endif %}
+      {% if topico.textos %}
+      <dt>{{ t("topic.texts", count=topico.textos|length) }}</dt>
+      <dd>
+        <ul class="textos">
+          {% for texto in topico.textos %}
+          <li class="texto">
+            <div class="cabecalho">
+              #{{ texto.rank }}{% if texto.score is not none %} · {{ t("topic.score", value=texto.score) }}{% endif %}{% if texto.metadata %} · {{ texto.metadata|join(" · ") }}{% endif %}
+            </div>
+            <div class="corpo">{% for trecho in texto.trechos %}<span class="{% for marca in trecho.marcas %}m-{{ marca }} {% endfor %}">{{ trecho.texto }}</span>{% endfor %}</div>
+          </li>
+          {% endfor %}
+        </ul>
+      </dd>
+      {% endif %}
+    </dl>
+  </div>
+  {% endfor %}
+  {% endfor %}
+
+  <footer>
+    {{ t("footer") }}
+  </footer>
+</body>
+</html>

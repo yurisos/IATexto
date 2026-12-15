@@ -1,0 +1,33 @@
+{
+  "splash": {
+    "preparing": "préparation",
+    "stageProbe": "démarrage",
+    "stageSpawn": "démarrage du moteur d'analyse",
+    "stageHealth": "chargement des bibliothèques d'analyse",
+    "stageHealthSlow": "chargement en cours",
+    "stageWindow": "démarrage...",
+    "firstRun": "la première ouverture peut être lente",
+    "version": "version {{version}}",
+    "close": "Fermer"
+  },
+  "errors": {
+    "startFailedTitle": "Impossible de démarrer le moteur d'analyse",
+    "healthTimeout": "Le moteur d'analyse n'a pas répondu en {{minutes}} minutes. Voir {{log}}",
+    "backendExited": "Le moteur d'analyse s'est arrêté (code {{code}}) avant de répondre. Voir {{log}}",
+    "spawnTimeout": "Le moteur d'analyse n'a pas répondu dans les 30 secondes au démarrage.",
+    "spawnExited": "Le moteur d'analyse a été arrêté (code {{code}}) pendant l'initialisation.",
+    "externalBackend": "Le moteur d'analyse s'exécute hors de l'application (mode développement). Redémarrez-le manuellement pour appliquer le nouveau dossier.",
+    "gpuSemResposta": "Le moteur d'analyse n'a pas répondu avec le GPU.",
+    "gpuBackendMorreu": "Le moteur d'analyse a été interrompu pendant l'utilisation du GPU (code {{code}}).",
+    "restartNoResponse": "Le moteur d'analyse n'a pas répondu après le redémarrage : {{error}}",
+    "folderNotWritable": "Impossible d'écrire dans le dossier : {{error}}",
+    "emptyPath": "Aucun chemin indiqué."
+  },
+  "dialogs": {
+    "chooseWorkspace": "Choisir le dossier des projets"
+  },
+  "updates": {
+    "previousFolder": "{{nome}} (version précédente {{versao}})",
+    "undoneFolder": "{{nome}} (version {{versao}} annulée)"
+  }
+}

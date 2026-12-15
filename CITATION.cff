@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Ao usar o IATexto, cite o software com a versão usada na análise."
+type: software
+title: "IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina"
+version: "1.0.0-beta.1"
+date-released: "2026-12-14"
+authors:
+  - family-names: "Sousa"
+    given-names: "Yuri Sá Oliveira"
+    orcid: "https://orcid.org/0000-0002-8713-5543"
+url: "https://iatexto.com.br"
+repository-code: "https://github.com/yurisos/IATexto"
+# Partes com licenças diferentes: o LICENSE.md diz qual vale para cada pasta.
+license-url: "https://github.com/yurisos/IATexto/blob/main/LICENSE.md"
+keywords:
+  - lexicometria
+  - análise de dados textuais
+  - aprendizado de máquina
+  - modelagem de tópicos
+  - processamento de linguagem natural

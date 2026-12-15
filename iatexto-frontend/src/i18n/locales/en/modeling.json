@@ -1,0 +1,623 @@
+{
+  "embed": {
+    "kicker": "Step 05 · Semantic representation",
+    "hdr": {
+      "rep": "<b>{{method}}</b> {{dim}} → UMAP <b>{{umap}}</b> dimensions",
+      "repNoDim": "<b>{{method}}</b> → UMAP <b>{{umap}}</b> dimensions",
+      "repTip": "Source space and dimensions resulting from UMAP",
+      "docsTip": "Documents submitted to the semantic representation"
+    },
+    "approachModelTitle": "Approach and model",
+    "approach": {
+      "label": "Approach",
+      "what": "Defines how the documents and vocabulary terms are converted into dense numerical vectors (embeddings) that encode their distributional properties in the corpus. The identification of semantic clusters with HDBSCAN uses these vectors reduced by UMAP, and the representations in the original space serve the similarity computations between topics, terms and documents.\nSBERT: uses inference from pretrained deep neural models. It recognizes paraphrases and synonymy even in small corpora. It is compatible with multilingual corpora and tends to work better with everyday vocabulary.\nDoc2Vec: trains a simple neural model from the vocabulary of the analyzed corpus. It tends to work better in large corpora with specific vocabulary.\nLSA/SVD: reduces the document-term matrix of the corpus to latent co-occurrence dimensions by algebraic decomposition. It is closer to the lexicometric tradition and tends to work better in medium-sized corpora with specific and recurring vocabulary, but it recognizes paraphrases and synonymy less precisely than SBERT.",
+      "multilingualNote": "In a multilingual corpus, only multilingual SBERT models represent equivalent sentences from different languages in the same vector space. Doc2Vec and LSA tend to separate the documents by language, since the vocabularies hardly overlap.",
+      "keepsInvalidDocuments": "Documents without valid vocabulary kept (Step 03). Switching to Doc2Vec or LSA excludes them and redoes Step 03.",
+      "filterReactivated": "Doc2Vec and LSA do not represent a document without vocabulary."
+    },
+    "sbert": {
+      "paramsTitle": "SBERT parameters",
+      "modelLabel": "Pretrained model",
+      "modelWhat": "Defines the multilingual model that converts the documents into dense numerical representations.\nMiniLM: fast; covers most corpora.\nmpnet: better distinguishes nuances of meaning, but is about three times slower.\nQwen3-Embedding: reads up to about 6 thousand words at once and accepts an instruction, but is much slower than the previous ones.\nMiniLM and mpnet read long documents in overlapping chunks of about 80 words and take the weighted mean of the resulting vectors.",
+      "optFast": "fast (default)",
+      "optQuality": "better quality",
+      "optCustom": "other · specify",
+      "emojiCoverage": "This model does not recognize {{pct}}% of the emoji occurrences in the corpus ({{examples}}…), which will be read as an unknown symbol.",
+      "emojiCoverageMost": "Emoji-only texts will be indistinguishable from each other for this model.",
+      "customLabel": "Model name",
+      "customWhat": "Specifies a model from the sentence-transformers library, in the organization/model format, such as a model specialized in a domain or language. Models of the Qwen3-Embedding family, such as 4B and 8B, enable instruction and dimension.",
+      "optQwen": "long context, accepts instruction · very slow",
+      "instruction": {
+        "label": "Instruction (optional)",
+        "what": "Describes the task to the model, and the vectors adjust to the requested criterion (theme, stance, emotion etc.). Without an instruction, the closeness between documents follows the general similarity of content. The instruction is applied as a prefix to each document.",
+        "placeholder": "Preferably in English. E.g.: Identify the main theme of the text"
+      },
+      "dim": {
+        "label": "Vector dimension",
+        "what": "Defines how many dimensions each vector keeps. The model allows truncation with little loss (Matryoshka).",
+        "full": "full"
+      },
+      "wordVectors": {
+        "label": "Term vectors",
+        "what": "Defines how each vocabulary term is positioned in the semantic space of the analysis.\nContextual: mean of the vectors of the documents in which the term occurs, with more weight on the documents in which it is more characteristic (TF-IDF).\nIsolated: the model encodes the most frequent forms of the term in the corpus, without the context of the documents, and takes the mean weighted by the frequency of each. It is the default in a multilingual corpus, in which contextual vectors tend to bring together terms of the same language.",
+        "contextual": "Contextual",
+        "isolated": "Isolated"
+      }
+    },
+    "doc2vec": {
+      "paramsTitle": "Doc2Vec parameters",
+      "vectorSize": {
+        "label": "Vector dimension",
+        "what": "Defines how many dimensions will be used to represent the corpus documents numerically."
+      },
+      "window": {
+        "label": "Context window",
+        "what": "Defines how many neighboring words the model observes around each word during training. Short windows tend to favor syntactic relations; long windows, thematic associations."
+      },
+      "minCount": {
+        "label": "Minimum word frequency",
+        "what": "Discards from the model vocabulary the words with fewer occurrences than the defined number."
+      },
+      "workers": {
+        "label": "Processing cores",
+        "what": "Defines how many CPU processing cores train the model in parallel. With one core, the result is reproducible; with more, training is faster, but the topics may vary slightly with each run."
+      },
+      "epochs": {
+        "label": "Training epochs",
+        "what": "Defines how many times the corpus documents are passed through during training."
+      },
+      "maxVocab": {
+        "label": "Maximum vocabulary size",
+        "what": "Defines the maximum number of distinct words in the model vocabulary, keeping the most frequent.",
+        "all": "full"
+      },
+      "dm": {
+        "label": "Architecture",
+        "what": "Defines how Doc2Vec relates the document vector to the words it contains.\nPV-DBOW: trains with the terms of the whole document and is usually the best option.\nPV-DM: also considers the neighbors of each occurrence."
+      },
+      "hs": {
+        "label": "Output function",
+        "what": "Defines how the model computes the probability of each word at each step."
+      }
+    },
+    "lsa": {
+      "paramsTitle": "LSA / SVD parameters",
+      "matrix": {
+        "label": "Input matrix",
+        "what": "Defines which document-term matrix the SVD decomposes.\nTF-IDF: combines the frequency of each term in the document with its rarity in the corpus.\nCounts: uses the raw count and favors frequent terms and long documents.\nBinary: records only presence or absence."
+      },
+      "matrixTfidfDesc": "classic weighting · recommended",
+      "matrixCountsDesc": "raw counts",
+      "matrixBinaryLabel": "Binary",
+      "matrixBinaryDesc": "presence/absence",
+      "nComponents": {
+        "label": "Latent dimensions",
+        "what": "Defines how many dimensions the SVD extracts. Each dimension is a co-occurrence pattern of terms that tend to appear in the same documents. Few dimensions tend to merge distinct themes; many tend to preserve occasional co-occurrences and bring the result closer to the original matrix."
+      },
+      "nIter": {
+        "label": "Computation iterations",
+        "what": "Defines how many times the algorithm refines the solution."
+      },
+      "algorithm": {
+        "label": "Computation method",
+        "what": "Defines which implementation performs the decomposition.\nRandomized: approximates the solution and is much faster on large matrices.\nArpack: is deterministic, but takes longer."
+      },
+      "singularWeight": {
+        "label": "Dimension weight",
+        "what": "Defines how much the singular value of each dimension weighs in the comparison between documents.\nFull (classic LSA): each dimension weighs by its singular value, which preserves the structure of the matrix. The first ones, which tend to capture the most recurring vocabulary, tend to interfere more in the comparison.\nDampened: each dimension weighs by the square root of its singular value.\nNone: all dimensions weigh the same, including the last ones, which tend to capture occasional co-occurrences.",
+        "full": "Full",
+        "half": "Dampened",
+        "none": "None"
+      }
+    },
+    "umap": {
+      "title": "Dimensionality reduction (UMAP)",
+      "nComponents": {
+        "label": "Dimensions of the reduced space",
+        "what": "Defines in how many dimensions the vectors are projected before clustering. Few dimensions compress the space and tend to merge close topics. Increasing the number of dimensions preserves subtler distinctions, but can make density clustering harder."
+      },
+      "nNeighbors": {
+        "label": "Number of neighbors",
+        "what": "Defines how many neighbors UMAP consults to estimate the local structure of the semantic space. Low values preserve local themes, but can fragment the generated topics. High values favor the overall structure and tend to merge close themes."
+      },
+      "minDist": {
+        "label": "Minimum distance (UMAP)",
+        "what": "Defines how close UMAP can bring similar documents in the reduced space. Low values form compact groups, which favor density clustering. High values spread the documents across the reduced space and make the boundaries between topics less sharp."
+      },
+      "nJobs": {
+        "label": "Processing cores",
+        "what": "Defines how many CPU processing cores UMAP uses. The value −1 uses all of them. With one core, the projection is reproducible, but the computation is slower."
+      }
+    },
+    "run": {
+      "title": "Run",
+      "help": {
+        "what": "Shows the run phases of the semantic representation."
+      },
+      "notRun": "Waiting for the step to run.",
+      "running": "Running",
+      "stopping": "Stopping…",
+      "interrupted": "Run stopped at: {{phase}}.",
+      "interruptedBefore": "Run stopped before this step.",
+      "failed": "The run failed · details in the Log.",
+      "previous": "Redoing first: {{stage}}",
+      "remaining": "~{{time}} left",
+      "epochs": "epoch {{done}} of {{total}}",
+      "phases": {
+        "carregar": {
+          "sbert": "Load the model",
+          "doc2vec": "Prepare the corpus",
+          "lsa": "Prepare the matrix"
+        },
+        "documentos": {
+          "sbert": "Document vectors",
+          "doc2vec": "Train Doc2Vec",
+          "lsa": "Decompose the matrix (SVD)"
+        },
+        "vocabulario": "Vocabulary vectors",
+        "reduzir": "Reduce dimensions (UMAP)"
+      }
+    },
+    "wordMap": {
+      "title": "Semantic map preview",
+      "configTitle": "Semantic map preview configuration",
+      "configure": "Configure semantic map preview",
+      "nFilterSection": "Documents with the term (N)",
+      "min": "Minimum",
+      "max": "Maximum",
+      "wordLimitSection": "Term limit",
+      "topN": "Maximum terms (those with the highest N)",
+      "allPlaceholder": "all",
+      "fontSizeSection": "Font size (px)",
+      "reduceExtremes": "Compress extremes (log)",
+      "emptyNotApplied": "Configure and run the map to view it.",
+      "runSameParams": "Run with the same parameters",
+      "runDefaults": "Run with defaults",
+      "configureAndRun": "Configure and run",
+      "help": {
+        "what": "Vocabulary terms are positioned in a 2D/3D UMAP projection based on their vector representations."
+      }
+    },
+    "side": {
+      "currentConfig": "Representation summary",
+      "kApproach": "approach",
+      "kModel": "model",
+      "kMatrix": "matrix",
+      "kFactors": "dimensions",
+      "kSingularWeight": "dimension weight",
+      "kDimension": "dimension",
+      "weight": {"full": "full", "half": "dampened", "none": "none"},
+      "kUmap": "UMAP",
+      "kNeighbors": "neighbors",
+      "kMinDist": "minimum distance",
+      "kReproducible": "reproducible",
+      "kVariance": "retained variance",
+      "varianceHint": "Share of the variance of the decomposed matrix that the LSA dimensions keep",
+      "kNoVector": "terms without a vector",
+      "noVectorHint": "Terms below the Doc2Vec minimum frequency have no vector and are left out of N-Simi, the semantic map and the semantic network.",
+      "kChunked": "documents in chunks",
+      "chunkedHint": "Documents above the model limit, encoded in overlapping parts and joined by the weighted mean.",
+      "kDevice": "device",
+      "device": {"gpu": "GPU · {{gpu}}", "cpu": "CPU", "oom": "CPU · GPU out of memory", "falha": "CPU · the GPU failed"},
+      "deviceHint": "Device on which the vectors were computed. CPU and GPU generate slightly different vectors, which can change the topics found.",
+      "yes": "yes",
+      "no": "no",
+      "about": "Converts each document of the corpus into a numerical vector representation, which stores distributional characteristics of the text and places it in a multidimensional space where the closeness between words and documents indicates semantic similarities. The generated visualization allows exploring semantic relations between the words of the corpus, projected onto a reduced version (2D or 3D) of the vector space shared with the documents.",
+      "kWordVectors": "term vectors"
+    }
+  },
+  "topics": {
+    "kicker": "Step 06 · Topic modeling",
+    "method": {
+      "label": "Clustering method",
+      "what": "Defines how the documents are grouped into topics.\nHDBSCAN: groups by density in the reduced space of Step 05. Documents outside the dense regions stay unclassified.\nCHD: divides the corpus into successive bipartitions based on co-occurrence patterns in the vocabulary (Reinert method). The unclassified are left out of the Step 07 reduction of unclassified.\nSupervised: each value of a topic variable from Step 01 becomes a category. Documents without a value stay unclassified.",
+      "hdbscan": "HDBSCAN",
+      "chd": "CHD",
+      "supervised": "Supervised",
+      "supervisedUnavailable": "Unavailable: no variable of type topic was defined in Step 01."
+    },
+    "chdTitle": "Descending Hierarchical Classification",
+    "chdNClasses": {
+      "label": "Number of terminal classes",
+      "what": "Defines how many terminal classes the divisions produce. More classes tend to generate smaller and more specific topics; classes below the minimum size do not become topics, so the final number is usually smaller."
+    },
+    "chdMincl": {
+      "label": "Minimum class size",
+      "what": "Defines how many documents a class must have to become a topic. In automatic mode, as in IRaMuTeQ, it is the total of documents from Step 02, including those that Step 03 excluded for lack of vocabulary, divided by the number of terminal classes. A smaller class is merged back into the class it came from, if that class reaches the minimum and no other part of it became a topic; otherwise, its documents stay unclassified.",
+      "auto": "automatic",
+      "autoValue": "automatic · {{n}}"
+    },
+    "chdCriterio": {
+      "label": "Next division",
+      "what": "Defines which class is divided in the next iteration.\nSize: always divides the largest, like IRaMuTeQ 0.8 alpha 7.\nHeterogeneity: divides the one with the most heterogeneous vocabulary (criterion proposed by Pierre Ratinaud, JADT 2018).",
+      "tamanho": "Size",
+      "heterogeneidade": "Heterogeneity"
+    },
+    "supervised": {
+      "label": "Supervised mode",
+      "what": "Uses the values of a variable of type topic (Step 01), without automatic clustering.",
+      "on": "on",
+      "off": "off (HDBSCAN)"
+    },
+    "topicVar": {
+      "label": "Topic variable",
+      "what": "Defines the variable whose values assign the documents to topics.",
+      "selectPlaceholder": "Select"
+    },
+    "hdbscanTitle": "Clustering with HDBSCAN",
+    "minClusterSize": {
+      "label": "Minimum topic size",
+      "what": "Defines how many documents a topic must gather. Below that, the documents stay unclassified. Smaller values tend to generate more topics with more specific content. Larger values, fewer and broader topics, and more unclassified documents."
+    },
+    "minSamples": {
+      "label": "Minimum core density",
+      "what": "Defines how many close neighbors a document must have to enter the core of a topic. More neighbors: fewer classified documents, more cohesive topics."
+    },
+    "leafSize": {
+      "label": "Leaf size for neighbor search",
+      "what": "Defines how many points each node of the neighbor search tree holds. It mainly affects the run time, but it can change the topic of some documents."
+    },
+    "selectionMethod": {
+      "label": "Topic selection criterion",
+      "what": "Defines how the algorithm chooses the topics in the cluster hierarchy.\nEOM: chooses the most stable clusters, at any level; it tends to generate few broad topics of unequal sizes.\nLeaf: chooses the clusters at the base of the hierarchy; it tends to generate more topics, specific and of closer sizes."
+    },
+    "extractionTitle": "Topic extraction parameters",
+    "topNWords": {
+      "label": "Terms per topic (N-TF-IDF and N-Simi)",
+      "what": "Defines the maximum number of characteristic terms of each topic in the N-TF-IDF and N-Simi lists. Only terms present in at least 2 documents of the topic are included."
+    },
+    "labelSource": {
+      "label": "Labels by",
+      "what": "Defines from which term list the automatic topic labels come: N-TF-IDF, N-Simi or χ². Switching does not redo the model; edited labels and masks remain in effect.",
+      "refinedNote": "Refined model. This preview shows the initial model.",
+      "fallbackNote_one": "{{count}} topic without a term in {{source}} · label by N-TF-IDF",
+      "fallbackNote_other": "{{count}} topics without a term in {{source}} · label by N-TF-IDF"
+    },
+    "idfWeighting": {
+      "label": "Weight by rarity across topics",
+      "what": "Multiplies N-TF-IDF by an IDF computed across topics, which reduces the weight of the terms most frequent across the set of topics, without taking them off the list. It affects only N-TF-IDF and the size of the terms in the clouds.",
+      "on": "on",
+      "off": "off"
+    },
+    "previewTitle_one": "Preview of {{count}} identified topic",
+    "previewTitle_other": "Preview of {{count}} identified topics",
+    "previewCounts": "{{classified}}/{{total}} · {{pct}}% classified",
+    "cardHeader": "Topic {{n}} · N = {{count}} · {{pct}}%",
+    "side": {
+      "summary": "Model summary",
+      "kTopics": "topics",
+      "kClassified": "classified",
+      "kLabels": "labels",
+      "labelsValue": "{{source}} · {{count}} terms",
+      "kSize": "documents per topic",
+      "sizeHint": "Documents per topic, without the unclassified.",
+      "kRange": "range",
+      "rangeValue": "{{min}} to {{max}}",
+      "kMedian": "median",
+      "kMean": "mean",
+      "kMethod": "method",
+      "kVariable": "variable",
+      "kMinClusterSize": "minimum size",
+      "kChdRequested": "classes requested",
+      "kChdMin": "minimum per class",
+      "chdMinAuto": "{{n}} (automatic)",
+      "kChdRetained": "classes kept",
+      "kChdBelow": "below the minimum",
+      "chdBelowValue": "{{classes}} classes · {{docs}} documents",
+      "kChdNoTerms": "no remaining terms",
+      "chdNoTermsHint": "Documents that lost all their terms in the CHD cuts.",
+      "kChdCriterion": "next division",
+      "about": "Groups the documents into topics. HDBSCAN identifies high-density regions in the vector space; CHD successively divides the corpus by vocabulary; the supervised mode uses the values of a variable of type topic."
+    },
+    "maxChi2Words": {
+      "label": "Terms per topic (χ²)",
+      "what": "Defines the maximum number of terms in the χ² vocabulary of each topic, keeping those with the highest score. The limit affects the marking of the texts, scores, networks and report; the associations table keeps all tested terms."
+    }
+  },
+  "refine": {
+    "kicker": "Step 07 · Refinement",
+    "ctxUpdating": "updating the model with the current configuration…",
+    "ctxWaiting": "waiting for the Step 06 modeling",
+    "ctxLoading": "loading…",
+    "ctxLoadFailed": "failed to load",
+    "snapshotUnavailable": "record unavailable",
+    "ctxOutliersReduced": "unclassified reduced",
+    "ctxOutliersReducedTip": "Part of the unclassified was classified into topics in the Unclassified tab",
+    "ctxExcluded_one": "<b>{{n}}</b> excluded",
+    "ctxExcluded_other": "<b>{{n}}</b> excluded",
+    "ctxExcludedTip": "Excluded topics: their documents went back to unclassified",
+    "outliersSuccess_one": "Reduction complete · {{n}} document classified",
+    "outliersSuccess_other": "Reduction complete · {{n}} documents classified",
+    "fusionSuccess": "Merge applied · {{before}} → {{after}} topics",
+    "labelsRestored": "Automatic labels restored",
+    "labelsUpdated_one": "{{count}} label updated",
+    "labelsUpdated_other": "{{count}} labels updated",
+    "preFusionRestored": "Original labels of the initial model restored",
+    "preFusionUpdated_one": "{{count}} label of the initial model updated",
+    "preFusionUpdated_other": "{{count}} labels of the initial model updated",
+    "excludeConfirmTitle_one": "Exclude {{count}} topic?",
+    "excludeConfirmTitle_other": "Exclude {{count}} topics?",
+    "excludeConfirmMessage_one": "Topic {{ids}} · {{docs}} documents go back to unclassified. The model is refitted and the topics are renumbered. It can be undone with «restore», on the bar, until the next merge or reduction of unclassified.",
+    "excludeConfirmMessage_other": "Topics {{ids}} · {{docs}} documents go back to unclassified. The model is refitted and the topics are renumbered. It can be undone with «restore», on the bar, until the next merge or reduction of unclassified.",
+    "pendingN_one": "{{count}} change",
+    "pendingN_other": "{{count}} changes",
+    "discardLink": "discard",
+    "excludeConfirmOk": "Exclude topics",
+    "excludeSuccess_one": "{{count}} topic excluded · {{remaining}} topics remaining",
+    "excludeSuccess_other": "{{count}} topics excluded · {{remaining}} topics remaining",
+    "restoreSuccess": "Excluded topics restored · {{count}} topics",
+    "tabs": {
+      "fusion": "Merge",
+      "outliers": "Unclassified",
+      "topics": "Topics",
+      "masks": "Masks"
+    },
+    "masks": {
+      "original": "Original",
+      "title": "Mask",
+      "newButton": "New mask",
+      "none": "No mask. The results use the Original labels.",
+      "showToggle": "show in the results",
+      "shownOn": "shown in the results",
+      "shownOff": "not shown",
+      "shownTitle": "Shown in the results",
+      "cardCoverage": "topics {{count}}/{{total}}",
+      "menuTitle": "Mask actions",
+      "nameLabel": "Mask name",
+      "nameEmpty": "Give the mask a name.",
+      "newTitle": "New mask",
+      "duplicateTitle": "Duplicate {{name}}",
+      "copyOf": "{{name}} (copy)",
+      "renameTitle": "Rename {{name}}",
+      "deleteTitle": "Delete the mask {{name}}?",
+      "deleteMessage": "The labels of this mask are deleted. The other masks and the model do not change.",
+      "deleteOk": "Delete mask",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "exportTip": "Download the label spreadsheet of this mask (.xlsx)",
+      "importTip": "Import the labels from a spreadsheet (.xlsx or .csv) into this mask",
+      "delete": "Delete mask",
+      "newEmpty": "New empty mask",
+      "searchPlaceholder": "search",
+      "staleTitle": "Out-of-date mask",
+      "staleNote": "Topics renumbered by a new modeling. Check and save to reapply.",
+      "scopeTopics": "Topics",
+      "scopePreFusion": "Pre-merge topics",
+      "scopeVocabulary": "Model vocabulary",
+      "scopeMetadata": "Variables",
+      "save": "Save",
+      "fillFromCurrent": "Fill empty topics with the Original labels",
+      "exported": "Spreadsheet of {{name}} exported",
+      "imported_one": "{{count}} label imported · {{skipped}} rows ignored",
+      "imported_other": "{{count}} labels imported · {{skipped}} rows ignored",
+      "importBadFormat": "File without the scope, key and label columns.",
+      "importEmpty": "No usable row in the file.",
+      "vocabulary": {
+        "loading": "Loading the vocabulary core…",
+        "noMatch": "No term matches the search.",
+        "coreHint": "{{count}} of {{total}} terms",
+        "truncated_one": "{{count}} more term without a label.",
+        "truncated_other": "{{count}} more terms without a label.",
+        "extraTitle": "outside the core · came from the search or from a spreadsheet",
+        "collision": "Same label for different terms ({{labels}}): they stay separate in the data and in the results.",
+        "outsideTitle_one": "{{count}} label outside the current vocabulary:",
+        "outsideTitle_other": "{{count}} labels outside the current vocabulary:",
+        "prune_one": "Clear {{count}} label",
+        "prune_other": "Clear {{count}} labels",
+        "outsideCore": "outside the core:",
+        "orderLabel": "order",
+        "order": {
+          "topic": "by topic",
+          "alpha": "alphabetical",
+          "n": "by N (documents)"
+        },
+        "extraSection": "outside the core",
+        "termTitle": "N = {{n}} classified documents · topics {{topics}}"
+      },
+      "metadata": {
+        "loading": "Loading the variables…",
+        "none": "This project has no context variables.",
+        "noMatch": "No variable matches the search.",
+        "analysis": "Categorical",
+        "analysisHint": "considered in the associations (χ²), in the CA and in the network of topics, words and context variables",
+        "descriptive": "Descriptive",
+        "descriptiveHint": "only describe: Corpus tab, variables line, UMAP tooltip",
+        "boolean": "present",
+        "namePlaceholder": "variable name",
+        "nameTitle": "Label for the variable name. It changes only the name, not the values",
+        "truncated": "{{shown}} of {{total}}",
+        "rare_one": "{{count}} rare value, left out of the results",
+        "rare_other": "{{count}} rare values, left out of the results",
+        "excludedTitle": "Left out of the results:",
+        "excludedHint": "they do not appear in any result.",
+        "excludedItem": "{{name}} ({{n}} values · {{reason}})",
+        "reason": {
+          "constant": "single value",
+          "rare": "all values below the minimum frequency"
+        }
+      },
+      "unsavedTitle": "There are unsaved changes in this mask",
+      "savedAll_one": "{{count}} change saved in {{name}}",
+      "savedAll_other": "{{count}} changes saved in {{name}}",
+      "createFromCurrent": "New with the Original labels",
+      "searchVocabulary": "search or add term",
+      "filter": {
+        "all": "all",
+        "pending": "pending",
+        "done": "with label"
+      },
+      "clearScopeNamed": "Clear {{scope}}",
+      "clearScopeTitle": "Clear {{scope}}?",
+      "clearScopeMessage_one": "{{count}} label of {{scope}} in the mask {{name}} is deleted. The deletion is only saved when you save.",
+      "clearScopeMessage_other": "{{count}} labels of {{scope}} in the mask {{name}} are deleted. The deletion is only saved when you save.",
+      "clearScopeOk": "Clear",
+      "clearAll": "Clear all",
+      "clearAllTitle": "Clear the mask {{name}}?",
+      "clearAllMessage": "The topic, vocabulary and variable labels of this mask are deleted. Nothing is saved until you save.",
+      "clearAllOk": "Clear all",
+      "staleShort": "out of date · check and save"
+    },
+    "saving": "Saving…",
+    "applyLabels": "Apply labels",
+    "clear": "Clear",
+    "draftsDiscarded": "The topics were renumbered. The drafts by topic number were discarded.",
+    "excluding": "Excluding…",
+    "excludeBtn_one": "Exclude {{count}} topic",
+    "excludeBtn_other": "Exclude {{count}} topics",
+    "restoreFusionTitle": "Undo the merge?",
+    "restoreFusionMessage": "The model is reset to the initial topics, with the pre-merge labels. Labels given to the merged topics are deleted.",
+    "restoreFusionUndoesLater": "The reduction of unclassified and the exclusions made after the merge are also undone.",
+    "restoreFusionOk": "Undo",
+    "restoreFusionSuccess": "Merge undone · {{count}} topics",
+    "restoreUnavailable": "Restoring unavailable: there was a merge or a reduction of unclassified. Run Step 06 again.",
+    "applying": "Applying…",
+    "bySelection": "by selection",
+    "fusionManual": {
+      "emptyHint": "empty · click the topics",
+      "labelPlaceholder": "label (optional)",
+      "labelTitle": "Label of the merged topic · empty = automatic",
+      "removeGroup": "Remove group",
+      "newGroup": "New group",
+      "docs_one": "{{n}} document",
+      "docs_other": "{{n}} documents",
+      "nearTitle": "Merge this topic and its neighbor into G{{group}}. The number is the mean cosine distance to it (1 − similarity)",
+      "nearTitleRemove": "Remove this topic and its neighbor from G{{group}}",
+      "nearMany": "{{count}} topics",
+      "summary": "result: {{before}} → {{after}} topics",
+      "largest": "largest: {{docs}} documents (G{{group}})",
+      "pending_one": "{{groups}} needs at least 2 topics for the merge to take place",
+      "pending_other": "{{groups}} need at least 2 topics for the merge to take place",
+      "tooFew": "fewer than 2 topics would remain",
+      "noDestination": "no destination",
+      "confirmTitle_one": "Merge {{count}} group?",
+      "confirmTitle_other": "Merge {{count}} groups?",
+      "confirmMessage": "{{groups}} · {{before}} → {{after}} topics. The merge can only be done once, by either criterion.",
+      "confirmOk": "Merge"
+    },
+    "applyFusion": "Apply merge",
+    "merging": "Merging…",
+    "hist": {
+      "calculating": "Computing the preview of the reduction of unclassified…",
+      "noOutliers": "No unclassified document. The reduction has no effect in this model.",
+      "xAxis": "Cosine to the nearest centroid (0 = neutral)",
+      "thresholdCos": "cos ≥ {{value}}",
+      "thresholdShare": "closer to the topic centroid than {{pct}}% of the classified"
+    },
+    "side": {
+      "title": "Refinement summary",
+      "kRenamed": "topics renamed",
+      "renamedHint": "Topics with a label edited in the Original. Mask labels are not considered.",
+      "kOutliers": "reduction of unclassified",
+      "kFusion": "merge",
+      "kExcluded": "topics excluded",
+      "kBeforeAfter": "initial → current",
+      "kTopicsBeforeAfter": "topics",
+      "kClassifiedBeforeAfter": "classified",
+      "beforeAfterHint": "Step 06 model → current model, with all refinement operations",
+      "kMask": "active mask",
+      "applied": "applied",
+      "about": "Optional adjustments to the model: renaming, excluding and merging topics, as well as reducing the unclassified. Masks change only the displayed labels. Exclusion, merging and reduction of unclassified can be undone as long as no later operation prevents it. Rerunning Step 06 returns to the initial model."
+    },
+    "topics": {
+      "title": "Edit",
+      "viewLabels": "Labels",
+      "viewExclude": "Exclusion",
+      "restoreLink": "restore",
+      "reset": "Reset to automatic labels",
+      "resetTitle": "Reset labels",
+      "resetModelMessage": "All topics return to the automatic labels. The edited labels are lost.",
+      "resetOk": "Reset",
+      "excludeHint": "click the topics to be excluded",
+      "marked_one": "{{count}} marked · {{docs}} documents → unclassified",
+      "marked_other": "{{count}} marked · {{docs}} documents → unclassified",
+      "excludedCount_one": "{{count}} excluded",
+      "excludedCount_other": "{{count}} excluded"
+    },
+    "history": {
+      "title": "History",
+      "empty": "no operation · initial model",
+      "outliers": "unclassified reduced",
+      "outliersAt": "unclassified reduced · similarity ≥ {{value}}",
+      "fusion": "merge",
+      "fusionCut": "merge · cut {{value}}",
+      "fusionTarget_one": "merge · target of {{count}} topic",
+      "fusionTarget_other": "merge · target of {{count}} topics",
+      "fusionManual_one": "merge by selection · {{count}} group",
+      "fusionManual_other": "merge by selection · {{count}} groups",
+      "exclude_one": "exclusion of {{count}} topic",
+      "exclude_other": "exclusion of {{count}} topics",
+      "restoreExcluded": "excluded restored",
+      "restoreFusion": "merge undone",
+      "labels_one": "{{count}} label saved",
+      "labels_other": "{{count}} labels saved",
+      "labelsReset": "labels reset to automatic",
+      "labelsPreFusion_one": "{{count}} pre-merge label saved",
+      "labelsPreFusion_other": "{{count}} pre-merge labels saved",
+      "labelsPreFusionReset": "pre-merge labels restored",
+      "restoreOutliers": "reduction of unclassified undone"
+    },
+    "more": "More actions",
+    "docsShort_one": "{{n}} document",
+    "docsShort_other": "{{n}} documents",
+    "help": {
+      "topics": {
+        "what": "Editing of the Original labels and exclusion of topics. The labels are used throughout the app and in the exports, being replaced only by an active mask. Exclusion returns the topic's documents to the unclassified and resets the numbering of the topics."
+      },
+      "fusion": {
+        "what": "Merges close topics into new categories, and the model is recomputed with the final solution. The merge can be done in two ways, but it is carried out only once.\nBy the dendrogram: a cut in the similarity tree or at a point of the CHD divisions, when applicable, defines the new groupings.\nBy selection: the groups of topics are defined manually.\nIn the similarity tree, the distance between two topics is 1 − the cosine between their centroids (the mean of the vectors of their documents), from 0 to 2; when there is more than one topic, the height of the junction is the mean of the distances between pairs. In the CHD tree, the height follows the order of the divisions and merging is equivalent to stopping the CHD earlier."
+      },
+      "outliers": {
+        "what": "Assigns each unclassified document to the topic with the nearest centroid, if the cosine to it meets the set threshold. The cosine ranges from −1 to 1, and 0 is neutral. High thresholds classify fewer documents. Low thresholds classify more, but the added documents affect the vocabulary extraction and the topic centroid more."
+      },
+      "masks": {
+        "what": "Alternative labels for topics, vocabulary and variables (another language, another nomenclature), saved under a name. The displayed mask replaces the labels throughout the app, including in the exports, without changing the model."
+      }
+    },
+    "fusion": {
+      "titleBefore": "Group by",
+      "titleAfter": "Pre-merge labels",
+      "viewDendro": "Dendrogram",
+      "viewSelection": "Selection",
+      "groupsTitle": "Groups",
+      "treeChd": "CHD tree",
+      "treeSimilarity": "Similarity tree",
+      "treeChdUnavailable": "The CHD tree no longer represents the topics: there was a merge outside a whole branch.",
+      "chdKeeps": "the CHD tree remains valid",
+      "chdBreaks": "the CHD tree is invalidated: {{groups}} are not whole branches",
+      "distance": "distance (1 − mean similarity)",
+      "topicsAfter": "topics after",
+      "groups_one": "{{count}} group",
+      "groups_other": "{{count}} groups",
+      "noGroups": "no group at this cut",
+      "appliedInfo": "{{before}} → {{after}} topics",
+      "undoLink": "undo merge",
+      "cannotUndo": "cannot undo",
+      "restoreLabels": "Restore pre-merge labels",
+      "resetTitle": "Restore pre-merge labels?",
+      "resetMessage": "The pre-merge topics return to the labels they had at the time of the merge. The edits made afterwards are lost.",
+      "legend": "no. · pre-merge label · → current topic",
+      "confirmTitle": "Merge {{before}} → {{after}} topics?",
+      "masksMigrate_one": "The mask {{names}} moves the topic labels to the pre-merge scope. The merged topics have no label until they are updated. Undoing the merge brings the labels back.",
+      "masksMigrate_other": "The masks {{names}} move the topic labels to the pre-merge scope. The merged topics have no label until they are updated. Undoing the merge brings the labels back."
+    },
+    "outliers": {
+      "title": "Reduce unclassified",
+      "minSimilarity": "minimum cosine",
+      "chdUnavailable": "The topics were identified by CHD, and the reduction of unclassified is not advised.",
+      "unclassified_one": "{{n}} unclassified",
+      "unclassified_other": "{{n}} unclassified",
+      "reassignN": "Classify {{n}}",
+      "reducedInfo": "{{before}} → {{after}} unclassified",
+      "restoreLink": "restore",
+      "cannotUndo": "cannot undo",
+      "cannotUndoTitle": "A merge or exclusion was made after the reduction of unclassified. Undo that procedure or run Step 06 again.",
+      "restored": "Reduction undone · {{count}} unclassified",
+      "thresholdUsed": "minimum cosine {{value}}",
+      "reassignedTotal_one": "{{n}} document classified",
+      "reassignedTotal_other": "{{n}} documents classified",
+      "colTopic": "no.",
+      "colLabel": "topic",
+      "colReceived": "received"
+    }
+  }
+}

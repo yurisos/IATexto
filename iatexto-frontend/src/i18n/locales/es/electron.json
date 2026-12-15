@@ -1,0 +1,33 @@
+{
+  "splash": {
+    "preparing": "preparando",
+    "stageProbe": "iniciando",
+    "stageSpawn": "iniciando el motor de análisis",
+    "stageHealth": "cargando las bibliotecas de análisis",
+    "stageHealthSlow": "todavía cargando",
+    "stageWindow": "iniciando...",
+    "firstRun": "la primera apertura puede ser lenta",
+    "version": "versión {{version}}",
+    "close": "Cerrar"
+  },
+  "errors": {
+    "startFailedTitle": "No se pudo iniciar el motor de análisis",
+    "healthTimeout": "El motor de análisis no respondió en {{minutes}} minutos. Vea {{log}}",
+    "backendExited": "El motor de análisis terminó (código {{code}}) antes de responder. Vea {{log}}",
+    "spawnTimeout": "El motor de análisis no respondió en 30 segundos al iniciar.",
+    "spawnExited": "El motor de análisis se cerró (código {{code}}) durante la inicialización.",
+    "externalBackend": "El motor de análisis se está ejecutando fuera de la aplicación (modo de desarrollo). Reinícielo manualmente para aplicar la nueva carpeta.",
+    "gpuSemResposta": "El motor de análisis no respondió con la GPU.",
+    "gpuBackendMorreu": "El motor de análisis se interrumpió durante el uso de la GPU (código {{code}}).",
+    "restartNoResponse": "El motor de análisis no respondió después de reiniciarse: {{error}}",
+    "folderNotWritable": "No es posible escribir en la carpeta: {{error}}",
+    "emptyPath": "No se indicó ninguna ruta."
+  },
+  "dialogs": {
+    "chooseWorkspace": "Elegir carpeta de proyectos"
+  },
+  "updates": {
+    "previousFolder": "{{nome}} (versión anterior {{versao}})",
+    "undoneFolder": "{{nome}} (versión {{versao}} deshecha)"
+  }
+}

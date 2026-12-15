@@ -1,0 +1,1219 @@
+{
+  "fonte": "Universal Dependencies",
+  "parametros": {
+    "k": 20,
+    "limiar": 0.9,
+    "min_total": 5,
+    "min_letras": 1
+  },
+  "registro_sha256": "cb92467cae51ad7d5329eb1973b0e229f4e51062fd0698a0c8ed9190e905d793",
+  "idiomas": {
+    "cs": {
+      "formas": 811,
+      "auxiliares_do_registro": [
+        "být",
+        "bývat",
+        "bývávat"
+      ],
+      "treebanks": {
+        "cac": {
+          "repositorio": "UD_Czech-CAC",
+          "commit": "798f89716ae5a96e86042df7d394d56787e2e213",
+          "data": "2026-05-06",
+          "palavras": 424162
+        },
+        "cltt": {
+          "repositorio": "UD_Czech-CLTT",
+          "commit": "4a970dd58c4231a3d66d3cdb6aea16afb30c536d",
+          "data": "2026-05-06",
+          "palavras": 29303
+        },
+        "fictree": {
+          "repositorio": "UD_Czech-FicTree",
+          "commit": "608ea20cd6dab18dcb19602859797b0795a251c2",
+          "data": "2026-05-06",
+          "palavras": 134571
+        },
+        "pdtc": {
+          "repositorio": "UD_Czech-PDTC",
+          "commit": "6d206ec7d337a7f76f34ddfc82893389cabbd76d",
+          "data": "2026-05-06",
+          "palavras": 2839210
+        },
+        "pud": {
+          "repositorio": "UD_Czech-PUD",
+          "commit": "04562ea6dbe2ad7f935ded06bf7b8a573f66e835",
+          "data": "2026-05-06",
+          "palavras": 15698
+        }
+      },
+      "excluidas": {
+        "poetry": "época: poesia do séc. XIX"
+      }
+    },
+    "de": {
+      "formas": 389,
+      "auxiliares_do_registro": [
+        "dürfen",
+        "haben",
+        "können",
+        "mögen",
+        "müssen",
+        "sein",
+        "sollen",
+        "tun",
+        "werden",
+        "wollen"
+      ],
+      "treebanks": {
+        "gsd": {
+          "repositorio": "UD_German-GSD",
+          "commit": "ce54dbe9c6a5640c93e9952f069f582f6cd1f9fc",
+          "data": "2026-05-06",
+          "palavras": 245282
+        },
+        "hdt": {
+          "repositorio": "UD_German-HDT",
+          "commit": "8359ac9bdf5e96fdc64c519d28d74882d8c01bad",
+          "data": "2026-05-06",
+          "palavras": 2815643
+        },
+        "pud": {
+          "repositorio": "UD_German-PUD",
+          "commit": "4defdfb1ad1b5f0d68f430144a27bdbf7ac04734",
+          "data": "2026-05-06",
+          "palavras": 18055
+        }
+      },
+      "excluidas": {
+        "lit": "época: fragmentos do primeiro Romantismo"
+      }
+    },
+    "el": {
+      "formas": 194,
+      "auxiliares_do_registro": [
+        "bèssere",
+        "echo",
+        "ime",
+        "ste",
+        "steo",
+        "ènna",
+        "èrkome",
+        "έχου",
+        "έχω",
+        "ας",
+        "είμαι",
+        "είμι",
+        "εννά",
+        "θέλω",
+        "θα",
+        "να"
+      ],
+      "treebanks": {
+        "gdt": {
+          "repositorio": "UD_Greek-GDT",
+          "commit": "005bb3e0853a40f95162aab35177250c6f1c7328",
+          "data": "2026-05-06",
+          "palavras": 54287
+        },
+        "gud": {
+          "repositorio": "UD_Greek-GUD",
+          "commit": "0a105ccb2733002df6df3cabb034cbc0a2340233",
+          "data": "2026-05-06",
+          "palavras": 20450
+        }
+      },
+      "excluidas": {
+        "cretan": "variedade: dialeto cretense",
+        "glcii": "aprendiz: Greek Learner Corpus",
+        "lesbian": "variedade: dialeto de Lesbos",
+        "messinian": "variedade: dialeto messênio"
+      }
+    },
+    "en": {
+      "formas": 204,
+      "auxiliares_do_registro": [
+        "be",
+        "can",
+        "could",
+        "dare",
+        "do",
+        "get",
+        "have",
+        "may",
+        "might",
+        "must",
+        "need",
+        "ought",
+        "shall",
+        "should",
+        "will",
+        "would"
+      ],
+      "treebanks": {
+        "atis": {
+          "repositorio": "UD_English-Atis",
+          "commit": "3ba83a5ded2c2b6e69ea2fa862806a892ae62a53",
+          "data": "2026-05-06",
+          "palavras": 60967
+        },
+        "childes": {
+          "repositorio": "UD_English-CHILDES",
+          "commit": "92d3cf4c7c567bdebfe412573fecb7ec93332c30",
+          "data": "2026-05-06",
+          "palavras": 230459
+        },
+        "ctetex": {
+          "repositorio": "UD_English-CTeTex",
+          "commit": "3d2bda424dcdedb8889aeec9f81ee6401994f7f2",
+          "data": "2026-05-06",
+          "palavras": 7589
+        },
+        "ewt": {
+          "repositorio": "UD_English-EWT",
+          "commit": "4a4d77f599ea53cc405f85d0cec4b2f14f81d42b",
+          "data": "2026-05-06",
+          "palavras": 215067
+        },
+        "gentle": {
+          "repositorio": "UD_English-GENTLE",
+          "commit": "fd7a1bfc82896e362c66f59492b5525940f52fa7",
+          "data": "2026-05-06",
+          "palavras": 14233
+        },
+        "gum": {
+          "repositorio": "UD_English-GUM",
+          "commit": "1fe635509c649e376dfb449d528424ab78f4eaee",
+          "data": "2026-05-06",
+          "palavras": 211786
+        },
+        "lines": {
+          "repositorio": "UD_English-LinES",
+          "commit": "f1e4f1d6d6dd03ee4e5176d6b6a13f694c7efab0",
+          "data": "2026-05-06",
+          "palavras": 90432
+        },
+        "littleprince": {
+          "repositorio": "UD_English-LittlePrince",
+          "commit": "60d7a34bcae4d3a09f11dd9fd47e743375e3b9c4",
+          "data": "2026-05-06",
+          "palavras": 5445
+        },
+        "partut": {
+          "repositorio": "UD_English-ParTUT",
+          "commit": "5552572ac2c5aac1538e43edb7f7a8d2224f12de",
+          "data": "2026-05-06",
+          "palavras": 42566
+        },
+        "pronouns": {
+          "repositorio": "UD_English-Pronouns",
+          "commit": "6c5934b7330dd0302723178d266f8326bfa358df",
+          "data": "2026-05-06",
+          "palavras": 1255
+        },
+        "pud": {
+          "repositorio": "UD_English-PUD",
+          "commit": "f16eba4ae7f3d161870ed320676c5088b8fa476c",
+          "data": "2026-05-06",
+          "palavras": 18343
+        }
+      },
+      "excluidas": {
+        "esl": "distribuída sem o texto",
+        "eslspok": "aprendiz: inglês falado como segunda língua",
+        "gumreddit": "distribuída sem o texto"
+      }
+    },
+    "es": {
+      "formas": 308,
+      "auxiliares_do_registro": [
+        "deber",
+        "estar",
+        "haber",
+        "poder",
+        "querer",
+        "saber",
+        "ser",
+        "soler"
+      ],
+      "treebanks": {
+        "ancora": {
+          "repositorio": "UD_Spanish-AnCora",
+          "commit": "20adddbfcdd773c6dc97ba48ea11ca9364e74185",
+          "data": "2026-05-06",
+          "palavras": 478544
+        },
+        "gsd": {
+          "repositorio": "UD_Spanish-GSD",
+          "commit": "267f3530d4f122ee85d1891800211a06dfb79347",
+          "data": "2026-05-06",
+          "palavras": 370244
+        },
+        "pud": {
+          "repositorio": "UD_Spanish-PUD",
+          "commit": "818a82b8628c9cbec78750c7e83ccba34b9ce22b",
+          "data": "2026-05-06",
+          "palavras": 20393
+        }
+      },
+      "excluidas": {
+        "coser": "variedade: fala rural (COSER)"
+      }
+    },
+    "et": {
+      "formas": 576,
+      "auxiliares_do_registro": [
+        "ei",
+        "näima",
+        "olema",
+        "paistma",
+        "pidama",
+        "saama",
+        "tohtima",
+        "tunduma",
+        "võima",
+        "ära"
+      ],
+      "treebanks": {
+        "edt": {
+          "repositorio": "UD_Estonian-EDT",
+          "commit": "594d1c3902783812d383227e640c0ae782798efd",
+          "data": "2026-05-06",
+          "palavras": 360482
+        },
+        "ewt": {
+          "repositorio": "UD_Estonian-EWT",
+          "commit": "453480f76cd3815ed542a7d6e78aa4e42ee8e29a",
+          "data": "2026-05-06",
+          "palavras": 74329
+        }
+      },
+      "excluidas": {}
+    },
+    "fa": {
+      "formas": 297,
+      "auxiliares_do_registro": [
+        "است",
+        "بایست",
+        "بود",
+        "توان",
+        "توانست",
+        "خواست",
+        "داشت",
+        "شد",
+        "هست",
+        "کرد",
+        "گردید",
+        "گشت"
+      ],
+      "treebanks": {
+        "perdt": {
+          "repositorio": "UD_Persian-PerDT",
+          "commit": "a920904a0911822e555602fddfda3c459e22d601",
+          "data": "2026-05-06",
+          "palavras": 412488
+        },
+        "seraji": {
+          "repositorio": "UD_Persian-Seraji",
+          "commit": "b7029568b3d45833f6b1ca9b088a6c8a8778ecd2",
+          "data": "2026-05-06",
+          "palavras": 128022
+        }
+      },
+      "excluidas": {}
+    },
+    "fi": {
+      "formas": 732,
+      "auxiliares_do_registro": [
+        "aikoa",
+        "ei",
+        "joutua",
+        "mahtaa",
+        "olla",
+        "pitää",
+        "saattaa",
+        "taitaa",
+        "tarvita",
+        "täytyä",
+        "voida"
+      ],
+      "treebanks": {
+        "ftb": {
+          "repositorio": "UD_Finnish-FTB",
+          "commit": "2dd197c1f7c4b9b6d69be1e3f826162a4443af96",
+          "data": "2026-05-06",
+          "palavras": 135175
+        },
+        "ood": {
+          "repositorio": "UD_Finnish-OOD",
+          "commit": "c7d3a6e9cecee7547bbd4437a0b8c19a47197171",
+          "data": "2026-05-06",
+          "palavras": 15542
+        },
+        "pud": {
+          "repositorio": "UD_Finnish-PUD",
+          "commit": "5af273e8ceaf175b522416acc5fe90028c7dbbfd",
+          "data": "2026-05-06",
+          "palavras": 13200
+        },
+        "tdt": {
+          "repositorio": "UD_Finnish-TDT",
+          "commit": "bfaae13719f249573d940edda6a0d7aa8eec620f",
+          "data": "2026-05-06",
+          "palavras": 168288
+        }
+      },
+      "excluidas": {}
+    },
+    "fr": {
+      "formas": 232,
+      "auxiliares_do_registro": [
+        "aetre",
+        "aver",
+        "avoer",
+        "avoir",
+        "avàe",
+        "avér",
+        "faire",
+        "refaire",
+        "voir",
+        "étre",
+        "être"
+      ],
+      "treebanks": {
+        "fqb": {
+          "repositorio": "UD_French-FQB",
+          "commit": "03cbf5de52bc75bf0f7e6fac7d9f21568b073b07",
+          "data": "2026-05-06",
+          "palavras": 19883
+        },
+        "gsd": {
+          "repositorio": "UD_French-GSD",
+          "commit": "94d5b68e185fc22a9ef292040e84f476d36d9b0e",
+          "data": "2026-05-06",
+          "palavras": 337090
+        },
+        "parisstories": {
+          "repositorio": "UD_French-ParisStories",
+          "commit": "dec76f7a1731318b033c578d534410b0a3d4ea5c",
+          "data": "2026-05-06",
+          "palavras": 33751
+        },
+        "partut": {
+          "repositorio": "UD_French-ParTUT",
+          "commit": "4d0c8351842f93be11b50fd08ea7b2b4b9101c01",
+          "data": "2026-05-06",
+          "palavras": 24898
+        },
+        "pud": {
+          "repositorio": "UD_French-PUD",
+          "commit": "db260db10fe728853c549760801229ef4e7b16e1",
+          "data": "2026-05-06",
+          "palavras": 21156
+        },
+        "rhapsodie": {
+          "repositorio": "UD_French-Rhapsodie",
+          "commit": "6979888f619d58edbb8a2de5352c5297b0eff902",
+          "data": "2026-05-06",
+          "palavras": 34240
+        },
+        "sequoia": {
+          "repositorio": "UD_French-Sequoia",
+          "commit": "21e377f98e07109500618ea83f1deccd77670d8f",
+          "data": "2026-05-06",
+          "palavras": 59323
+        }
+      },
+      "excluidas": {
+        "alts": "época: francês jurídico do séc. XVI",
+        "ftb": "distribuída sem o texto",
+        "poitevindivital": "variedade: poitevin-saintongeais"
+      }
+    },
+    "ga": {
+      "formas": 226,
+      "auxiliares_do_registro": [
+        "is"
+      ],
+      "treebanks": {
+        "idt": {
+          "repositorio": "UD_Irish-IDT",
+          "commit": "5f7e01835e0b61b96a70bebff68ecc4b37a0ee87",
+          "data": "2026-05-06",
+          "palavras": 102999
+        },
+        "twittirish": {
+          "repositorio": "UD_Irish-TwittIrish",
+          "commit": "395b297b43ca408b0032410d3a8c1fb89845ee2e",
+          "data": "2026-05-06",
+          "palavras": 37487
+        }
+      },
+      "excluidas": {
+        "cadhan": "época: irlandês pré-padrão"
+      }
+    },
+    "gl": {
+      "formas": 328,
+      "auxiliares_do_registro": [
+        "acabar",
+        "deber",
+        "deixar",
+        "estar",
+        "haber",
+        "ir",
+        "levar",
+        "parecer",
+        "poder",
+        "quedar",
+        "querer",
+        "seguir",
+        "semellar",
+        "ser",
+        "ter",
+        "vir"
+      ],
+      "treebanks": {
+        "ctg": {
+          "repositorio": "UD_Galician-CTG",
+          "commit": "574219fccc24b437f5f3b62f2a7e75be4dcd0214",
+          "data": "2026-05-06",
+          "palavras": 110946
+        },
+        "pud": {
+          "repositorio": "UD_Galician-PUD",
+          "commit": "0e7f538ccc17aa6ed3b299dba0e3ddd1319d6d89",
+          "data": "2026-05-06",
+          "palavras": 19242
+        },
+        "treegal": {
+          "repositorio": "UD_Galician-TreeGal",
+          "commit": "824511884ce6994175642f1b1c5ca97ac6ad6f68",
+          "data": "2026-05-06",
+          "palavras": 20749
+        }
+      },
+      "excluidas": {}
+    },
+    "he": {
+      "formas": 452,
+      "auxiliares_do_registro": [
+        "אינו",
+        "איננו",
+        "אמור",
+        "אמר",
+        "הוא",
+        "היה",
+        "הינו",
+        "זה",
+        "זכאי",
+        "חייב",
+        "יכל",
+        "מוכן",
+        "מוכרח",
+        "מועד",
+        "מסוגל",
+        "עלול",
+        "עשוי",
+        "עתיד",
+        "צפוי",
+        "צריך",
+        "קא",
+        "רשאי"
+      ],
+      "treebanks": {
+        "htb": {
+          "repositorio": "UD_Hebrew-HTB",
+          "commit": "dd6d2133e6b9373e7e4888a1b33724df38e2e549",
+          "data": "2026-05-06",
+          "palavras": 95104
+        },
+        "iahltknesset": {
+          "repositorio": "UD_Hebrew-IAHLTknesset",
+          "commit": "e05de104dff1fd424b937678020a2f3e6d8458a0",
+          "data": "2026-05-06",
+          "palavras": 42124
+        },
+        "iahltwiki": {
+          "repositorio": "UD_Hebrew-IAHLTwiki",
+          "commit": "fece0b2599e504aea329d7424561564a2756a630",
+          "data": "2026-05-06",
+          "palavras": 85320
+        }
+      },
+      "excluidas": {
+        "postrab": "época: hebraico pós-rabínico"
+      }
+    },
+    "hy": {
+      "formas": 269,
+      "auxiliares_do_registro": [
+        "եմ",
+        "լինել",
+        "կամ",
+        "ունեմ",
+        "պետք",
+        "պիտի",
+        "տալ"
+      ],
+      "treebanks": {
+        "armtdp": {
+          "repositorio": "UD_Armenian-ArmTDP",
+          "commit": "90fe19c2cc3942c4ab53c08e8aa09770c1177ab3",
+          "data": "2026-05-06",
+          "palavras": 83143
+        },
+        "bsut": {
+          "repositorio": "UD_Armenian-BSUT",
+          "commit": "bfd86dcd1bd8ecbfd0cacf305334254a5559038e",
+          "data": "2026-05-06",
+          "palavras": 36701
+        }
+      },
+      "excluidas": {}
+    },
+    "id": {
+      "formas": 148,
+      "auxiliares_do_registro": [
+        "adalah",
+        "akan",
+        "baik",
+        "bakal",
+        "bisa",
+        "boleh",
+        "dapat",
+        "harus",
+        "hendak",
+        "ialah",
+        "ingin",
+        "mampu",
+        "mau",
+        "mesti",
+        "mungkin",
+        "perlu",
+        "sebaiknya",
+        "sedang",
+        "seharusnya",
+        "sudah",
+        "telah",
+        "tengah",
+        "wajib"
+      ],
+      "treebanks": {
+        "csui": {
+          "repositorio": "UD_Indonesian-CSUI",
+          "commit": "41dd7f23be883382dd111b119fe58b563c5541ee",
+          "data": "2026-05-06",
+          "palavras": 22949
+        },
+        "gsd": {
+          "repositorio": "UD_Indonesian-GSD",
+          "commit": "bc23d75691fd97255bbd420c4dbacd423b0ede95",
+          "data": "2026-05-06",
+          "palavras": 100711
+        },
+        "pud": {
+          "repositorio": "UD_Indonesian-PUD",
+          "commit": "1d8741838d6b8fa64dbda85a33c4af0700fb7430",
+          "data": "2026-05-06",
+          "palavras": 16261
+        }
+      },
+      "excluidas": {}
+    },
+    "is": {
+      "formas": 293,
+      "auxiliares_do_registro": [
+        "blífa",
+        "fá",
+        "geta",
+        "hafa",
+        "kunna",
+        "mega",
+        "munu",
+        "skulu",
+        "vera",
+        "verða",
+        "vilja"
+      ],
+      "treebanks": {
+        "gc": {
+          "repositorio": "UD_Icelandic-GC",
+          "commit": "12a2efbfad5088aabb12de52dc45fd7390d99b3a",
+          "data": "2026-05-06",
+          "palavras": 91042
+        },
+        "modern": {
+          "repositorio": "UD_Icelandic-Modern",
+          "commit": "e8ffd83bc4a7d42018adb4e17e724be420bf4b52",
+          "data": "2026-05-06",
+          "palavras": 73695
+        },
+        "pud": {
+          "repositorio": "UD_Icelandic-PUD",
+          "commit": "43ceb43a28fe555332aab6232875ca9e6ef04c1c",
+          "data": "2026-05-06",
+          "palavras": 16680
+        }
+      },
+      "excluidas": {
+        "icepahc": "época: corpus histórico (IcePaHC)"
+      }
+    },
+    "it": {
+      "formas": 505,
+      "auxiliares_do_registro": [
+        "andare",
+        "avere",
+        "dovere",
+        "essere",
+        "fare",
+        "potere",
+        "sapere",
+        "stare",
+        "venire",
+        "volere"
+      ],
+      "treebanks": {
+        "isdt": {
+          "repositorio": "UD_Italian-ISDT",
+          "commit": "ff2447f6b21e03adbbbed5eff306f79b8857286b",
+          "data": "2026-05-06",
+          "palavras": 243770
+        },
+        "kiparlaforest": {
+          "repositorio": "UD_Italian-KIParlaForest",
+          "commit": "a903b39e3754ef1defab4015a0c9435e79969b08",
+          "data": "2026-05-06",
+          "palavras": 17686
+        },
+        "markit": {
+          "repositorio": "UD_Italian-MarkIT",
+          "commit": "e210079df0aea331ec1dcaa90648d815ce94c3ce",
+          "data": "2026-05-06",
+          "palavras": 34360
+        },
+        "parlamint": {
+          "repositorio": "UD_Italian-ParlaMint",
+          "commit": "3c2f2af215b5816fe2b7bade79b8980d052122be",
+          "data": "2026-05-06",
+          "palavras": 16883
+        },
+        "partut": {
+          "repositorio": "UD_Italian-ParTUT",
+          "commit": "6ae975aeb16378d9aaf102ecccaf1a083e636b44",
+          "data": "2026-05-06",
+          "palavras": 45927
+        },
+        "postwita": {
+          "repositorio": "UD_Italian-PoSTWITA",
+          "commit": "b8237631e55060de297000ab65b05b91eec17e67",
+          "data": "2026-05-06",
+          "palavras": 91131
+        },
+        "pud": {
+          "repositorio": "UD_Italian-PUD",
+          "commit": "71d932aa096368331ba2fd9bc906ec8dd853da8e",
+          "data": "2026-05-06",
+          "palavras": 19770
+        },
+        "twittiro": {
+          "repositorio": "UD_Italian-TWITTIRO",
+          "commit": "ff4c607327db615e219e1613b6e804ec55a4cffc",
+          "data": "2026-05-06",
+          "palavras": 21464
+        },
+        "vit": {
+          "repositorio": "UD_Italian-VIT",
+          "commit": "12fc5f682a677e87dac1923903ae954d8441f7b7",
+          "data": "2026-05-06",
+          "palavras": 226062
+        }
+      },
+      "excluidas": {
+        "old": "época: Comédia de Dante",
+        "valico": "aprendiz: Valico"
+      }
+    },
+    "la": {
+      "formas": 742,
+      "auxiliares_do_registro": [
+        "eo",
+        "habeo",
+        "sum"
+      ],
+      "treebanks": {
+        "circse": {
+          "repositorio": "UD_Latin-CIRCSE",
+          "commit": "44b969c352534e7ee3beef0cabf2733d9d2af364",
+          "data": "2026-05-06",
+          "palavras": 28287
+        },
+        "ittb": {
+          "repositorio": "UD_Latin-ITTB",
+          "commit": "b19bcbd3ab66914570b5bb0616a9066d56d5e7ea",
+          "data": "2026-05-06",
+          "palavras": 386975
+        },
+        "llct": {
+          "repositorio": "UD_Latin-LLCT",
+          "commit": "173cd1133e70f1a95a8608091792f91ebe001157",
+          "data": "2026-05-06",
+          "palavras": 206937
+        },
+        "perseus": {
+          "repositorio": "UD_Latin-Perseus",
+          "commit": "ab43a1406659e2cff73605e7aa6eb81aeebd6f5e",
+          "data": "2026-05-06",
+          "palavras": 24360
+        },
+        "proiel": {
+          "repositorio": "UD_Latin-PROIEL",
+          "commit": "ae7c7c5bd92e2ab9d2c58cf8184dd72028ca54eb",
+          "data": "2026-05-06",
+          "palavras": 205427
+        },
+        "udante": {
+          "repositorio": "UD_Latin-UDante",
+          "commit": "e02420457780c6fbb503ba39a7d8798ab6a8645c",
+          "data": "2026-05-06",
+          "palavras": 46096
+        }
+      },
+      "excluidas": {}
+    },
+    "nb": {
+      "formas": 186,
+      "auxiliares_do_registro": [
+        "bli",
+        "burde",
+        "få",
+        "ha",
+        "kunne",
+        "måtte",
+        "skulle",
+        "tore",
+        "tørre",
+        "vere",
+        "verte",
+        "vilje",
+        "ville",
+        "være"
+      ],
+      "treebanks": {
+        "bokmaal": {
+          "repositorio": "UD_Norwegian-Bokmaal",
+          "commit": "396d11f0c2bd290a2a2711015c04ac25bc3dcc06",
+          "data": "2026-05-06",
+          "palavras": 269967
+        }
+      },
+      "excluidas": {}
+    },
+    "nl": {
+      "formas": 266,
+      "auxiliares_do_registro": [
+        "hebben",
+        "krijgen",
+        "kunnen",
+        "moeten",
+        "mogen",
+        "worden",
+        "zijn",
+        "zullen"
+      ],
+      "treebanks": {
+        "alpino": {
+          "repositorio": "UD_Dutch-Alpino",
+          "commit": "7f0413ca4e58188e21f87efabee15ebebd8a46bd",
+          "data": "2026-05-06",
+          "palavras": 182573
+        },
+        "lassysmall": {
+          "repositorio": "UD_Dutch-LassySmall",
+          "commit": "3e6352913650b12985f1ea639797849b12f56347",
+          "data": "2026-05-06",
+          "palavras": 254435
+        }
+      },
+      "excluidas": {}
+    },
+    "nn": {
+      "formas": 182,
+      "auxiliares_do_registro": [
+        "bli",
+        "burde",
+        "få",
+        "ha",
+        "kunne",
+        "måtte",
+        "skulle",
+        "tore",
+        "tørre",
+        "vere",
+        "verte",
+        "vilje",
+        "ville",
+        "være"
+      ],
+      "treebanks": {
+        "nynorsk": {
+          "repositorio": "UD_Norwegian-Nynorsk",
+          "commit": "aaeb9d90c748c2bd9e272f180b599484f9f05ac6",
+          "data": "2026-05-06",
+          "palavras": 264377
+        }
+      },
+      "excluidas": {}
+    },
+    "pl": {
+      "formas": 480,
+      "auxiliares_do_registro": [
+        "by",
+        "bywać",
+        "być",
+        "niech",
+        "niechaj",
+        "niechby",
+        "niechże",
+        "to",
+        "zostawać",
+        "zostać"
+      ],
+      "treebanks": {
+        "lfg": {
+          "repositorio": "UD_Polish-LFG",
+          "commit": "890f3855c91550d0253c8ef71a7b3cdd3d3b7c57",
+          "data": "2026-05-06",
+          "palavras": 105014
+        },
+        "pdb": {
+          "repositorio": "UD_Polish-PDB",
+          "commit": "27235e131faed50feb291faed1ff2fa5389a06be",
+          "data": "2026-05-06",
+          "palavras": 287509
+        },
+        "pud": {
+          "repositorio": "UD_Polish-PUD",
+          "commit": "1ab38f20829bdb20b5e51221f762c1704003ecd2",
+          "data": "2026-05-06",
+          "palavras": 15485
+        }
+      },
+      "excluidas": {
+        "mpdt": "época: polonês médio (séc. XVII–XVIII)"
+      }
+    },
+    "pt": {
+      "formas": 375,
+      "auxiliares_do_registro": [
+        "dever",
+        "estar",
+        "haver",
+        "ir",
+        "poder",
+        "ser",
+        "ter",
+        "vir"
+      ],
+      "treebanks": {
+        "bosque": {
+          "repositorio": "UD_Portuguese-Bosque",
+          "commit": "884288537f7e8e02e50f125791cf279d905d1043",
+          "data": "2026-05-06",
+          "palavras": 177693
+        },
+        "cintil": {
+          "repositorio": "UD_Portuguese-CINTIL",
+          "commit": "dc2cb3af1cbca5feec4dd711720a7f6c02135c9a",
+          "data": "2026-05-06",
+          "palavras": 376267
+        },
+        "dantestocks": {
+          "repositorio": "UD_Portuguese-DANTEStocks",
+          "commit": "4268e8e1b2c95708136e34f38b8e8af96de86dd2",
+          "data": "2026-05-06",
+          "palavras": 53836
+        },
+        "gsd": {
+          "repositorio": "UD_Portuguese-GSD",
+          "commit": "c91edee46c9d096c684dda4848637dff5f4299e9",
+          "data": "2026-05-06",
+          "palavras": 251660
+        },
+        "petrogold": {
+          "repositorio": "UD_Portuguese-PetroGold",
+          "commit": "5814c7f92b88b64ccb9ba2d8ef33c64535dc881f",
+          "data": "2026-05-06",
+          "palavras": 196956
+        },
+        "porttinari": {
+          "repositorio": "UD_Portuguese-Porttinari",
+          "commit": "87a07e1fb761d6d0a6e2a4d82b11b308344dabb9",
+          "data": "2026-05-06",
+          "palavras": 133086
+        },
+        "pud": {
+          "repositorio": "UD_Portuguese-PUD",
+          "commit": "0fdcc057bcc72a71b260ef58755778551508c77a",
+          "data": "2026-05-06",
+          "palavras": 19011
+        }
+      },
+      "excluidas": {}
+    },
+    "ro": {
+      "formas": 346,
+      "auxiliares_do_registro": [
+        "am",
+        "avea",
+        "fi",
+        "hiu",
+        "putea",
+        "trebui",
+        "voi",
+        "vrea",
+        "ști",
+        "фи"
+      ],
+      "treebanks": {
+        "rrt": {
+          "repositorio": "UD_Romanian-RRT",
+          "commit": "ee6055b4b1f725eb48d9436bc5902a5685be7d96",
+          "data": "2026-05-06",
+          "palavras": 189218
+        },
+        "simonero": {
+          "repositorio": "UD_Romanian-SiMoNERo",
+          "commit": "a32672da2442ed57ef0e5d6dfdd77ed8322ff404",
+          "data": "2026-05-06",
+          "palavras": 123581
+        },
+        "tuecl": {
+          "repositorio": "UD_Romanian-TueCL",
+          "commit": "b230979d05bbd91a5dc1d1debfbc9c688ad78043",
+          "data": "2026-05-06",
+          "palavras": 3707
+        }
+      },
+      "excluidas": {
+        "art": "variedade: arromeno",
+        "moldoro": "variedade: moldavo em cirílico",
+        "nonstandard": "variedade: romeno não padrão (UAIC-RoDia)"
+      }
+    },
+    "ru": {
+      "formas": 633,
+      "auxiliares_do_registro": [
+        "б",
+        "бы",
+        "бывать",
+        "быть",
+        "это"
+      ],
+      "treebanks": {
+        "gsd": {
+          "repositorio": "UD_Russian-GSD",
+          "commit": "0f34b7362ac3c3facd1d6ff4b876d241bb15793e",
+          "data": "2026-05-06",
+          "palavras": 77133
+        },
+        "poetry": {
+          "repositorio": "UD_Russian-Poetry",
+          "commit": "56c8a775401ba0675ff0fddbfba57e728b7d4fb1",
+          "data": "2026-05-06",
+          "palavras": 50059
+        },
+        "pud": {
+          "repositorio": "UD_Russian-PUD",
+          "commit": "bbffcf1875559e9ebec2526b4cb9fc4b76fcdb4a",
+          "data": "2026-05-06",
+          "palavras": 15996
+        },
+        "syntagrus": {
+          "repositorio": "UD_Russian-SynTagRus",
+          "commit": "c5266a6f6f4aaa94f4dfa9b6cc863b94a5358afa",
+          "data": "2026-05-06",
+          "palavras": 1220443
+        },
+        "taiga": {
+          "repositorio": "UD_Russian-Taiga",
+          "commit": "fcfd7dbdf1a7f307e23b40bb951db94a4a89df52",
+          "data": "2026-05-06",
+          "palavras": 1358899
+        }
+      },
+      "excluidas": {}
+    },
+    "sl": {
+      "formas": 494,
+      "auxiliares_do_registro": [
+        "biti"
+      ],
+      "treebanks": {
+        "ssj": {
+          "repositorio": "UD_Slovenian-SSJ",
+          "commit": "17011b12eae4e522da4d1eeeffd439085466623c",
+          "data": "2026-05-06",
+          "palavras": 224859
+        },
+        "sst": {
+          "repositorio": "UD_Slovenian-SST",
+          "commit": "07312e8e1042473ba1669656266ba5bba3c96a5c",
+          "data": "2026-05-06",
+          "palavras": 74908
+        }
+      },
+      "excluidas": {}
+    },
+    "sv": {
+      "formas": 190,
+      "auxiliares_do_registro": [
+        "bli",
+        "böra",
+        "få",
+        "ha",
+        "hava",
+        "komma",
+        "kunna",
+        "lär",
+        "magha",
+        "mona",
+        "må",
+        "måste",
+        "skola",
+        "skula",
+        "torde",
+        "vara",
+        "vilia",
+        "vilja"
+      ],
+      "treebanks": {
+        "lines": {
+          "repositorio": "UD_Swedish-LinES",
+          "commit": "fe5e7ba547845039df096aaa4a33db2da67f5a36",
+          "data": "2026-05-06",
+          "palavras": 90830
+        },
+        "pud": {
+          "repositorio": "UD_Swedish-PUD",
+          "commit": "1290a67471931e543b4d2a734829f9177c604e94",
+          "data": "2026-05-06",
+          "palavras": 16807
+        },
+        "talbanken": {
+          "repositorio": "UD_Swedish-Talbanken",
+          "commit": "c434778d9511be5c35a6a11531f0107a960fb5d6",
+          "data": "2026-05-06",
+          "palavras": 85438
+        }
+      },
+      "excluidas": {
+        "old": "época: sueco antigo",
+        "swell": "aprendiz: SweLL"
+      }
+    },
+    "tr": {
+      "formas": 442,
+      "auxiliares_do_registro": [
+        "bil",
+        "bulun",
+        "değil",
+        "dur",
+        "i",
+        "mi",
+        "null",
+        "ol",
+        "y"
+      ],
+      "treebanks": {
+        "atis": {
+          "repositorio": "UD_Turkish-Atis",
+          "commit": "8362ec7c1deed97a8ca00a8b0d9ec29d044cce55",
+          "data": "2026-05-06",
+          "palavras": 34337
+        },
+        "boun": {
+          "repositorio": "UD_Turkish-BOUN",
+          "commit": "f828b02872123a8dfb336584eab0767c4e55c5f9",
+          "data": "2026-05-06",
+          "palavras": 97383
+        },
+        "framenet": {
+          "repositorio": "UD_Turkish-FrameNet",
+          "commit": "e25527f1ea6dc467ee5928435df366100973e32b",
+          "data": "2026-05-06",
+          "palavras": 15645
+        },
+        "gb": {
+          "repositorio": "UD_Turkish-GB",
+          "commit": "1b9945c04dfff8488fb3abd17e0a59a5d6fc3472",
+          "data": "2026-05-06",
+          "palavras": 13570
+        },
+        "imst": {
+          "repositorio": "UD_Turkish-IMST",
+          "commit": "0c939115d8277ecfb39e1bbc3f066b1852ab5ddc",
+          "data": "2026-05-06",
+          "palavras": 44772
+        },
+        "kenet": {
+          "repositorio": "UD_Turkish-Kenet",
+          "commit": "2d99116a34d98dca3cc965544d387d2795b9829a",
+          "data": "2026-05-06",
+          "palavras": 147168
+        },
+        "penn": {
+          "repositorio": "UD_Turkish-Penn",
+          "commit": "818de19d57ba26a6331ede1eb57230a617bcbdd8",
+          "data": "2026-05-06",
+          "palavras": 146735
+        },
+        "pud": {
+          "repositorio": "UD_Turkish-PUD",
+          "commit": "63a134a087c8475ea832713b960baba8ff2f9401",
+          "data": "2026-05-06",
+          "palavras": 13478
+        },
+        "tourism": {
+          "repositorio": "UD_Turkish-Tourism",
+          "commit": "d6b9b103cf11968de3a62c4abd7c1642af1984cc",
+          "data": "2026-05-06",
+          "palavras": 70619
+        },
+        "tuecl": {
+          "repositorio": "UD_Turkish-TueCL",
+          "commit": "30fe5ef92e9b0bb8b539c26aad6411aec340b3d7",
+          "data": "2026-05-06",
+          "palavras": 699
+        }
+      },
+      "excluidas": {}
+    },
+    "uk": {
+      "formas": 400,
+      "auxiliares_do_registro": [
+        "б",
+        "би",
+        "бувати",
+        "бути",
+        "мати"
+      ],
+      "treebanks": {
+        "iu": {
+          "repositorio": "UD_Ukrainian-IU",
+          "commit": "21f641ba6109044ce9aafd4b2cbfa20a4ac6e479",
+          "data": "2026-05-06",
+          "palavras": 97484
+        },
+        "parlamint": {
+          "repositorio": "UD_Ukrainian-ParlaMint",
+          "commit": "7d3fcb7e207e3d36fec4d5f27070a23db2b9a996",
+          "data": "2026-05-06",
+          "palavras": 88709
+        }
+      },
+      "excluidas": {}
+    }
+  }
+}

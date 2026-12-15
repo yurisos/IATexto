@@ -1,0 +1,33 @@
+{
+  "splash": {
+    "preparing": "preparando",
+    "stageProbe": "iniciando",
+    "stageSpawn": "iniciando o mecanismo de análise",
+    "stageHealth": "carregando as bibliotecas de análise",
+    "stageHealthSlow": "ainda carregando",
+    "stageWindow": "iniciando...",
+    "firstRun": "a primeira abertura pode ser lenta",
+    "version": "versão {{version}}",
+    "close": "Fechar"
+  },
+  "errors": {
+    "startFailedTitle": "Não foi possível iniciar o mecanismo de análise",
+    "healthTimeout": "O mecanismo de análise não respondeu em {{minutes}} minutos. Veja {{log}}",
+    "backendExited": "O mecanismo de análise encerrou (código {{code}}) antes de responder. Veja {{log}}",
+    "spawnTimeout": "O mecanismo de análise não respondeu em 30 segundos ao iniciar.",
+    "spawnExited": "O mecanismo de análise foi encerrado (código {{code}}) durante a inicialização.",
+    "externalBackend": "O mecanismo de análise está em execução fora do aplicativo (modo de desenvolvimento). Reinicie-o manualmente para aplicar a nova pasta.",
+    "gpuSemResposta": "O mecanismo de análise não respondeu com a GPU.",
+    "gpuBackendMorreu": "O mecanismo de análise foi interrompido durante o uso da GPU (código {{code}}).",
+    "restartNoResponse": "O mecanismo de análise não respondeu após reiniciar: {{error}}",
+    "folderNotWritable": "Não é possível gravar na pasta: {{error}}",
+    "emptyPath": "Nenhum caminho informado."
+  },
+  "dialogs": {
+    "chooseWorkspace": "Escolher pasta de projetos"
+  },
+  "updates": {
+    "previousFolder": "{{nome}} (versão anterior {{versao}})",
+    "undoneFolder": "{{nome}} (versão {{versao}} desfeita)"
+  }
+}

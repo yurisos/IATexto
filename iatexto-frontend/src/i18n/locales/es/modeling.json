@@ -1,0 +1,623 @@
+{
+  "embed": {
+    "kicker": "Etapa 05 · Representación semántica",
+    "hdr": {
+      "rep": "<b>{{method}}</b> {{dim}} → UMAP <b>{{umap}}</b> dimensiones",
+      "repNoDim": "<b>{{method}}</b> → UMAP <b>{{umap}}</b> dimensiones",
+      "repTip": "Espacio de origen y dimensiones resultantes del UMAP",
+      "docsTip": "Documentos sometidos a la representación semántica"
+    },
+    "approachModelTitle": "Enfoque y modelo",
+    "approach": {
+      "label": "Enfoque",
+      "what": "Define cómo los documentos y los términos del vocabulario se convierten en vectores numéricos densos (embeddings) que codifican sus propiedades distribucionales en el corpus. La identificación de agrupamientos semánticos con HDBSCAN utiliza estos vectores reducidos por el UMAP, y las representaciones en el espacio original sirven para los cálculos de similitud entre tópicos, términos y documentos.\nSBERT: utiliza la inferencia de modelos neuronales profundos preentrenados. Reconoce paráfrasis y sinonimias incluso en corpus pequeños. Es compatible con corpus multilingües y tiende a funcionar mejor con vocabulario corriente.\nDoc2Vec: entrena un modelo neuronal simple a partir del vocabulario del corpus analizado. Tiende a funcionar mejor en corpus voluminosos y de vocabulario específico.\nLSA/SVD: reduce la matriz documento-término del corpus a dimensiones latentes de coocurrencia por descomposición algebraica. Está más cerca de la tradición lexicométrica y tiende a funcionar mejor en corpus de tamaño medio y con vocabulario específico y recurrente, pero reconoce paráfrasis y sinonimias con menos precisión que el SBERT.",
+      "multilingualNote": "En un corpus multilingüe, solo los modelos SBERT multilingües representan frases equivalentes de idiomas diferentes en el mismo espacio vectorial. Doc2Vec y LSA tienden a separar los documentos por idioma, ya que los vocabularios casi no se superponen.",
+      "keepsInvalidDocuments": "Documentos sin vocabulario válido mantenidos (Etapa 03). Cambiar a Doc2Vec o LSA los excluye y rehace la Etapa 03.",
+      "filterReactivated": "Doc2Vec y LSA no representan un documento sin vocabulario."
+    },
+    "sbert": {
+      "paramsTitle": "Parámetros del SBERT",
+      "modelLabel": "Modelo preentrenado",
+      "modelWhat": "Define el modelo multilingüe que convierte los documentos en representaciones numéricas densas.\nMiniLM: rápido; cubre la mayor parte de los corpus.\nmpnet: distingue mejor los matices de sentido, pero es unas tres veces más lento.\nQwen3-Embedding: lee hasta unas 6 mil palabras de una vez y acepta instrucción, pero es mucho más lento que los anteriores.\nMiniLM y mpnet leen los documentos largos en fragmentos superpuestos de unas 80 palabras y hacen la media ponderada de los vectores resultantes.",
+      "optFast": "rápido (predeterminado)",
+      "optQuality": "mejor calidad",
+      "optCustom": "otro · especificar",
+      "emojiCoverage": "Este modelo no reconoce el {{pct}}% de las ocurrencias de emoji del corpus ({{examples}}…), que se leerán como símbolo desconocido.",
+      "emojiCoverageMost": "Los textos solo de emoji serán indistinguibles entre sí para este modelo.",
+      "customLabel": "Nombre del modelo",
+      "customWhat": "Especifica un modelo de la biblioteca sentence-transformers, en el formato organización/modelo, como un modelo especializado en un dominio o idioma. Los modelos de la familia Qwen3-Embedding, como 4B y 8B, habilitan instrucción y dimensión.",
+      "optQwen": "contexto largo, acepta instrucción · muy lento",
+      "instruction": {
+        "label": "Instrucción (opcional)",
+        "what": "Describe la tarea al modelo y los vectores se ajustan al criterio pedido (tema, posición, emoción, etc.). Sin instrucción, la proximidad entre documentos sigue la similitud general de contenido. La instrucción se aplica como prefijo de cada documento.",
+        "placeholder": "En inglés, de preferencia. Ej.: Identify the main theme of the text"
+      },
+      "dim": {
+        "label": "Dimensión de los vectores",
+        "what": "Define cuántas dimensiones mantiene cada vector. El modelo admite recortes con poca pérdida (Matryoshka).",
+        "full": "completa"
+      },
+      "wordVectors": {
+        "label": "Vectores de los términos",
+        "what": "Define cómo se posiciona cada término del vocabulario en el espacio semántico del análisis.\nContextuales: media de los vectores de los documentos en que aparece el término, con más peso en los documentos en que es más característico (TF-IDF).\nAislados: el modelo codifica las formas más frecuentes del término en el corpus, sin el contexto de los documentos, y hace la media ponderada por la frecuencia de cada una. Es el valor predeterminado en un corpus multilingüe, en el que los vectores contextuales tienden a acercar términos del mismo idioma.",
+        "contextual": "Contextuales",
+        "isolated": "Aislados"
+      }
+    },
+    "doc2vec": {
+      "paramsTitle": "Parámetros del Doc2Vec",
+      "vectorSize": {
+        "label": "Dimensión de los vectores",
+        "what": "Define cuántas dimensiones se utilizarán para representar numéricamente los documentos del corpus."
+      },
+      "window": {
+        "label": "Ventana de contexto",
+        "what": "Define cuántas palabras vecinas observa el modelo alrededor de cada palabra durante el entrenamiento. Las ventanas cortas tienden a privilegiar las relaciones sintácticas; las ventanas largas, las asociaciones temáticas."
+      },
+      "minCount": {
+        "label": "Frecuencia mínima de la palabra",
+        "what": "Descarta del vocabulario del modelo las palabras con menos ocurrencias que el número definido."
+      },
+      "workers": {
+        "label": "Núcleos de procesamiento",
+        "what": "Define cuántos núcleos de procesamiento de la CPU entrenan el modelo en paralelo. Con un núcleo, el resultado es reproducible; con más, el entrenamiento es más rápido, pero los tópicos pueden variar ligeramente en cada ejecución."
+      },
+      "epochs": {
+        "label": "Épocas de entrenamiento",
+        "what": "Define cuántas veces se recorren los documentos del corpus durante el entrenamiento."
+      },
+      "maxVocab": {
+        "label": "Tamaño máximo del vocabulario",
+        "what": "Define el número máximo de palabras distintas en el vocabulario del modelo, manteniendo las más frecuentes.",
+        "all": "completo"
+      },
+      "dm": {
+        "label": "Arquitectura",
+        "what": "Define cómo relaciona Doc2Vec el vector del documento con las palabras que contiene.\nPV-DBOW: entrena con los términos del documento entero y suele ser la mejor opción.\nPV-DM: considera también los vecinos de cada ocurrencia."
+      },
+      "hs": {
+        "label": "Función de salida",
+        "what": "Define cómo calcula el modelo la probabilidad de cada palabra en cada paso."
+      }
+    },
+    "lsa": {
+      "paramsTitle": "Parámetros LSA / SVD",
+      "matrix": {
+        "label": "Matriz de entrada",
+        "what": "Define qué matriz documento-término descompone el SVD.\nTF-IDF: combina la frecuencia de cada término en el documento con su rareza en el corpus.\nCounts: usa el conteo bruto y favorece los términos frecuentes y los documentos largos.\nBinaria: registra solo presencia o ausencia."
+      },
+      "matrixTfidfDesc": "ponderación clásica · recomendado",
+      "matrixCountsDesc": "conteos brutos",
+      "matrixBinaryLabel": "Binaria",
+      "matrixBinaryDesc": "presencia/ausencia",
+      "nComponents": {
+        "label": "Dimensiones latentes",
+        "what": "Define cuántas dimensiones extrae el SVD. Cada dimensión es un patrón de coocurrencia de términos que tienden a aparecer en los mismos documentos. Pocas dimensiones tienden a fusionar temas distintos; muchas tienden a preservar coocurrencias ocasionales y acercar el resultado a la matriz original."
+      },
+      "nIter": {
+        "label": "Iteraciones del cálculo",
+        "what": "Define cuántas veces refina el algoritmo la solución."
+      },
+      "algorithm": {
+        "label": "Método de cálculo",
+        "what": "Define qué implementación ejecuta la descomposición.\nRandomized: aproxima la solución y es mucho más rápido en matrices grandes.\nArpack: es determinista, pero tarda más."
+      },
+      "singularWeight": {
+        "label": "Peso de las dimensiones",
+        "what": "Define cuánto pesa el valor singular de cada dimensión en la comparación entre documentos.\nÍntegro (LSA clásico): cada dimensión pesa según su valor singular, lo que preserva la estructura de la matriz. Las primeras, que tienden a captar el vocabulario más recurrente, tienden a intervenir más en la comparación.\nAtenuado: cada dimensión pesa según la raíz de su valor singular.\nNinguno: todas las dimensiones pesan igual, incluidas las últimas, que tienden a captar coocurrencias ocasionales.",
+        "full": "Íntegro",
+        "half": "Atenuado",
+        "none": "Ninguno"
+      }
+    },
+    "umap": {
+      "title": "Reducción de dimensionalidad (UMAP)",
+      "nComponents": {
+        "label": "Dimensiones del espacio reducido",
+        "what": "Define en cuántas dimensiones se proyectan los vectores antes del agrupamiento. Pocas dimensiones comprimen el espacio y tienden a fusionar tópicos cercanos. Aumentar el número de dimensiones preserva distinciones más sutiles, pero puede dificultar el agrupamiento por densidad."
+      },
+      "nNeighbors": {
+        "label": "Número de vecinos",
+        "what": "Define cuántos vecinos consulta el UMAP para estimar la estructura local del espacio semántico. Los valores bajos preservan temas locales, pero pueden fragmentar los tópicos generados. Los valores altos privilegian la estructura general y tienden a fusionar temas cercanos."
+      },
+      "minDist": {
+        "label": "Distancia mínima (UMAP)",
+        "what": "Define cuánto puede acercar el UMAP los documentos similares en el espacio reducido. Los valores bajos forman grupos compactos, que favorecen el agrupamiento por densidad. Los valores altos dispersan los documentos en el espacio reducido y hacen menos nítidos los límites entre tópicos."
+      },
+      "nJobs": {
+        "label": "Núcleos de procesamiento",
+        "what": "Define cuántos núcleos de procesamiento de la CPU usa el UMAP. El valor −1 usa todos. Con un núcleo, la proyección es reproducible, pero el cálculo es más lento."
+      }
+    },
+    "run": {
+      "title": "Ejecución",
+      "help": {
+        "what": "Presenta las fases de ejecución de la representación semántica."
+      },
+      "notRun": "Esperando la ejecución de la etapa.",
+      "running": "En ejecución",
+      "stopping": "Interrumpiendo…",
+      "interrupted": "Ejecución interrumpida en: {{phase}}.",
+      "interruptedBefore": "Ejecución interrumpida antes de esta etapa.",
+      "failed": "La ejecución falló · detalles en el Registro (log).",
+      "previous": "Rehaciendo antes: {{stage}}",
+      "remaining": "faltan ~{{time}}",
+      "epochs": "época {{done}} de {{total}}",
+      "phases": {
+        "carregar": {
+          "sbert": "Cargar el modelo",
+          "doc2vec": "Preparar el corpus",
+          "lsa": "Preparar la matriz"
+        },
+        "documentos": {
+          "sbert": "Vectores de los documentos",
+          "doc2vec": "Entrenar el Doc2Vec",
+          "lsa": "Descomponer la matriz (SVD)"
+        },
+        "vocabulario": "Vectores del vocabulario",
+        "reduzir": "Reducir dimensiones (UMAP)"
+      }
+    },
+    "wordMap": {
+      "title": "Vista previa del mapa semántico",
+      "configTitle": "Configuración de la vista previa del mapa semántico",
+      "configure": "Configurar la vista previa del mapa semántico",
+      "nFilterSection": "Documentos con el término (N)",
+      "min": "Mínimo",
+      "max": "Máximo",
+      "wordLimitSection": "Límite de términos",
+      "topN": "Máximo de términos (los de mayor N)",
+      "allPlaceholder": "todos",
+      "fontSizeSection": "Tamaño de la fuente (px)",
+      "reduceExtremes": "Comprimir extremos (log)",
+      "emptyNotApplied": "Configure y ejecute el mapa para visualizarlo.",
+      "runSameParams": "Ejecutar con los mismos parámetros",
+      "runDefaults": "Ejecutar con valores predeterminados",
+      "configureAndRun": "Configurar y ejecutar",
+      "help": {
+        "what": "Los términos del vocabulario se posicionan en una proyección UMAP 2D/3D a partir de sus representaciones vectoriales."
+      }
+    },
+    "side": {
+      "currentConfig": "Resumen de la representación",
+      "kApproach": "enfoque",
+      "kModel": "modelo",
+      "kMatrix": "matriz",
+      "kFactors": "dimensiones",
+      "kSingularWeight": "peso de las dimensiones",
+      "kDimension": "dimensión",
+      "weight": {"full": "íntegro", "half": "atenuado", "none": "ninguno"},
+      "kUmap": "UMAP",
+      "kNeighbors": "vecinos",
+      "kMinDist": "distancia mínima",
+      "kReproducible": "reproducible",
+      "kVariance": "varianza retenida",
+      "varianceHint": "Parte de la varianza de la matriz descompuesta que guardan las dimensiones del LSA",
+      "kNoVector": "términos sin vector",
+      "noVectorHint": "Los términos por debajo de la frecuencia mínima del Doc2Vec quedan sin vector y fuera del N-Simi, del mapa semántico y de la red semántica.",
+      "kChunked": "documentos en pedazos",
+      "chunkedHint": "Documentos por encima del límite del modelo, codificados en partes superpuestas y unidos por la media ponderada.",
+      "kDevice": "dispositivo",
+      "device": {"gpu": "GPU · {{gpu}}", "cpu": "CPU", "oom": "CPU · GPU sin memoria", "falha": "CPU · la GPU falló"},
+      "deviceHint": "Dispositivo en que se calcularon los vectores. CPU y GPU generan vectores ligeramente diferentes, lo que puede alterar los tópicos encontrados.",
+      "yes": "sí",
+      "no": "no",
+      "about": "Convierte cada documento del corpus en una representación numérica vectorial, que almacena características distribucionales del texto y lo inserta en un espacio multidimensional donde la proximidad entre palabras y documentos indica similitudes semánticas. La visualización generada permite explorar relaciones semánticas entre las palabras del corpus, proyectadas en una versión reducida (2D o 3D) del espacio vectorial compartido con los documentos.",
+      "kWordVectors": "vectores de los términos"
+    }
+  },
+  "topics": {
+    "kicker": "Etapa 06 · Modelado de tópicos",
+    "method": {
+      "label": "Método de agrupamiento",
+      "what": "Define cómo se agrupan los documentos en tópicos.\nHDBSCAN: agrupa por densidad en el espacio reducido de la Etapa 05. Los documentos fuera de las regiones densas quedan no clasificados.\nCHD: divide el corpus en biparticiones sucesivas a partir de patrones de coocurrencia en el vocabulario (método Reinert). Los no clasificados quedan fuera de la reducción de los no clasificados de la Etapa 07.\nSupervisado: cada valor de una variable de tópico de la Etapa 01 se convierte en una categoría. Los documentos sin valor quedan no clasificados.",
+      "hdbscan": "HDBSCAN",
+      "chd": "CHD",
+      "supervised": "Supervisado",
+      "supervisedUnavailable": "No disponible: no se definió ninguna variable de tipo tópico en la Etapa 01."
+    },
+    "chdTitle": "Clasificación Jerárquica Descendente",
+    "chdNClasses": {
+      "label": "Número de clases terminales",
+      "what": "Define cuántas clases terminales producen las divisiones. Más clases tienden a generar tópicos más pequeños y más específicos; las clases por debajo del tamaño mínimo no se convierten en tópico, por eso el número final suele ser menor."
+    },
+    "chdMincl": {
+      "label": "Tamaño mínimo de la clase",
+      "what": "Define cuántos documentos debe tener una clase para convertirse en tópico. En el modo automático, como en IRaMuTeQ, es el total de documentos de la Etapa 02, incluidos los que la Etapa 03 excluyó por falta de vocabulario, dividido por el número de clases terminales. Una clase menor se reúne de nuevo con la clase de la que salió, si esta alcanza el mínimo y ninguna otra parte de ella se convirtió en tópico; si no, sus documentos quedan no clasificados.",
+      "auto": "automático",
+      "autoValue": "automático · {{n}}"
+    },
+    "chdCriterio": {
+      "label": "Siguiente división",
+      "what": "Define qué clase se divide en la siguiente iteración.\nTamaño: divide siempre la mayor, como IRaMuTeQ 0.8 alpha 7.\nHeterogeneidad: divide la de vocabulario más heterogéneo (criterio propuesto por Pierre Ratinaud, JADT 2018).",
+      "tamanho": "Tamaño",
+      "heterogeneidade": "Heterogeneidad"
+    },
+    "supervised": {
+      "label": "Modo supervisado",
+      "what": "Usa los valores de una variable de tipo tópico (Etapa 01), sin agrupamiento automático.",
+      "on": "activado",
+      "off": "desactivado (HDBSCAN)"
+    },
+    "topicVar": {
+      "label": "Variable de tópico",
+      "what": "Define la variable cuyos valores asignan los documentos a tópicos.",
+      "selectPlaceholder": "Seleccione"
+    },
+    "hdbscanTitle": "Agrupamiento con HDBSCAN",
+    "minClusterSize": {
+      "label": "Tamaño mínimo del tópico",
+      "what": "Define cuántos documentos debe reunir un tópico. Por debajo de eso, los documentos quedan no clasificados. Los valores menores tienden a generar más tópicos y con contenido más específico. Los valores mayores, menos tópicos, más amplios, y más documentos no clasificados."
+    },
+    "minSamples": {
+      "label": "Densidad mínima del núcleo",
+      "what": "Define cuántos vecinos cercanos debe tener un documento para entrar en el núcleo de un tópico. Más vecinos: menos documentos clasificados, tópicos más cohesionados."
+    },
+    "leafSize": {
+      "label": "Tamaño de la hoja para la búsqueda de vecinos",
+      "what": "Define cuántos puntos guarda cada nodo del árbol de búsqueda de vecinos. Afecta principalmente al tiempo de ejecución, pero puede cambiar el tópico de algunos documentos."
+    },
+    "selectionMethod": {
+      "label": "Criterio de selección de los tópicos",
+      "what": "Define cómo elige el algoritmo los tópicos en la jerarquía de agrupamientos.\nEOM: elige los agrupamientos más estables, en cualquier nivel; tiende a generar pocos tópicos amplios, de tamaños desiguales.\nLeaf: elige los agrupamientos de la base de la jerarquía; tiende a generar más tópicos, específicos y de tamaños más próximos."
+    },
+    "extractionTitle": "Parámetros de extracción de tópicos",
+    "topNWords": {
+      "label": "Términos por tópico (N-TF-IDF y N-Simi)",
+      "what": "Define el número máximo de términos característicos de cada tópico en las listas N-TF-IDF y N-Simi. Solo se incluyen los términos presentes en al menos 2 documentos del tópico."
+    },
+    "labelSource": {
+      "label": "Etiquetas por",
+      "what": "Define de qué lista de términos salen las etiquetas automáticas de los tópicos: N-TF-IDF, N-Simi o χ². El cambio no rehace el modelo; las etiquetas editadas y las máscaras siguen vigentes.",
+      "refinedNote": "Modelo refinado. Esta vista previa muestra el modelo inicial.",
+      "fallbackNote_one": "{{count}} tópico sin término en {{source}} · etiqueta por el N-TF-IDF",
+      "fallbackNote_other": "{{count}} tópicos sin término en {{source}} · etiqueta por el N-TF-IDF"
+    },
+    "idfWeighting": {
+      "label": "Ponderar por la rareza entre tópicos",
+      "what": "Multiplica el N-TF-IDF por un IDF calculado entre tópicos, que reduce el peso de los términos más frecuentes en el conjunto de los tópicos, sin quitarlos de la lista. Afecta solo al N-TF-IDF y al tamaño de los términos en las nubes.",
+      "on": "activada",
+      "off": "desactivada"
+    },
+    "previewTitle_one": "Vista previa de {{count}} tópico identificado",
+    "previewTitle_other": "Vista previa de {{count}} tópicos identificados",
+    "previewCounts": "{{classified}}/{{total}} · {{pct}}% clasificados",
+    "cardHeader": "Tópico {{n}} · N = {{count}} · {{pct}}%",
+    "side": {
+      "summary": "Resumen del modelo",
+      "kTopics": "tópicos",
+      "kClassified": "clasificados",
+      "kLabels": "etiquetas",
+      "labelsValue": "{{source}} · {{count}} términos",
+      "kSize": "documentos por tópico",
+      "sizeHint": "Documentos por tópico, sin los no clasificados.",
+      "kRange": "intervalo",
+      "rangeValue": "{{min}} a {{max}}",
+      "kMedian": "mediana",
+      "kMean": "media",
+      "kMethod": "método",
+      "kVariable": "variable",
+      "kMinClusterSize": "tamaño mínimo",
+      "kChdRequested": "clases pedidas",
+      "kChdMin": "mínimo por clase",
+      "chdMinAuto": "{{n}} (automático)",
+      "kChdRetained": "clases retenidas",
+      "kChdBelow": "por debajo del mínimo",
+      "chdBelowValue": "{{classes}} clases · {{docs}} documentos",
+      "kChdNoTerms": "sin términos restantes",
+      "chdNoTermsHint": "Documentos que perdieron todos los términos en los cortes de la CHD.",
+      "kChdCriterion": "siguiente división",
+      "about": "Agrupa los documentos en tópicos. El HDBSCAN identifica regiones de alta densidad en el espacio vectorial; la CHD divide el corpus sucesivamente por el vocabulario; el modo supervisado usa los valores de una variable de tipo tópico."
+    },
+    "maxChi2Words": {
+      "label": "Términos por tópico (χ²)",
+      "what": "Define el número máximo de términos del vocabulario χ² de cada tópico, manteniendo los de mayor puntuación. El límite afecta al marcado de los textos, las puntuaciones, las redes y el informe; la tabla de asociaciones mantiene todos los términos probados."
+    }
+  },
+  "refine": {
+    "kicker": "Etapa 07 · Refinamiento",
+    "ctxUpdating": "actualizando el modelo con la configuración actual…",
+    "ctxWaiting": "esperando el modelado de la Etapa 06",
+    "ctxLoading": "cargando…",
+    "ctxLoadFailed": "no se pudo cargar",
+    "snapshotUnavailable": "registro no disponible",
+    "ctxOutliersReduced": "no clasificados reducidos",
+    "ctxOutliersReducedTip": "Parte de los no clasificados se clasificó en tópicos en la pestaña No clasificados",
+    "ctxExcluded_one": "<b>{{n}}</b> excluido",
+    "ctxExcluded_other": "<b>{{n}}</b> excluidos",
+    "ctxExcludedTip": "Tópicos excluidos: sus documentos volvieron a no clasificados",
+    "outliersSuccess_one": "Reducción concluida · {{n}} documento clasificado",
+    "outliersSuccess_other": "Reducción concluida · {{n}} documentos clasificados",
+    "fusionSuccess": "Fusión aplicada · {{before}} → {{after}} tópicos",
+    "labelsRestored": "Etiquetas automáticas restauradas",
+    "labelsUpdated_one": "{{count}} etiqueta actualizada",
+    "labelsUpdated_other": "{{count}} etiquetas actualizadas",
+    "preFusionRestored": "Etiquetas originales del modelo inicial restauradas",
+    "preFusionUpdated_one": "{{count}} etiqueta del modelo inicial actualizada",
+    "preFusionUpdated_other": "{{count}} etiquetas del modelo inicial actualizadas",
+    "excludeConfirmTitle_one": "¿Excluir {{count}} tópico?",
+    "excludeConfirmTitle_other": "¿Excluir {{count}} tópicos?",
+    "excludeConfirmMessage_one": "Tópico {{ids}} · {{docs}} documentos vuelven a no clasificados. El modelo se reajusta y los tópicos se renumeran. Se puede deshacer en «restaurar», en la barra, hasta la próxima fusión o reducción de los no clasificados.",
+    "excludeConfirmMessage_other": "Tópicos {{ids}} · {{docs}} documentos vuelven a no clasificados. El modelo se reajusta y los tópicos se renumeran. Se puede deshacer en «restaurar», en la barra, hasta la próxima fusión o reducción de los no clasificados.",
+    "pendingN_one": "{{count}} cambio",
+    "pendingN_other": "{{count}} cambios",
+    "discardLink": "descartar",
+    "excludeConfirmOk": "Excluir tópicos",
+    "excludeSuccess_one": "{{count}} tópico excluido · {{remaining}} tópicos restantes",
+    "excludeSuccess_other": "{{count}} tópicos excluidos · {{remaining}} tópicos restantes",
+    "restoreSuccess": "Tópicos excluidos restaurados · {{count}} tópicos",
+    "tabs": {
+      "fusion": "Fusión",
+      "outliers": "No clasificados",
+      "topics": "Tópicos",
+      "masks": "Máscaras"
+    },
+    "masks": {
+      "original": "Original",
+      "title": "Máscara",
+      "newButton": "Nueva máscara",
+      "none": "Ninguna máscara. Los resultados usan las etiquetas del Original.",
+      "showToggle": "mostrar en los resultados",
+      "shownOn": "mostrada en los resultados",
+      "shownOff": "no mostrada",
+      "shownTitle": "Mostrada en los resultados",
+      "cardCoverage": "tópicos {{count}}/{{total}}",
+      "menuTitle": "Acciones de la máscara",
+      "nameLabel": "Nombre de la máscara",
+      "nameEmpty": "Dé un nombre a la máscara.",
+      "newTitle": "Nueva máscara",
+      "duplicateTitle": "Duplicar {{name}}",
+      "copyOf": "{{name}} (copia)",
+      "renameTitle": "Renombrar {{name}}",
+      "deleteTitle": "¿Eliminar la máscara {{name}}?",
+      "deleteMessage": "Las etiquetas de esta máscara se borran. Las demás máscaras y el modelo no cambian.",
+      "deleteOk": "Eliminar máscara",
+      "rename": "Renombrar",
+      "duplicate": "Duplicar",
+      "exportTip": "Descargar la hoja de cálculo de etiquetas de esta máscara (.xlsx)",
+      "importTip": "Importar las etiquetas de una hoja de cálculo (.xlsx o .csv) a esta máscara",
+      "delete": "Eliminar máscara",
+      "newEmpty": "Nueva máscara vacía",
+      "searchPlaceholder": "buscar",
+      "staleTitle": "Máscara desactualizada",
+      "staleNote": "Tópicos renumerados por un nuevo modelado. Revise y guarde para volver a aplicar.",
+      "scopeTopics": "Tópicos",
+      "scopePreFusion": "Tópicos previos a la fusión",
+      "scopeVocabulary": "Vocabulario del modelo",
+      "scopeMetadata": "Variables",
+      "save": "Guardar",
+      "fillFromCurrent": "Rellenar los tópicos vacíos con las etiquetas del Original",
+      "exported": "Hoja de cálculo de {{name}} exportada",
+      "imported_one": "{{count}} etiqueta importada · {{skipped}} filas ignoradas",
+      "imported_other": "{{count}} etiquetas importadas · {{skipped}} filas ignoradas",
+      "importBadFormat": "Archivo sin las columnas alcance, clave y etiqueta.",
+      "importEmpty": "Ninguna fila aprovechable en el archivo.",
+      "vocabulary": {
+        "loading": "Cargando el núcleo del vocabulario…",
+        "noMatch": "Ningún término coincide con la búsqueda.",
+        "coreHint": "{{count}} de {{total}} términos",
+        "truncated_one": "{{count}} término más sin etiqueta.",
+        "truncated_other": "{{count}} términos más sin etiqueta.",
+        "extraTitle": "fuera del núcleo · vino de la búsqueda o de una hoja de cálculo",
+        "collision": "Misma etiqueta para términos diferentes ({{labels}}): siguen separados en los datos y en los resultados.",
+        "outsideTitle_one": "{{count}} etiqueta fuera del vocabulario actual:",
+        "outsideTitle_other": "{{count}} etiquetas fuera del vocabulario actual:",
+        "prune_one": "Limpiar {{count}} etiqueta",
+        "prune_other": "Limpiar {{count}} etiquetas",
+        "outsideCore": "fuera del núcleo:",
+        "orderLabel": "orden",
+        "order": {
+          "topic": "por tópico",
+          "alpha": "alfabético",
+          "n": "por N (documentos)"
+        },
+        "extraSection": "fuera del núcleo",
+        "termTitle": "N = {{n}} documentos clasificados · tópicos {{topics}}"
+      },
+      "metadata": {
+        "loading": "Cargando las variables…",
+        "none": "Este proyecto no tiene variables de contexto.",
+        "noMatch": "Ninguna variable coincide con la búsqueda.",
+        "analysis": "Categóricas",
+        "analysisHint": "se consideran en las asociaciones (χ²), en el AC y en la red de tópicos, palabras y variables de contexto",
+        "descriptive": "Descriptivas",
+        "descriptiveHint": "solo describen: pestaña Corpus, línea de variables, globo del UMAP",
+        "boolean": "presente",
+        "namePlaceholder": "nombre de la variable",
+        "nameTitle": "Etiqueta del nombre de la variable. Cambia solo el nombre, no los valores",
+        "truncated": "{{shown}} de {{total}}",
+        "rare_one": "{{count}} valor raro, fuera de los resultados",
+        "rare_other": "{{count}} valores raros, fuera de los resultados",
+        "excludedTitle": "Fuera de los resultados:",
+        "excludedHint": "no aparecen en ningún resultado.",
+        "excludedItem": "{{name}} ({{n}} valores · {{reason}})",
+        "reason": {
+          "constant": "valor único",
+          "rare": "todos los valores por debajo de la frecuencia mínima"
+        }
+      },
+      "unsavedTitle": "Hay cambios sin guardar en esta máscara",
+      "savedAll_one": "{{count}} cambio guardado en {{name}}",
+      "savedAll_other": "{{count}} cambios guardados en {{name}}",
+      "createFromCurrent": "Nueva con las etiquetas del Original",
+      "searchVocabulary": "buscar o añadir término",
+      "filter": {
+        "all": "todos",
+        "pending": "pendientes",
+        "done": "con etiqueta"
+      },
+      "clearScopeNamed": "Limpiar {{scope}}",
+      "clearScopeTitle": "¿Limpiar {{scope}}?",
+      "clearScopeMessage_one": "Se borra {{count}} etiqueta de {{scope}} de la máscara {{name}}. El borrado solo se guarda al guardar.",
+      "clearScopeMessage_other": "Se borran {{count}} etiquetas de {{scope}} de la máscara {{name}}. El borrado solo se guarda al guardar.",
+      "clearScopeOk": "Limpiar",
+      "clearAll": "Limpiar todo",
+      "clearAllTitle": "¿Limpiar la máscara {{name}}?",
+      "clearAllMessage": "Se borran las etiquetas de tópicos, vocabulario y variables de esta máscara. Nada se guarda hasta que guarde.",
+      "clearAllOk": "Limpiar todo",
+      "staleShort": "desactualizada · revise y guarde"
+    },
+    "saving": "Guardando…",
+    "applyLabels": "Aplicar etiquetas",
+    "clear": "Limpiar",
+    "draftsDiscarded": "Los tópicos se renumeraron. Los borradores por número de tópico se descartaron.",
+    "excluding": "Excluyendo…",
+    "excludeBtn_one": "Excluir {{count}} tópico",
+    "excludeBtn_other": "Excluir {{count}} tópicos",
+    "restoreFusionTitle": "¿Deshacer la fusión?",
+    "restoreFusionMessage": "El modelo se restablece a los tópicos iniciales, con las etiquetas previas a la fusión. Las etiquetas dadas a los tópicos fusionados se eliminan.",
+    "restoreFusionUndoesLater": "La reducción de los no clasificados y las exclusiones hechas después de la fusión también se deshacen.",
+    "restoreFusionOk": "Deshacer",
+    "restoreFusionSuccess": "Fusión deshecha · {{count}} tópicos",
+    "restoreUnavailable": "Restauración no disponible: hubo una fusión o una reducción de los no clasificados. Ejecute de nuevo la Etapa 06.",
+    "applying": "Aplicando…",
+    "bySelection": "por selección",
+    "fusionManual": {
+      "emptyHint": "vacío · haga clic en los tópicos",
+      "labelPlaceholder": "etiqueta (opcional)",
+      "labelTitle": "Etiqueta del tópico fusionado · vacío = automático",
+      "removeGroup": "Quitar grupo",
+      "newGroup": "Nuevo grupo",
+      "docs_one": "{{n}} documento",
+      "docs_other": "{{n}} documentos",
+      "nearTitle": "Fusionar este tópico y su vecino en G{{group}}. El número es la distancia de coseno media hasta él (1 − similitud)",
+      "nearTitleRemove": "Quitar este tópico y su vecino de G{{group}}",
+      "nearMany": "{{count}} tópicos",
+      "summary": "resultado: {{before}} → {{after}} tópicos",
+      "largest": "mayor: {{docs}} documentos (G{{group}})",
+      "pending_one": "{{groups}} necesita al menos 2 tópicos para que ocurra la fusión",
+      "pending_other": "{{groups}} necesitan al menos 2 tópicos para que ocurra la fusión",
+      "tooFew": "quedarían menos de 2 tópicos",
+      "noDestination": "sin destino",
+      "confirmTitle_one": "¿Fusionar {{count}} grupo?",
+      "confirmTitle_other": "¿Fusionar {{count}} grupos?",
+      "confirmMessage": "{{groups}} · {{before}} → {{after}} tópicos. La fusión solo se puede hacer una vez, con cualquier criterio.",
+      "confirmOk": "Fusionar"
+    },
+    "applyFusion": "Aplicar fusión",
+    "merging": "Fusionando…",
+    "hist": {
+      "calculating": "Calculando la vista previa de la reducción de los no clasificados…",
+      "noOutliers": "Ningún documento no clasificado. La reducción no tiene efecto en este modelo.",
+      "xAxis": "Coseno al centroide más cercano (0 = neutro)",
+      "thresholdCos": "cos ≥ {{value}}",
+      "thresholdShare": "más cerca del centroide del tópico que el {{pct}}% de los clasificados"
+    },
+    "side": {
+      "title": "Resumen del refinamiento",
+      "kRenamed": "tópicos renombrados",
+      "renamedHint": "Tópicos con etiqueta editada en el Original. Las etiquetas de máscara no se consideran.",
+      "kOutliers": "reducción de los no clasificados",
+      "kFusion": "fusión",
+      "kExcluded": "tópicos excluidos",
+      "kBeforeAfter": "inicial → actual",
+      "kTopicsBeforeAfter": "tópicos",
+      "kClassifiedBeforeAfter": "clasificados",
+      "beforeAfterHint": "Modelo de la Etapa 06 → modelo actual, con todas las operaciones de refinamiento",
+      "kMask": "máscara activa",
+      "applied": "aplicada",
+      "about": "Ajustes opcionales en el modelo: renombrar, excluir y fusionar tópicos, así como reducir los no clasificados. Las máscaras cambian solo las etiquetas mostradas. La exclusión, la fusión y la reducción de los no clasificados se pueden deshacer mientras ninguna operación posterior lo impida. Volver a ejecutar la Etapa 06 regresa al modelo inicial."
+    },
+    "topics": {
+      "title": "Editar",
+      "viewLabels": "Etiquetas",
+      "viewExclude": "Exclusión",
+      "restoreLink": "restaurar",
+      "reset": "Restablecer las etiquetas automáticas",
+      "resetTitle": "Restablecer etiquetas",
+      "resetModelMessage": "Todos los tópicos vuelven a las etiquetas automáticas. Las etiquetas editadas se pierden.",
+      "resetOk": "Restablecer",
+      "excludeHint": "haga clic en los tópicos que se excluirán",
+      "marked_one": "{{count}} marcado · {{docs}} documentos → no clasificados",
+      "marked_other": "{{count}} marcados · {{docs}} documentos → no clasificados",
+      "excludedCount_one": "{{count}} excluido",
+      "excludedCount_other": "{{count}} excluidos"
+    },
+    "history": {
+      "title": "Historial",
+      "empty": "ninguna operación · modelo inicial",
+      "outliers": "no clasificados reducidos",
+      "outliersAt": "no clasificados reducidos · similitud ≥ {{value}}",
+      "fusion": "fusión",
+      "fusionCut": "fusión · corte {{value}}",
+      "fusionTarget_one": "fusión · objetivo de {{count}} tópico",
+      "fusionTarget_other": "fusión · objetivo de {{count}} tópicos",
+      "fusionManual_one": "fusión por selección · {{count}} grupo",
+      "fusionManual_other": "fusión por selección · {{count}} grupos",
+      "exclude_one": "exclusión de {{count}} tópico",
+      "exclude_other": "exclusión de {{count}} tópicos",
+      "restoreExcluded": "excluidos restaurados",
+      "restoreFusion": "fusión deshecha",
+      "labels_one": "{{count}} etiqueta guardada",
+      "labels_other": "{{count}} etiquetas guardadas",
+      "labelsReset": "etiquetas restablecidas a automáticas",
+      "labelsPreFusion_one": "{{count}} etiqueta previa a la fusión guardada",
+      "labelsPreFusion_other": "{{count}} etiquetas previas a la fusión guardadas",
+      "labelsPreFusionReset": "etiquetas previas a la fusión restauradas",
+      "restoreOutliers": "reducción de los no clasificados deshecha"
+    },
+    "more": "Más acciones",
+    "docsShort_one": "{{n}} documento",
+    "docsShort_other": "{{n}} documentos",
+    "help": {
+      "topics": {
+        "what": "Edición de las etiquetas del Original y exclusión de tópicos. Las etiquetas se usan en toda la aplicación y en las exportaciones, y solo una máscara activa las sustituye. La exclusión devuelve los documentos del tópico a los no clasificados y restablece la numeración de los tópicos."
+      },
+      "fusion": {
+        "what": "Fusiona tópicos cercanos en nuevas categorías y el modelo se recalcula con la solución final. La fusión se puede hacer de dos maneras, pero se ejecuta una sola vez.\nPor el dendrograma: un corte en el árbol de similitud o en un punto de las divisiones de la CHD, cuando corresponda, define los nuevos agrupamientos.\nPor selección: los grupos de tópicos se definen manualmente.\nEn el árbol de similitud, la distancia entre dos tópicos es 1 − el coseno entre sus centroides (la media de los vectores de sus documentos), de 0 a 2; cuando hay más de un tópico, la altura de la unión es la media de las distancias entre pares. En el árbol de la CHD, la altura sigue el orden de las divisiones y la fusión equivale a detener la CHD antes."
+      },
+      "outliers": {
+        "what": "Asigna cada documento no clasificado al tópico de centroide más cercano, si el coseno hasta él cumple el umbral establecido. El coseno va de −1 a 1, y 0 es neutro. Los umbrales altos clasifican menos documentos. Los umbrales bajos clasifican más, pero los documentos añadidos afectan más la extracción del vocabulario y el centroide del tópico."
+      },
+      "masks": {
+        "what": "Etiquetas alternativas para tópicos, vocabulario y variables (otro idioma, otra nomenclatura), guardadas con un nombre. La máscara mostrada sustituye las etiquetas en toda la aplicación, incluso en las exportaciones, sin alterar el modelo."
+      }
+    },
+    "fusion": {
+      "titleBefore": "Agrupar por",
+      "titleAfter": "Etiquetas previas a la fusión",
+      "viewDendro": "Dendrograma",
+      "viewSelection": "Selección",
+      "groupsTitle": "Grupos",
+      "treeChd": "Árbol CHD",
+      "treeSimilarity": "Árbol de similitud",
+      "treeChdUnavailable": "El árbol de la CHD ya no representa los tópicos: hubo una fusión fuera de una rama entera.",
+      "chdKeeps": "el árbol de la CHD sigue siendo válido",
+      "chdBreaks": "el árbol de la CHD queda invalidado: {{groups}} no son ramas enteras",
+      "distance": "distancia (1 − similitud media)",
+      "topicsAfter": "tópicos después",
+      "groups_one": "{{count}} grupo",
+      "groups_other": "{{count}} grupos",
+      "noGroups": "ningún grupo en este corte",
+      "appliedInfo": "{{before}} → {{after}} tópicos",
+      "undoLink": "deshacer fusión",
+      "cannotUndo": "sin deshacer",
+      "restoreLabels": "Restaurar etiquetas previas a la fusión",
+      "resetTitle": "¿Restaurar etiquetas previas a la fusión?",
+      "resetMessage": "Los tópicos previos a la fusión vuelven a las etiquetas que tenían en el momento de la fusión. Las ediciones hechas después se pierden.",
+      "legend": "n.º · etiqueta previa a la fusión · → tópico actual",
+      "confirmTitle": "¿Fusionar {{before}} → {{after}} tópicos?",
+      "masksMigrate_one": "La máscara {{names}} lleva las etiquetas de tópicos al alcance previo a la fusión. Los tópicos fusionados quedan sin etiqueta hasta que se actualicen. Deshacer la fusión trae las etiquetas de vuelta.",
+      "masksMigrate_other": "Las máscaras {{names}} llevan las etiquetas de tópicos al alcance previo a la fusión. Los tópicos fusionados quedan sin etiqueta hasta que se actualicen. Deshacer la fusión trae las etiquetas de vuelta."
+    },
+    "outliers": {
+      "title": "Reducir no clasificados",
+      "minSimilarity": "coseno mínimo",
+      "chdUnavailable": "Los tópicos se identificaron con la CHD y la reducción de los no clasificados no está indicada.",
+      "unclassified_one": "{{n}} no clasificado",
+      "unclassified_other": "{{n}} no clasificados",
+      "reassignN": "Clasificar {{n}}",
+      "reducedInfo": "{{before}} → {{after}} no clasificados",
+      "restoreLink": "restaurar",
+      "cannotUndo": "sin deshacer",
+      "cannotUndoTitle": "Se hizo una fusión o exclusión después de la reducción de los no clasificados. Deshaga ese procedimiento o ejecute de nuevo la Etapa 06.",
+      "restored": "Reducción deshecha · {{count}} no clasificados",
+      "thresholdUsed": "coseno mínimo {{value}}",
+      "reassignedTotal_one": "{{n}} documento clasificado",
+      "reassignedTotal_other": "{{n}} documentos clasificados",
+      "colTopic": "n.º",
+      "colLabel": "tópico",
+      "colReceived": "recibidos"
+    }
+  }
+}

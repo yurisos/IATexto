@@ -1,0 +1,565 @@
+{
+  "maskPill": {
+    "kicker": "máscara",
+    "title": "Máscara de etiquetas activa. Las exportaciones siguen la máscara.",
+    "original": "Original",
+    "editHint": "Editar en la Etapa 07"
+  },
+  "standalone": {
+    "exportedProjectName": "Proyecto exportado",
+    "corruptTitle": "Paquete de resultados dañado",
+    "corruptText": "Los datos del análisis no se encontraron en este archivo. Abra el archivo <code>{{file}}</code> desde dentro del paquete exportado por IATexto, no una copia aislada."
+  },
+  "textMarks": {
+    "chi2": "χ² (negrita)",
+    "simi": "N-Simi (cursiva)",
+    "tfidf": "N-TF-IDF (subrayado)",
+    "highlightLabel": "destacar:",
+    "highlightTitle": "Colorea el fondo según el número de criterios que marcan el mismo término como característico del tópico.",
+    "highlightAria": "Destacar por convergencia de criterios"
+  },
+  "tabs": {
+    "topicNetwork": "Red de tópicos",
+    "semanticMap": "Mapa semántico",
+    "correspondence": "AC",
+    "wordNetwork": "Red de palabras",
+    "chi2": "χ²",
+    "topicCoherence": "Evaluación",
+    "profile": "Perfil",
+    "associatedVariables": "Variables asociadas",
+    "representativeTexts": "Documentos",
+    "wordCloud": "Nube de palabras",
+    "corpus": "Corpus",
+    "underrepresented": "Subrepresentados"
+  },
+  "header": {
+    "kicker": "Etapa 08 · Resultados",
+    "about": "Explora el modelo final. La visión general reúne las visualizaciones del corpus y de los tópicos en conjunto. El tópico en detalle muestra vocabulario, variables asociadas y documentos característicos.",
+    "updatingModel": "actualizando el modelo con la configuración actual…",
+    "waitingModeling": "esperando el modelado de la Etapa 06",
+    "loadingTopics": "cargando tópicos…",
+    "loadFailed": "no se pudo cargar",
+    "topicDocs": "<b>{{docs}}</b>/{{total}} · <b>{{pct}}%</b>",
+    "topicDocsTip": "Porcentaje de documentos del tópico entre los documentos clasificados"
+  },
+  "rail": {
+    "overview": "Principal",
+    "overviewSub": "{{count}} tópicos · {{pct}}%",
+    "chooseTopic": "Elija un tópico en el panel de la izquierda para ver esta visualización.",
+    "filter": "filtrar por etiqueta o término",
+    "filterCount": "{{shown}} de {{total}}",
+    "clearFilter": "Limpiar filtro",
+    "filterNone": "ningún tópico con ese término",
+    "rename": "Renombrar (doble clic)",
+    "renameInMask": "Renombrar en la máscara {{name}} (doble clic)",
+    "renameEmpty": "vacío vuelve a la etiqueta automática",
+    "renameEmptyMask": "vacío vuelve a la etiqueta del Original",
+    "renameStale": "Máscara desactualizada · revise en la Etapa 07"
+  },
+  "misc": {
+    "clear": "limpiar",
+    "allMasculine": "todos"
+  },
+  "semanticMapConfig": {
+    "fit": "Ajuste del mapa",
+    "samplePerTopic": "% documentos por tópico"
+  },
+  "afcConfig": {
+    "title": "Configuración del AC",
+    "display": "Mostrar",
+    "reduceExtremes": "Comprimir extremos (log)",
+    "metadataVariables": "Variables",
+    "showOnPlane": "Mostrar en el plano",
+    "topN": "Máximo de variables (0 = todas)",
+    "contingency": "Contingencia (N)",
+    "caFit": "Ajuste del AC",
+    "minWordPresence": "Presencia mínima del término (documentos)",
+    "minWordPresenceHint": "Único campo que rehace el cálculo. Los demás filtran lo que ya se calculó.",
+    "no3dHint": "El 3D necesita un tercer eje, que solo existe a partir de 4 tópicos.",
+    "fontSize": "Tamaño de la fuente (px)",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "circleLabels": "Etiquetas ○"
+  },
+  "timeSeriesConfig": {
+    "title": "Configuración de la serie temporal",
+    "dateFormat": "Formato de fecha",
+    "formatDetected": "{{formato}} · identificado",
+    "grouping": "Agrupamiento",
+    "groupingAuto": "Automático (calendario)",
+    "groupingManual": "Intervalos de igual duración",
+    "groupingByCount": "Intervalos con la misma cantidad de documentos",
+    "groupingEach": "Un punto por valor",
+    "bins": "Intervalos",
+    "binsZero": " · 0 = un punto por fecha",
+    "topNTopics": "Máximo de tópicos (0 = todos)",
+    "axisLabels": "Etiquetas del eje",
+    "axisLabelsStart": "Inicio del período",
+    "axisLabelsInterval": "Intervalo inclinado",
+    "selectSpecificTopics": "Seleccionar tópicos específicos",
+    "topicsToShow": "Tópicos a mostrar"
+  },
+  "dendrogramConfig": {
+    "title": "Configuración del dendrograma",
+    "titleDims": "Tamaño del dendrograma",
+    "crop": "Recorte",
+    "allTopics": "Todos los tópicos",
+    "topN": "Máximo de tópicos"
+  },
+  "wordcloudConfig": {
+    "title": "Configuración de la nube",
+    "shape": "Forma",
+    "shapes": {
+      "retangulo": "Rectángulo",
+      "circulo": "Círculo"
+    },
+    "sizePx": "Tamaño (px)",
+    "width": "Ancho",
+    "height": "Alto",
+    "diameter": "Diámetro",
+    "maxTerms": "Máximo de términos (5–100)",
+    "layout": "Disposición (0–1)",
+    "sizeContrast": "Contraste",
+    "horizontal": "Horizontales"
+  },
+  "sections": {
+    "topicNetwork": {
+      "configure": "Configurar red de tópicos",
+      "help": {
+        "what": "Tópicos, términos característicos y variables asociadas en una representación de red.\nEnlace entre tópicos: similitud entre los centroides.\nEnlace entre tópico y término: puntuación del término en el vocabulario característico, la media de N-TF-IDF, N-Simi y χ².\nEnlace entre tópico y variable: χ² de la asociación, con la variable sobrerrepresentada en el tópico."
+      }
+    },
+    "dendrogram": {
+      "final": "Final",
+      "preFusion": "Previo a la fusión",
+      "tree": "Árbol",
+      "treeChd": "CHD",
+      "treeSimilarity": "Similitud",
+      "treeChdUnavailable": "El árbol de la CHD ya no representa los tópicos: hubo una fusión fuera de una rama entera.",
+      "hintTopN": "{{n}} tópicos",
+      "configure": "Configurar dendrograma",
+      "configurePreFusion": "Configurar el tamaño del dendrograma previo a la fusión",
+      "help": {
+        "what": "Árbol jerárquico de relación entre los tópicos.\nEl dendrograma de similitudes se construye con el método de agrupamiento UPGMA sobre la distancia de coseno entre los centroides. Los tópicos que se unen más a la izquierda son más parecidos: cada unión queda en 1 − la similitud media entre los tópicos de los dos lados (0 = idénticos, 1 = neutros, hasta 2 = opuestos).\nEl árbol de la CHD refleja las divisiones de la clasificación, en el orden en que ocurrieron (disponible solo cuando el modelado usó la CHD).\nPrevio a la fusión: el modelo anterior a la fusión de la Etapa 07, con la numeración y las etiquetas de aquel modelo (disponible solo cuando se realiza una operación de fusión)."
+      },
+      "preFusionUnavailable": "Sin fusión de tópicos en la Etapa 07, no hay árbol previo a la fusión."
+    },
+    "resultsMap": {
+      "hint": "muestra del {{sample}}% de los documentos",
+      "configure": "Configurar mapa semántico",
+      "help": {
+        "what": "Documentos, tópicos, términos y variables posicionados juntos en una proyección UMAP de los vectores de la Etapa 05, en 2D o 3D. Los círculos del color del tópico son documentos, y los gris claro más pequeños son los no clasificados; los círculos oscuros son términos, con tamaño según el N; las “x” son variables; las cajas numeradas son tópicos. Solo aparecen los términos característicos de algún tópico. N, F y las formas consideran los documentos clasificados. Cada tópico y cada variable queda en la media de las posiciones de sus documentos clasificados, así que una variable presente en muchos tópicos queda cerca del centro. La proximidad indica sentido parecido, pero es aproximada. Doble clic vuelve a la vista inicial."
+      },
+      "hintExtremes": "extremos comprimidos (log)"
+    },
+    "texts": {
+      "configure": "Configurar documentos característicos",
+      "countLabel": "Cantidad por tópico en el paquete exportado",
+      "help": {
+        "what": "Documentos del tópico, del más al menos representativo.\nNegrita: χ².\nCursiva: N-Simi.\nSubrayado: N-TF-IDF.\nEl fondo más intenso marca términos incluidos en el vocabulario característico por los tres criterios."
+      },
+      "title": "Documentos característicos"
+    },
+    "wordcloud": {
+      "hint": "tamaño = N-TF-IDF · color = convergencia entre métodos",
+      "configure": "Configurar la nube",
+      "help": {
+        "what": "Términos de las tres listas del tópico, con tamaño proporcional al N-TF-IDF. El color indica la convergencia entre los tres métodos (N-TF-IDF, N-Simi y χ²)."
+      }
+    },
+    "afc": {
+      "title": "Análisis de Correspondencias (AC)",
+      "hintPresence": "presencia ≥ {{n}}",
+      "configure": "Configurar AC",
+      "prompt": "Configure los parámetros del Análisis de Correspondencias antes de ejecutar.",
+      "help": {
+        "what": "Tópicos, términos y variables proyectados en el mismo plano. Los ejes se calculan solo con los términos y las variables son suplementarias."
+      },
+      "helpViewer": {
+        "what": "Tópicos, términos y variables proyectados en el mismo plano. Los ejes se calculan solo con los términos y las variables son suplementarias."
+      }
+    },
+    "timeSeries": {
+      "hintAuto": "agrupamiento automático",
+      "hintNoBinning": "un punto por fecha",
+      "hintBins": "{{n}} intervalos",
+      "hintSelectedTopics_one": "{{count}} tópico",
+      "hintSelectedTopics_other": "{{count}} tópicos",
+      "configure": "Configurar serie temporal",
+      "prompt": "Configure los parámetros de la serie temporal antes de ejecutar.",
+      "absolute": "Absolutas",
+      "relative": "Relativas",
+      "tipPoint": "Globo por punto",
+      "tipPeriod": "Globo por período",
+      "help": {
+        "what": "Frecuencia de cada tópico a lo largo del tiempo, según la variable temporal definida en la Etapa 01. Los documentos sin fecha reconocible no se consideran.\nAbsolutas: número de documentos por período.\nRelativas: proporción sobre el total del período, para comparar períodos de tamaños diferentes."
+      }
+    },
+    "chi2": {
+      "title": "Asociaciones estadísticas (χ²)",
+      "help": {
+        "what": "Todas las asociaciones entre tópicos y términos o variables, en una tabla.\nLas puntuaciones χ² positivas indican sobrerrepresentación en el tópico; las negativas, subrepresentación. Por encima de 3,841, la asociación se considera significativa (p < 0,05).\nLa contingencia informa el número de documentos con cada característica en el tópico."
+      }
+    },
+    "coherence": {
+      "help": {
+        "what": "Grado en que los términos de cada tópico aparecen juntos en el corpus, medido en el modelo final, después del refinamiento."
+      }
+    },
+    "corpus": {
+      "help": {
+        "what": "El corpus entero en el orden original, con cada documento presentado en el color del tópico. Los fragmentos en gris se quedaron sin vocabulario y no entraron en el modelo."
+      },
+      "title": "Corpus textual"
+    },
+    "profile": {
+      "help": {
+        "what": "Términos y variables sobrerrepresentados en el tópico, con asociación significativa y al menos 2 documentos del tópico, y, aparte, los subrepresentados."
+      }
+    }
+  },
+  "export": {
+    "trigger": "Exportar paquete de resultados",
+    "sizeWarning": "Paquete grande: las redes de palabras suman cerca de {{mb}} MB en el visualizador, que puede tardar en abrir. Elimine redes o reduzca el número de términos para disminuir el tamaño.",
+    "wait": "Generando…",
+    "packageTitle": "Paquete de resultados",
+    "downloadPackage": "Descargar paquete",
+    "presetFull": "Completo",
+    "presetFullDesc": "Visualizador interactivo, informe, tablas y corpus Alceste/IRaMuTeQ.",
+    "presetViz": "Solo visualizaciones",
+    "presetVizDesc": "Informe y visualizador interactivo (redes, gráficos y tablas del modelo).",
+    "presetTables": "Solo tablas",
+    "presetTablesDesc": "Informe, hojas de cálculo (base clasificada, lista de tópicos, vocabulario, χ², contingencia) con copia en CSV y corpus Alceste/IRaMuTeQ.",
+    "interactiveViewer": "Visualizador interactivo (.html)",
+    "iramuteqText": "Texto",
+    "iramuteqRawText": "bruto",
+    "iramuteqProcessedText": "procesado",
+    "iramuteqTextWhat": "Bruto: guarda cada documento tal como se segmentó.\nProcesado: guarda el texto después de la Etapa 03, en minúsculas, sin palabras vacías, lematizado y sin n-gramas.",
+    "textsPerTopicReportHint": "0 omite el bloque de documentos del informe.",
+    "textsPerTopicViewerHint": "Muestra fija de documentos incrustada en el HTML.",
+    "fillWith": "Rellenar",
+    "always": "Siempre: informe (.html) y config.json",
+    "reportTexts": "Documentos por tópico en el informe",
+    "viewerTexts": "Documentos por tópico",
+    "viewDataLine": "Datos de los gráficos",
+    "tablesLine": "Tablas",
+    "iramuteqCorpusLine": "Corpus Alceste/IRaMuTeQ (.txt)",
+    "documentSetsLine": "Todos los documentos, por tópico",
+    "txtRaw": ".txt bruto",
+    "txtProcessed": ".txt procesado",
+    "viewsLine": "Vistas",
+    "viewsHint": "Las pestañas abiertas en la aplicación ya vienen marcadas. Marque las demás para incluirlas en el visualizador.",
+    "viewsLoading": "cargando…"
+  },
+  "coherence": {
+    "clearAction": {
+      "matrix": "Limpiar la matriz",
+      "matrixConfirm": "¿Borrar las {{count}} mediciones de la matriz?",
+      "curve": "Limpiar la curva",
+      "curveConfirm": "¿Borrar las {{count}} mediciones de la curva en esta ventana?",
+      "message": "Medir de nuevo rehace el cálculo.",
+      "ok": "Borrar"
+    },
+    "help": {
+      "source": {
+        "what": "Define qué lista de términos característicos de cada tópico se evaluará.\nN-TF-IDF: términos con mayor TF-IDF medio dentro del tópico.\nN-Simi: términos más cercanos al centroide del tópico en el espacio semántico.\nχ²: términos estadísticamente sobrerrepresentados en el tópico.\nVocabularios externos: tópicos generados fuera de la aplicación sobre la misma base (por ejemplo, el vocabulario específico de las clases de IRaMuTeQ)."
+      },
+      "metric": {
+        "what": "Define cómo medir si los términos de un tópico suelen aparecer juntos. Los valores de métricas diferentes no son comparables.\nC_V: combina ventana deslizante, información mutua normalizada y similitud por coseno.\nC_NPMI y C_UCI: usan coocurrencia en ventana, son más exigentes y pueden presentar valores negativos.\nU_MASS: mide la coocurrencia en el documento entero."
+      },
+      "topN": {
+        "what": "Define cuántos términos de cada tópico entran en el cálculo. Pocos términos evalúan solo los términos más característicos del tópico y tienden a dar puntuaciones más altas."
+      },
+      "window": {
+        "what": "Define el tamaño de la vecindad de términos alrededor de una palabra para evaluar las coocurrencias. En 'predeterminada', cada métrica usa la configuración inicial de gensim (110 términos para C_V, 10 para C_NPMI y C_UCI); U_MASS ignora este parámetro."
+      }
+    },
+    "form": {
+      "evaluatedVocabulary": "Vocabulario evaluado",
+      "metric": "Métrica de coherencia",
+      "topNWords": "Términos por tópico",
+      "contextWindow": "Ventana de contexto",
+      "windowDefaultValue": "predeterminada",
+      "windowDefaultOne": "predeterminada: {{n}}",
+      "windowDefaultAll": "predeterminada: C_V 110 · demás 10",
+      "allSources": "Todos",
+      "allMetrics": "Todas",
+      "chi2FirstRun": "la primera ronda de χ² calcula el chi-cuadrado antes de medir",
+      "measuring": "midiendo la coocurrencia de los términos en el corpus",
+      "evaluating": "Evaluando…",
+      "evaluateCombinations": "Evaluar {{count}} combinaciones",
+      "evaluate": "Evaluar coherencia",
+      "runModelingFirst": "Ejecute primero el modelado",
+      "runModelingNote": "Ejecute el modelado para evaluar la coherencia de los tópicos. Ejecutarlo de nuevo borra las evaluaciones anteriores.",
+      "frozenByRefine": "Evaluación congelada por el refinamiento de la Etapa 07",
+      "needsUnigrams": "La coherencia necesita unigramas en el vocabulario",
+      "missingSet": "conjunto externo no disponible"
+    },
+    "sweepFailures": "{{failed}} de {{total}} combinaciones no se pudieron evaluar. La primera: {{first}}",
+    "note": {
+      "partitions": "{{fontes}} · la cantidad de tópicos puede afectar las puntuaciones, y las particiones de tamaños diferentes no se comparan directamente",
+      "partitionItem_one": "{{source}}: {{count}} tópico",
+      "partitionItem_other": "{{source}}: {{count}} tópicos",
+      "refinedRuns": "Una o más rondas se midieron sobre el modelo ya refinado y no describen el modelo inicial. Ejecute de nuevo el modelado.",
+      "frozenNote": "La Etapa 07 refinó los tópicos y el modelo inicial ya no está disponible. Las evaluaciones existentes describen la solución inicial; la coherencia y la diversidad del modelo final se pueden evaluar en la Etapa 08.",
+      "needsUnigramsNote": "La coherencia mide la coocurrencia entre palabras aisladas, pero la Etapa 03 extrajo solo n-gramas de {{min}} a {{max}} palabras. Para evaluar, comience el rango de n-gramas en 1."
+    },
+    "detail": {
+      "reusedFrom": {
+        "matriz": "reutilizada de la matriz",
+        "curva": "reutilizada de la curva por N"
+      },
+      "runInfo": "{{source}} · {{metric}} · {{words}} términos · ventana {{window}}",
+      "evaluatedWith": "{{title}}\n\nEvaluado con: {{words}}",
+      "notMeasured": "fuera de la medición",
+      "topic": "tópico",
+      "score": "puntuación"
+    },
+    "matrix": {
+      "params": "{{topN}} términos por tópico · ventana {{window}}",
+      "vocabulary": "vocabulario",
+      "coherence": "coherencia",
+      "sortByMetric": "Ordenar los vocabularios por {{metric}}",
+      "best": "mejor de la columna",
+      "diffToBest": "{{diff}} respecto al mejor ({{source}})",
+      "diversity": "diversidad",
+      "diversityHint": "Proporción de términos distintos entre los N primeros de todos los tópicos. Va de 0 (los tópicos repiten los mismos términos) a 1 (ningún término se repite).",
+      "cellInfo": "{{words}} términos · ventana {{window}}",
+      "classified": "{{pct}}% de los documentos clasificados",
+      "irboHint": "Inverted Rank-Biased Overlap: 1 menos la superposición media entre las listas de términos de cada par de tópicos, con más peso para los primeros términos. Va de 0 (listas idénticas) a 1 (ningún término en común).",
+      "externalClassified": "Aprovechamiento informado en la importación: {{pct}}%",
+      "externalClassifiedNone": "Aprovechamiento no informado en la importación",
+      "notEvaluated": "no evaluado",
+      "fewerWordsNote": "* evaluado con menos términos que el N pedido: el tópico más pequeño del vocabulario no tiene términos suficientes."
+    },
+    "emptyIntro": "Elija el vocabulario y la métrica, luego haga clic en “Evaluar coherencia”",
+    "emptyFinal": ", medida sobre el modelo actual.",
+    "emptyInitial": ", medida sobre el modelo inicial.",
+    "clickCell": "Haga clic en una celda de la tabla para ver la puntuación de cada tópico.",
+    "menu": {
+      "title": "Más acciones de la coherencia",
+      "importTip": "Importar tópicos externos (.csv, .tsv, .txt)",
+      "manage": "Gestionar tópicos externos…"
+    },
+    "curve": {
+      "tab": {
+        "matrix": "Matriz",
+        "curve": "Curva por N"
+      },
+      "form": {
+        "nLabel": "N de términos",
+        "mode": {
+          "curta": "3 · 4 · 5 · … · 10",
+          "longa": "5 · 10 · 15 · 20",
+          "avulso": "N suelto"
+        },
+        "evaluateMeasurements": "Evaluar {{count}} mediciones"
+      },
+      "help": {
+        "series": {
+          "what": "Define los valores de N (términos por tópico) en que se evalúa cada vocabulario.\n3 a 10: cabe en los términos por tópico extraídos por defecto en la Etapa 06 y sirve para tópicos pequeños.\n5 · 10 · 15 · 20: exige 20 términos por tópico en la Etapa 06.\nN suelto: cada evaluación añade el N elegido."
+        }
+      },
+      "view": {
+        "coerencia": "Coherencia",
+        "diversidade": "Diversidad"
+      },
+      "axisN": "Cardinalidad del tópico (N)",
+      "params": "ventana {{window}}",
+      "table": {
+        "removeN": "Quitar el N = {{n}} de la curva",
+        "meanShort": "media",
+        "mean": "media (N = {{valores}})",
+        "meanNone": "media · sin N común"
+      },
+      "note": {
+        "stops": "{{source}}: el tópico más pequeño tiene {{n}} términos · la línea se detiene en {{n}}",
+        "aboveTopN": "los vocabularios tienen {{max}} términos · para medir {{valores}}, aumente Etapa 06 › Términos por tópico"
+      },
+      "empty": "Elija el vocabulario y la métrica y haga clic en “Evaluar”. Cada medición añade un punto a la curva.",
+      "notMeasured": "Nada medido con este vocabulario, esta métrica y esta ventana.",
+      "fileCoherence": "curva-coherencia",
+      "fileDiversity": "curva-diversidad"
+    },
+    "external": {
+      "title": "Importar tópicos externos",
+      "reading": "Leyendo el archivo y evaluando los términos en el corpus…",
+      "import": "Importar",
+      "importing": "Importando…",
+      "format": "Formato",
+      "name": "Nombre",
+      "classified": "Aprovechamiento (%)",
+      "optional": "opcional",
+      "manageTitle": "Tópicos externos",
+      "none": "Ningún conjunto importado.",
+      "file": "archivo",
+      "colTopics": "tópicos",
+      "classifiedShort": "aprovechamiento",
+      "delete": "Eliminar",
+      "deleteConfirm": "Las rondas y los puntos de curva de {{name}} salen de las Etapas 06 y 08.",
+      "close": "Cerrar",
+      "colTopic": "tópico",
+      "colTerms": "términos · original → evaluado",
+      "colCoverage": "cobertura",
+      "formats": {
+        "iramuteq": "IRaMuTeQ · chisqtable.csv",
+        "csv_largo": "CSV · una columna por tópico",
+        "csv_longo": "CSV · tópico, término y peso",
+        "txt": "TXT · un tópico por línea"
+      },
+      "status": {
+        "line_one": "{{count}} tópico · cobertura {{coverage}}",
+        "line_other": "{{count}} tópicos · cobertura {{coverage}}",
+        "stopword": "quitado como palabra vacía por el preprocesamiento del proyecto",
+        "fora": "no aparece en el corpus procesado",
+        "ngrama": "tiene más de una palabra · la coherencia mide términos aislados"
+      },
+      "help": {
+        "format": {
+          "what": "Define cómo el archivo organiza los tópicos. El formato se detecta automáticamente.\nIRaMuTeQ: el chisqtable.csv de la CHD; se mantienen las formas con χ² por encima de 3,84, sin las variables.\nCSV de columnas: cada columna es un tópico, con el nombre en el encabezado.\nCSV de filas: tópico, término y, si lo hay, peso.\nTXT: un tópico por línea, términos separados por coma, punto y coma o espacio."
+        },
+        "classified": {
+          "what": "Porcentaje de documentos que otro software clasificó (en IRaMuTeQ, el aprovechamiento de la CHD). No afecta la puntuación, pero acompaña el informe."
+        }
+      }
+    },
+    "download": {
+      "what": "Coherencia",
+      "all": "Todo (.zip)",
+      "allTip": "Los dos gráficos (coherencia y diversidad) en PNG y SVG, como en la pantalla, y la hoja de cálculo de la pantalla",
+      "vocabularies": "Vocabularios (.zip)",
+      "vocabulariesTip": "Las listas de términos de los tópicos, un CSV por vocabulario, en el formato que lee la importación de tópicos externos"
+    }
+  },
+  "texts": {
+    "less": "− menos",
+    "scoreLine": "N-TF-IDF {{tfidf}} · N-Simi {{simi}} · χ² {{chi2}} · puntuación {{score}}",
+    "tfidfLine": "tfidf {{tfidf}}",
+    "searchPlaceholder": "buscar en los documentos…",
+    "searching": "buscando…",
+    "loading": "cargando…",
+    "loadingTexts": "Cargando los documentos…",
+    "packageSample": "muestra del paquete · los {{n}} documentos de mayor puntuación, de {{total}} en el tópico; los conteos se refieren a la muestra",
+    "matchCount_one": "{{count}} documento con esta búsqueda",
+    "matchCount_other": "{{count}} documentos con esta búsqueda",
+    "empty": "Ningún documento encontrado.",
+    "emptySearch": "Ningún documento encontrado para esta búsqueda.",
+    "outOfWindow": "fuera de la ventana"
+  },
+  "corpus": {
+    "summary_one": "{{count}} texto en el corpus",
+    "summary_other": "{{count}} textos en el corpus",
+    "searchPlaceholder": "buscar en el corpus…",
+    "loading": "Cargando el corpus…",
+    "matchCount_one": "{{count}} texto con esta búsqueda",
+    "matchCount_other": "{{count}} textos con esta búsqueda",
+    "empty": "Ningún texto en el corpus.",
+    "emptySearch": "Ningún texto encontrado para esta búsqueda.",
+    "textN": "Texto {{n}}",
+    "docCount_one": "{{count}} documento",
+    "docCount_other": "{{count}} documentos",
+    "excluded": "sin vocabulario",
+    "excludedTitle": "Documento excluido en la Etapa 03 por no tener vocabulario válido. No entró en el modelado.",
+    "openTopic": "Abrir {{topic}}",
+    "compositionAria": "Composición del texto por tópico",
+    "compositionPct": "{{pct}}%",
+    "goTo": "ir a",
+    "goToPlaceholder": "n.º",
+    "filteredCount_one": "{{count}} texto en este recorte",
+    "filteredCount_other": "{{count}} textos en este recorte",
+    "filter": {
+      "open": "Filtrar el corpus",
+      "openActive": "Filtro activo",
+      "title": "Filtrar el corpus",
+      "topics": "Tópicos presentes",
+      "topicsHint": "Con más de un tópico marcado, el texto debe tener al menos un documento de cada uno.",
+      "docs": "Documentos del texto",
+      "docsHint": "Campo vacío: sin límite.",
+      "docsMin": "de",
+      "docsMax": "hasta",
+      "docsMaxHint": "máximo en el corpus: {{n}}",
+      "diversity": "Diversidad de tópicos",
+      "diversityAny": "Cualquier texto",
+      "diversitySingle": "Solo textos de un único tópico",
+      "diversityMulti": "Solo textos con más de un tópico",
+      "variables": "Variables de contexto",
+      "variablesHint": "Dentro de una variable, basta uno de los valores marcados. Entre variables, todas deben cumplirse.",
+      "present": "presente",
+      "truncated": "Solo se muestran los valores más frecuentes",
+      "clear": "Limpiar",
+      "cancel": "Cancelar",
+      "apply": "Aplicar"
+    }
+  },
+  "catalogo": {
+    "open": "Abrir resultado",
+    "stateOpen": "abierta",
+    "stateHidden": "oculta",
+    "close": "Ocultar {{nome}}",
+    "items": {
+      "topicNetwork": {
+        "name": "Red de tópicos",
+        "desc": "Tópicos unidos por la similitud entre ellos, con los términos y las variables sobrerrepresentados en cada uno."
+      },
+      "dendrogram": {
+        "name": "Dendrograma",
+        "desc": "Árbol de proximidad entre los tópicos; con fusión, también el árbol previo a la fusión."
+      },
+      "semanticMap": {
+        "name": "Mapa semántico",
+        "desc": "Documentos, tópicos, términos y variables en el mismo espacio semántico, en 2D o 3D."
+      },
+      "ac": {
+        "name": "Análisis de Correspondencias (AC)",
+        "desc": "Tópicos, términos y variables proyectados en un mismo plano factorial."
+      },
+      "timeSeries": {
+        "name": "Serie temporal",
+        "desc": "Frecuencia de cada tópico a lo largo de la variable temporal."
+      },
+      "wordNetwork": {
+        "name": "Red de palabras del corpus",
+        "desc": "Términos del corpus unidos por NPMI, Jaccard, coocurrencia o similitud semántica."
+      },
+      "chi2": {
+        "name": "Asociaciones estadísticas (χ²)",
+        "desc": "Todas las asociaciones probadas entre tópicos y términos o variables, en una tabla."
+      },
+      "coherence": {
+        "name": "Coherencia y diversidad",
+        "desc": "Evaluación de los tópicos del modelo final: coocurrencia de los términos de cada tópico y diferencia entre las listas."
+      },
+      "corpus": {
+        "name": "Corpus textual",
+        "desc": "El corpus entero en el orden original, con cada documento en el color de su tópico."
+      },
+      "profile": {
+        "name": "Perfil",
+        "desc": "Vocabulario característico del tópico, variables asociadas a él y términos y variables subrepresentados."
+      },
+      "topicWordNetwork": {
+        "name": "Red de palabras del tópico",
+        "desc": "Términos del tópico unidos por NPMI, Jaccard, coocurrencia o similitud semántica."
+      },
+      "wordCloud": {
+        "name": "Nube de palabras",
+        "desc": "Términos característicos del tópico, con tamaño proporcional al N-TF-IDF."
+      },
+      "texts": {
+        "name": "Documentos característicos",
+        "desc": "Documentos del tópico, del más al menos representativo, con los términos característicos marcados."
+      }
+    },
+    "unavailable": {
+      "timeSeries": "No disponible: ninguna variable marcada como temporal en la Etapa 01.",
+      "ac": "No disponible: el AC no se aplica a un corpus multilingüe."
+    },
+    "hide": {
+      "title": "¿Ocultar {{nome}}?",
+      "message": "El resultado sigue en el proyecto y se puede volver a abrir con el +.",
+      "ok": "Ocultar",
+      "dontAsk": "No volver a preguntar en esta sesión"
+    },
+    "empty": "Ninguna pestaña abierta. Abra un resultado con el +"
+  }
+}

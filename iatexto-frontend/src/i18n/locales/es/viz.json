@@ -1,0 +1,202 @@
+{
+  "api": {
+    "packageMissing": "Este contenido no se incluyó en el paquete de resultados.",
+    "exportNeedsInstall": "Este formato solo se genera en la aplicación instalada.",
+    "chi2NotIncluded": "Tabla χ² no incluida en este paquete.",
+    "coherenceNeedsInstall": "Recalcular la coherencia requiere IATexto instalado.",
+    "coherenceNothingToClear": "No hay nada que limpiar: este paquete no recalcula la coherencia.",
+    "wordSearchNotIncluded": "La búsqueda de textos por término no está incluida en este paquete.",
+    "edgeSearchNotIncluded": "La búsqueda de textos por enlace no está incluida en este paquete.",
+    "textSearchNotIncluded": "La búsqueda de textos no está incluida en este paquete.",
+    "networkExportNeedsInstall": "Exportar la red como archivo requiere IATexto instalado.",
+    "requestFailed": "falló la solicitud",
+    "httpError": "API {{status}}: {{message}}",
+    "parseJsonFailed": "No se pudo interpretar la respuesta JSON",
+    "uploadFailed": "falló el envío",
+    "uploadHttpError": "Envío {{status}}: {{message}}",
+    "uploadNetworkError": "Error de red en el envío"
+  },
+  "topicDetail": {
+    "loading": "Cargando los detalles del tópico {{n}}…",
+    "chi2VsCorpus": "χ² (respecto al corpus)",
+    "coherence": "coherencia {{value}}",
+    "documentsCount": "{{n}} documentos",
+    "sim": "sim {{value}}",
+    "exampleDocs": "Documentos de ejemplo",
+    "closestToCentroid": "más cercanos al centroide"
+  },
+  "dendrogram": {
+    "computing": "Calculando el dendrograma…",
+    "noTopics": "Sin tópicos para el dendrograma.",
+    "legend": "{{n}} tópicos · UPGMA · 1 − similitud media · máximo {{max}}",
+    "afterFusion_one": " · tras la fusión: {{count}} tópico",
+    "afterFusion_many": " · tras la fusión: {{count}} tópicos",
+    "afterFusion_other": " · tras la fusión: {{count}} tópicos",
+    "cut": "corte {{value}}",
+    "legendChd_one": "{{n}} tópicos · árbol de la CHD · {{count}} división",
+    "legendChd_many": "{{n}} tópicos · árbol de la CHD · {{count}} divisiones",
+    "legendChd_other": "{{n}} tópicos · árbol de la CHD · {{count}} divisiones",
+    "cutChd_one": "corte · {{count}} división mantenida",
+    "cutChd_many": "corte · {{count}} divisiones mantenidas",
+    "cutChd_other": "corte · {{count}} divisiones mantenidas",
+    "beyondMax": " (más allá del máximo)",
+    "computingTopics": "Calculando el dendrograma de tópicos…",
+    "loadError": "Error al cargar el dendrograma: {{message}}",
+    "preFusionUnavailableTitle": "Dendrograma previo a la fusión · no disponible",
+    "preFusionUnavailableBody": "El dendrograma previo a la fusión solo está disponible después de la fusión de tópicos en la Etapa 07."
+  },
+  "umap": {
+    "computingFirstTime": "Calculando el UMAP…",
+    "noPoints": "Ningún punto que proyectar.",
+    "title": "UMAP 2D · documentos y tópicos",
+    "documentsCount": "{{n}} documentos",
+    "sampleSuffix": " (muestra: {{n}})",
+    "topicsCount": "{{n}} tópicos"
+  },
+  "afc": {
+    "computingShort": "Calculando el AC…",
+    "computing": "Calculando el Análisis de Correspondencias…",
+    "noPoints": "Sin puntos que proyectar.",
+    "title": "Análisis de Correspondencias (AC)",
+    "counts": "{{topics}} tópicos · {{words}} términos · {{metadata}} variables",
+    "show": "Mostrar",
+    "loadError": "Error al cargar el AC: {{message}}"
+  },
+  "timeSeries": {
+    "fewerIntervals": "{{n}} de {{total}} intervalos",
+    "outside_one": "{{count}} documento fuera de la serie · valor vacío o no reconocido",
+    "outside_other": "{{count}} documentos fuera de la serie · valor vacío o no reconocido",
+    "noYear": "Fechas sin año, ordenadas como si fueran de un único año",
+    "computing": "Calculando la serie temporal…",
+    "loadError": "Error al cargar la serie temporal: {{message}}"
+  },
+  "wordMap": {
+    "computing": "Calculando el mapa semántico…",
+    "loadError": "Error al cargar el mapa semántico: {{message}}"
+  },
+  "wordcloud": {
+    "generating": "Calculando la nube de palabras del tópico {{n}}…",
+    "alt": "Nube de palabras · Tópico {{n}}",
+    "methods_one": "{{count}} método",
+    "methods_many": "{{count}} métodos",
+    "methods_other": "{{count}} métodos"
+  },
+  "table": {
+    "sigLegend": " · *** p < 0,001 · ** p < 0,01 · * p < 0,05",
+    "colSig": "Sig.",
+    "tipSig": "χ² crítico (gl = 1): *** 10,828 · ** 6,635 · * 3,841"
+  },
+  "vocabulary": {
+    "loading": "Cargando el vocabulario del tópico {{n}}…",
+    "empty": "Ningún término en el vocabulario de este tópico.",
+    "noMatch": "Ningún término coincide con la búsqueda.",
+    "countFiltered": "{{filtered}} de {{total}} términos",
+    "count_one": "{{n}} término",
+    "count_many": "{{n}} términos",
+    "count_other": "{{n}} términos",
+    "colWord": "Término",
+    "colOrigForms": "Formas originales",
+    "tipF": "f: frecuencia del término en el tópico",
+    "tipFCorpus": "F: frecuencia del término en los documentos clasificados",
+    "tipFPct": "f%: f/F en porcentaje",
+    "tipN": "n: documentos del tópico con este término",
+    "tipNCorpus": "N: documentos clasificados con este término",
+    "tipNPct": "n%: n/N en porcentaje",
+    "tipTfidf": "N-TF-IDF: TF-IDF medio del término en los documentos del tópico",
+    "tipSimi": "N-Simi: proximidad del término al centroide del tópico",
+    "tipChi2": "χ²: sobrerrepresentación del término en el tópico",
+    "rowTitle": "Haga clic para ver los documentos de este tópico con \"{{word}}\""
+  },
+  "metadataVars": {
+    "loading": "Cargando las variables del tópico {{n}}…",
+    "emptyTitle": "Ninguna variable de contexto asociada a este tópico.",
+    "emptyHint": "Se muestran las variables sobrerrepresentadas con χ² significativo y al menos 2 documentos del tópico.",
+    "noMatch": "Ninguna variable coincide con la búsqueda.",
+    "countFiltered": "{{filtered}} de {{total}} variables",
+    "count_one": "{{n}} variable",
+    "count_many": "{{n}} variables",
+    "count_other": "{{n}} variables",
+    "overrepresented_one": " · sobrerrepresentada · n ≥ 2",
+    "overrepresented_many": " · sobrerrepresentadas · n ≥ 2",
+    "overrepresented_other": " · sobrerrepresentadas · n ≥ 2",
+    "colCategory": "Variable",
+    "tipN": "n: documentos del tópico con esta variable",
+    "tipNCorpus": "N: documentos clasificados con esta variable",
+    "tipNPct": "n%: n/N en porcentaje",
+    "tipChi2": "χ²: sobrerrepresentación de la variable en el tópico",
+    "rowTitle": "Haga clic para ver los documentos de este tópico con {{label}}"
+  },
+  "chi2": {
+    "rowTooltip": "{{caracteristica}} · haga clic para ver los documentos del corpus",
+    "cellTooltip": "{{value}} · haga clic para ver los documentos del tópico con \"{{caracteristica}}\"",
+    "tabScores": "Puntuaciones χ²",
+    "tabContingency": "Contingencia",
+    "searchPlaceholder": "buscar característica…",
+    "noneContains": "Ninguna característica contiene \"{{query}}\".",
+    "noData": "Sin datos disponibles.",
+    "colCharacteristic": "Característica"
+  },
+  "texts": {
+    "empty": "Sin documentos característicos para este tópico.",
+    "withSearch_one": "{{count}} documento con esta búsqueda",
+    "withSearch_many": "{{count}} documentos con esta búsqueda",
+    "withSearch_other": "{{count}} documentos con esta búsqueda",
+    "ordered": "{{n}} documentos"
+  },
+  "charts": {
+    "timeSeries": {
+      "yAbsolute": "Frecuencia",
+      "yRelative": "Frecuencia relativa",
+      "xTitle": "Período",
+      "quarter": "{{ano}}T{{n}}",
+      "legendTitle": "<b>Tópicos<br></b>"
+    },
+    "afc": {
+      "axisTitle": "D{{d}} · {{pct}}% de la inercia",
+      "show": "Mostrar"
+    },
+    "dendrogram": {
+      "xTitle": "1 − similitud media",
+      "xTitleChd": "Divisiones de la CHD (1.ª arriba)",
+      "chdDivision": "División {{ordem}} de la CHD<br>χ²/T {{inercia}}<br>{{a}} | {{b}} documentos",
+      "xTitleCut": "1 − similitud media<br><span style=\"font-size: 10px\">(punto de corte: {{cut}})</span>",
+      "joinHover": "{{name}}<br>distancia {{distance}} · similitud media {{similarity}}"
+    }
+  },
+  "vocabularyMask": {
+    "coverage": "{{done}} de {{total}} términos con etiqueta en {{name}} · edite la máscara en la Etapa 07"
+  },
+  "wordNeighbors": {
+    "title": "{{term}} · N = {{n}} · F = {{f}}",
+    "subtitle": "Términos más cercanos · coseno en el espacio original de {{dims}} dimensiones",
+    "subtitleLoading": "Términos más cercanos",
+    "scopeMap": "En el mapa",
+    "scopeAll": "Todo el vocabulario",
+    "loading": "Calculando los términos más cercanos…",
+    "loadError": "Error al buscar los términos más cercanos: {{message}}",
+    "empty": "Ningún otro término para comparar.",
+    "outOfMap": "fuera del mapa",
+    "outOfMapTitle": "El término no cumple los filtros del mapa (frecuencia o límite de términos).",
+    "openNeighbor": "Ver los términos más cercanos a este",
+    "backTitle": "Volver a {{word}}",
+    "freqTitle": "F · ocurrencias en el corpus"
+  },
+  "underrepresented": {
+    "loading": "Cargando los subrepresentados del tópico {{n}}…",
+    "count_one": "{{n}} ítem",
+    "count_many": "{{n}} ítems",
+    "count_other": "{{n}} ítems",
+    "countFiltered": "{{filtered}} de {{total}} ítems",
+    "groupAll": "Todos",
+    "groupTerms": "Términos",
+    "groupVariables": "Variables",
+    "noMatch": "Ningún ítem coincide con la búsqueda.",
+    "colItem": "Término o variable",
+    "colExpected": "Esperado",
+    "tipN": "n: documentos del tópico con el ítem",
+    "tipNCorpus": "N: documentos clasificados con el ítem",
+    "tipExpected": "Esperado: el n que tendría el tópico sin asociación",
+    "tipChi2": "χ²: subrepresentación del ítem en el tópico",
+    "rowTitle": "Haga clic para ver los documentos con {{label}}"
+  }
+}

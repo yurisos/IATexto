@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>IATexto · Resultados</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--
+      Sem fontes do Google aqui de propósito: este arquivo é aberto por
+      duplo clique, muitas vezes numa máquina sem internet. As fontes de
+      marca vão embutidas no CSS do build (assetsInlineLimit em
+      vite.standalone.config.js).
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      A montagem real do pacote (JS + CSS + window.__IATEXTO_PACKAGE__)
+      substitui este arquivo pela versão final gerada no export — ver
+      api/internal/package.py (backend) e a etapa de montagem do .zip.
+      Em desenvolvimento, o script abaixo carrega o bundle do viewer;
+      os dados embutidos entram via um <script> injetado antes dele.
+    -->
+    <script type="module" src="/src/standalone/main.jsx"></script>
+  </body>
+</html>

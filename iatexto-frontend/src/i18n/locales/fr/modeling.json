@@ -1,0 +1,623 @@
+{
+  "embed": {
+    "kicker": "Étape 05 · Représentation sémantique",
+    "hdr": {
+      "rep": "<b>{{method}}</b> {{dim}} → UMAP <b>{{umap}}</b> dimensions",
+      "repNoDim": "<b>{{method}}</b> → UMAP <b>{{umap}}</b> dimensions",
+      "repTip": "Espace d'origine et dimensions résultant de l'UMAP",
+      "docsTip": "Documents soumis à la représentation sémantique"
+    },
+    "approachModelTitle": "Approche et modèle",
+    "approach": {
+      "label": "Approche",
+      "what": "Définit comment les documents et les termes du vocabulaire sont convertis en vecteurs numériques denses (embeddings) qui encodent leurs propriétés distributionnelles dans le corpus. L'identification de regroupements sémantiques avec HDBSCAN utilise ces vecteurs réduits par l'UMAP, et les représentations dans l'espace original servent aux calculs de similarité entre thèmes, termes et documents.\nSBERT : utilise l'inférence de modèles neuronaux profonds pré-entraînés. Reconnaît les paraphrases et les synonymies même dans de petits corpus. Est compatible avec les corpus multilingues et tend à mieux fonctionner avec un vocabulaire courant.\nDoc2Vec : entraîne un modèle neuronal simple à partir du vocabulaire du corpus analysé. Tend à mieux fonctionner dans des corpus volumineux et au vocabulaire spécifique.\nLSA/SVD : réduit la matrice document-terme du corpus à des dimensions latentes de cooccurrence par décomposition algébrique. Est plus proche de la tradition lexicométrique et tend à mieux fonctionner dans des corpus de taille moyenne au vocabulaire spécifique et récurrent, mais reconnaît les paraphrases et les synonymies avec moins de précision que SBERT.",
+      "multilingualNote": "Dans un corpus multilingue, seuls les modèles SBERT multilingues représentent des phrases équivalentes de langues différentes dans le même espace vectoriel. Doc2Vec et LSA tendent à séparer les documents par langue, puisque les vocabulaires se recouvrent à peine.",
+      "keepsInvalidDocuments": "Documents sans vocabulaire valide conservés (Étape 03). Passer à Doc2Vec ou LSA les exclut et refait l'Étape 03.",
+      "filterReactivated": "Doc2Vec et LSA ne représentent pas de document sans vocabulaire."
+    },
+    "sbert": {
+      "paramsTitle": "Paramètres de SBERT",
+      "modelLabel": "Modèle pré-entraîné",
+      "modelWhat": "Définit le modèle multilingue qui convertit les documents en représentations numériques denses.\nMiniLM : rapide ; couvre la plupart des corpus.\nmpnet : distingue mieux les nuances de sens, mais il est environ trois fois plus lent.\nQwen3-Embedding : lit jusqu'à environ 6 000 mots d'un coup et accepte une instruction, mais il est bien plus lent que les précédents.\nMiniLM et mpnet lisent les documents longs par extraits chevauchants d'environ 80 mots et font la moyenne pondérée des vecteurs obtenus.",
+      "optFast": "rapide (par défaut)",
+      "optQuality": "meilleure qualité",
+      "optCustom": "autre · préciser",
+      "emojiCoverage": "Ce modèle ne reconnaît pas {{pct}} % des occurrences d'emoji du corpus ({{examples}}…), qui seront lues comme un symbole inconnu.",
+      "emojiCoverageMost": "Les textes composés uniquement d'emojis seront indistincts entre eux pour ce modèle.",
+      "customLabel": "Nom du modèle",
+      "customWhat": "Précise un modèle de la bibliothèque sentence-transformers, au format organisation/modèle, comme un modèle spécialisé dans un domaine ou une langue. Les modèles de la famille Qwen3-Embedding, comme 4B et 8B, activent l'instruction et la dimension.",
+      "optQwen": "contexte long, accepte une instruction · très lent",
+      "instruction": {
+        "label": "Instruction (facultative)",
+        "what": "Décrit la tâche au modèle et les vecteurs s'ajustent au critère demandé (thème, position, émotion, etc.). Sans instruction, la proximité entre documents suit la similarité générale de contenu. L'instruction est appliquée comme préfixe de chaque document.",
+        "placeholder": "En anglais, de préférence. Ex. : Identify the main theme of the text"
+      },
+      "dim": {
+        "label": "Dimension des vecteurs",
+        "what": "Définit combien de dimensions chaque vecteur conserve. Le modèle admet des coupes avec peu de perte (Matryoshka).",
+        "full": "complète"
+      },
+      "wordVectors": {
+        "label": "Vecteurs des termes",
+        "what": "Définit comment chaque terme du vocabulaire est positionné dans l'espace sémantique de l'analyse.\nContextuels : moyenne des vecteurs des documents où le terme apparaît, avec plus de poids dans les documents où il est le plus caractéristique (TF-IDF).\nIsolés : le modèle encode les formes les plus fréquentes du terme dans le corpus, sans le contexte des documents, et fait leur moyenne pondérée par la fréquence de chacune. C'est le réglage par défaut dans un corpus multilingue, où les vecteurs contextuels tendent à rapprocher les termes d'une même langue.",
+        "contextual": "Contextuels",
+        "isolated": "Isolés"
+      }
+    },
+    "doc2vec": {
+      "paramsTitle": "Paramètres de Doc2Vec",
+      "vectorSize": {
+        "label": "Dimension des vecteurs",
+        "what": "Définit combien de dimensions seront utilisées pour représenter numériquement les documents du corpus."
+      },
+      "window": {
+        "label": "Fenêtre de contexte",
+        "what": "Définit combien de mots voisins le modèle observe autour de chaque mot pendant l'entraînement. Les fenêtres courtes tendent à privilégier les relations syntaxiques ; les fenêtres longues, les associations thématiques."
+      },
+      "minCount": {
+        "label": "Fréquence minimale du mot",
+        "what": "Écarte du vocabulaire du modèle les mots ayant moins d'occurrences que le nombre défini."
+      },
+      "workers": {
+        "label": "Cœurs de traitement",
+        "what": "Définit combien de cœurs de traitement du CPU entraînent le modèle en parallèle. Avec un cœur, le résultat est reproductible ; avec plus, l'entraînement est plus rapide, mais les thèmes peuvent varier légèrement à chaque exécution."
+      },
+      "epochs": {
+        "label": "Époques d'entraînement",
+        "what": "Définit combien de fois les documents du corpus sont parcourus pendant l'entraînement."
+      },
+      "maxVocab": {
+        "label": "Taille maximale du vocabulaire",
+        "what": "Définit le nombre maximal de mots distincts dans le vocabulaire du modèle, en gardant les plus fréquents.",
+        "all": "complet"
+      },
+      "dm": {
+        "label": "Architecture",
+        "what": "Définit comment Doc2Vec relie le vecteur du document aux mots qu'il contient.\nPV-DBOW : s'entraîne avec les termes du document entier et constitue généralement la meilleure option.\nPV-DM : prend aussi en compte les voisins de chaque occurrence."
+      },
+      "hs": {
+        "label": "Fonction de sortie",
+        "what": "Définit comment le modèle calcule la probabilité de chaque mot à chaque pas."
+      }
+    },
+    "lsa": {
+      "paramsTitle": "Paramètres LSA / SVD",
+      "matrix": {
+        "label": "Matrice d'entrée",
+        "what": "Définit quelle matrice document-terme le SVD décompose.\nTF-IDF : combine la fréquence de chaque terme dans le document avec sa rareté dans le corpus.\nCounts : utilise le compte brut et favorise les termes fréquents et les documents longs.\nBinaire : n'enregistre que la présence ou l'absence."
+      },
+      "matrixTfidfDesc": "pondération classique · recommandé",
+      "matrixCountsDesc": "comptes bruts",
+      "matrixBinaryLabel": "Binaire",
+      "matrixBinaryDesc": "présence/absence",
+      "nComponents": {
+        "label": "Dimensions latentes",
+        "what": "Définit combien de dimensions le SVD extrait. Chaque dimension est un motif de cooccurrence de termes qui tendent à apparaître dans les mêmes documents. Peu de dimensions tendent à fusionner des thèmes distincts ; beaucoup tendent à conserver des cooccurrences occasionnelles et à rapprocher le résultat de la matrice originale."
+      },
+      "nIter": {
+        "label": "Itérations du calcul",
+        "what": "Définit combien de fois l'algorithme affine la solution."
+      },
+      "algorithm": {
+        "label": "Méthode de calcul",
+        "what": "Définit quelle implémentation exécute la décomposition.\nRandomized : approche la solution et est bien plus rapide sur les grandes matrices.\nArpack : est déterministe, mais prend plus de temps."
+      },
+      "singularWeight": {
+        "label": "Poids des dimensions",
+        "what": "Définit combien la valeur singulière de chaque dimension pèse dans la comparaison entre documents.\nIntégral (LSA classique) : chaque dimension pèse selon sa valeur singulière, ce qui préserve la structure de la matrice. Les premières, qui tendent à capter le vocabulaire le plus récurrent, tendent à peser davantage dans la comparaison.\nAtténué : chaque dimension pèse selon la racine de sa valeur singulière.\nAucun : toutes les dimensions pèsent autant, y compris les dernières, qui tendent à capter des cooccurrences occasionnelles.",
+        "full": "Intégral",
+        "half": "Atténué",
+        "none": "Aucun"
+      }
+    },
+    "umap": {
+      "title": "Réduction de dimensionnalité (UMAP)",
+      "nComponents": {
+        "label": "Dimensions de l'espace réduit",
+        "what": "Définit en combien de dimensions les vecteurs sont projetés avant le regroupement. Peu de dimensions compriment l'espace et tendent à fusionner des thèmes proches. Augmenter le nombre de dimensions préserve des distinctions plus subtiles, mais peut gêner le regroupement par densité."
+      },
+      "nNeighbors": {
+        "label": "Nombre de voisins",
+        "what": "Définit combien de voisins l'UMAP consulte pour estimer la structure locale de l'espace sémantique. Des valeurs basses préservent les thèmes locaux, mais peuvent fragmenter les thèmes produits. Des valeurs élevées privilégient la structure générale et tendent à fusionner des thèmes proches."
+      },
+      "minDist": {
+        "label": "Distance minimale (UMAP)",
+        "what": "Définit à quel point l'UMAP peut rapprocher des documents similaires dans l'espace réduit. Des valeurs basses forment des groupes compacts, qui favorisent le regroupement par densité. Des valeurs élevées dispersent les documents dans l'espace réduit et rendent moins nettes les limites entre thèmes."
+      },
+      "nJobs": {
+        "label": "Cœurs de traitement",
+        "what": "Définit combien de cœurs de traitement du CPU l'UMAP utilise. La valeur −1 les utilise tous. Avec un cœur, la projection est reproductible, mais le calcul est plus lent."
+      }
+    },
+    "run": {
+      "title": "Exécution",
+      "help": {
+        "what": "Présente les phases d'exécution de la représentation sémantique."
+      },
+      "notRun": "En attente de l'exécution de l'étape.",
+      "running": "En cours d'exécution",
+      "stopping": "Interruption…",
+      "interrupted": "Exécution interrompue à : {{phase}}.",
+      "interruptedBefore": "Exécution interrompue avant cette étape.",
+      "failed": "L'exécution a échoué · détails dans le Journal (log).",
+      "previous": "Réexécution préalable : {{stage}}",
+      "remaining": "reste ~{{time}}",
+      "epochs": "époque {{done}} sur {{total}}",
+      "phases": {
+        "carregar": {
+          "sbert": "Charger le modèle",
+          "doc2vec": "Préparer le corpus",
+          "lsa": "Préparer la matrice"
+        },
+        "documentos": {
+          "sbert": "Vecteurs des documents",
+          "doc2vec": "Entraîner Doc2Vec",
+          "lsa": "Décomposer la matrice (SVD)"
+        },
+        "vocabulario": "Vecteurs du vocabulaire",
+        "reduzir": "Réduire les dimensions (UMAP)"
+      }
+    },
+    "wordMap": {
+      "title": "Aperçu de la carte sémantique",
+      "configTitle": "Configuration de l'aperçu de la carte sémantique",
+      "configure": "Configurer l'aperçu de la carte sémantique",
+      "nFilterSection": "Documents avec le terme (N)",
+      "min": "Minimum",
+      "max": "Maximum",
+      "wordLimitSection": "Limite de termes",
+      "topN": "Maximum de termes (ceux au N le plus élevé)",
+      "allPlaceholder": "tous",
+      "fontSizeSection": "Taille de police (px)",
+      "reduceExtremes": "Compresser les extrêmes (log)",
+      "emptyNotApplied": "Configurez et exécutez la carte pour la visualiser.",
+      "runSameParams": "Exécuter avec les mêmes paramètres",
+      "runDefaults": "Exécuter avec les valeurs par défaut",
+      "configureAndRun": "Configurer et exécuter",
+      "help": {
+        "what": "Les termes du vocabulaire sont positionnés dans une projection UMAP 2D/3D à partir de leurs représentations vectorielles."
+      }
+    },
+    "side": {
+      "currentConfig": "Résumé de la représentation",
+      "kApproach": "approche",
+      "kModel": "modèle",
+      "kMatrix": "matrice",
+      "kFactors": "dimensions",
+      "kSingularWeight": "poids des dimensions",
+      "kDimension": "dimension",
+      "weight": {"full": "intégral", "half": "atténué", "none": "aucun"},
+      "kUmap": "UMAP",
+      "kNeighbors": "voisins",
+      "kMinDist": "distance minimale",
+      "kReproducible": "reproductible",
+      "kVariance": "variance retenue",
+      "varianceHint": "Part de la variance de la matrice décomposée que conservent les dimensions du LSA",
+      "kNoVector": "termes sans vecteur",
+      "noVectorHint": "Les termes en dessous de la fréquence minimale de Doc2Vec restent sans vecteur et hors du N-Simi, de la carte sémantique et du réseau sémantique.",
+      "kChunked": "documents en morceaux",
+      "chunkedHint": "Documents au-delà de la limite du modèle, encodés en parties chevauchantes et réunis par la moyenne pondérée.",
+      "kDevice": "périphérique",
+      "device": {"gpu": "GPU · {{gpu}}", "cpu": "CPU", "oom": "CPU · GPU sans mémoire", "falha": "CPU · le GPU a échoué"},
+      "deviceHint": "Périphérique sur lequel les vecteurs ont été calculés. Le CPU et le GPU produisent des vecteurs légèrement différents, ce qui peut modifier les thèmes trouvés.",
+      "yes": "oui",
+      "no": "non",
+      "about": "Convertit chaque document du corpus en une représentation numérique vectorielle, qui stocke des caractéristiques distributionnelles du texte et l'insère dans un espace multidimensionnel où la proximité entre mots et documents indique des similarités sémantiques. La visualisation produite permet d'explorer les relations sémantiques entre les mots du corpus, projetés dans une version réduite (2D ou 3D) de l'espace vectoriel partagé avec les documents.",
+      "kWordVectors": "vecteurs des termes"
+    }
+  },
+  "topics": {
+    "kicker": "Étape 06 · Modélisation thématique",
+    "method": {
+      "label": "Méthode de regroupement",
+      "what": "Définit comment les documents sont regroupés en thèmes.\nHDBSCAN : regroupe par densité dans l'espace réduit de l'Étape 05. Les documents hors des régions denses restent non classés.\nCHD : divise le corpus en bipartitions successives à partir des motifs de cooccurrence du vocabulaire (méthode Reinert). Les non classés restent hors de la réduction des non classés de l'Étape 07.\nSupervisé : chaque valeur d'une variable de thème de l'Étape 01 devient une catégorie. Les documents sans valeur restent non classés.",
+      "hdbscan": "HDBSCAN",
+      "chd": "CHD",
+      "supervised": "Supervisé",
+      "supervisedUnavailable": "Indisponible : aucune variable de type thème n'a été définie à l'Étape 01."
+    },
+    "chdTitle": "Classification hiérarchique descendante",
+    "chdNClasses": {
+      "label": "Nombre de classes terminales",
+      "what": "Définit combien de classes terminales les divisions produisent. Plus de classes tendent à produire des thèmes plus petits et plus spécifiques ; les classes en dessous de la taille minimale ne deviennent pas des thèmes, c'est pourquoi le nombre final est généralement plus faible."
+    },
+    "chdMincl": {
+      "label": "Taille minimale de la classe",
+      "what": "Définit combien de documents une classe doit avoir pour devenir un thème. En mode automatique, comme dans IRaMuTeQ, c'est le total des documents de l'Étape 02, y compris ceux que l'Étape 03 a exclus faute de vocabulaire, divisé par le nombre de classes terminales. Une classe plus petite est réunie à la classe dont elle est issue, si celle-ci atteint le minimum et qu'aucune autre de ses parties n'est devenue un thème ; sinon, ses documents restent non classés.",
+      "auto": "automatique",
+      "autoValue": "automatique · {{n}}"
+    },
+    "chdCriterio": {
+      "label": "Division suivante",
+      "what": "Définit quelle classe est divisée à l'itération suivante.\nTaille : divise toujours la plus grande, comme IRaMuTeQ 0.8 alpha 7.\nHétérogénéité : divise celle dont le vocabulaire est le plus hétérogène (critère proposé par Pierre Ratinaud, JADT 2018).",
+      "tamanho": "Taille",
+      "heterogeneidade": "Hétérogénéité"
+    },
+    "supervised": {
+      "label": "Mode supervisé",
+      "what": "Utilise les valeurs d'une variable de type thème (Étape 01), sans regroupement automatique.",
+      "on": "activé",
+      "off": "désactivé (HDBSCAN)"
+    },
+    "topicVar": {
+      "label": "Variable de thème",
+      "what": "Définit la variable dont les valeurs attribuent les documents aux thèmes.",
+      "selectPlaceholder": "Sélectionnez"
+    },
+    "hdbscanTitle": "Regroupement avec HDBSCAN",
+    "minClusterSize": {
+      "label": "Taille minimale du thème",
+      "what": "Définit combien de documents un thème doit réunir. En dessous, les documents restent non classés. Des valeurs plus petites tendent à produire plus de thèmes, au contenu plus spécifique. Des valeurs plus grandes, moins de thèmes, plus larges, et davantage de documents non classés."
+    },
+    "minSamples": {
+      "label": "Densité minimale du noyau",
+      "what": "Définit combien de voisins proches un document doit avoir pour entrer dans le noyau d'un thème. Plus de voisins : moins de documents classés, des thèmes plus cohésifs."
+    },
+    "leafSize": {
+      "label": "Taille de la feuille pour la recherche de voisins",
+      "what": "Définit combien de points chaque nœud de l'arbre de recherche de voisins conserve. Affecte surtout le temps d'exécution, mais peut changer le thème de quelques documents."
+    },
+    "selectionMethod": {
+      "label": "Critère de sélection des thèmes",
+      "what": "Définit comment l'algorithme choisit les thèmes dans la hiérarchie des regroupements.\nEOM : choisit les regroupements les plus stables, à n'importe quel niveau ; tend à produire peu de thèmes larges, de tailles inégales.\nLeaf : choisit les regroupements de la base de la hiérarchie ; tend à produire plus de thèmes, spécifiques et de tailles plus proches."
+    },
+    "extractionTitle": "Paramètres d'extraction des thèmes",
+    "topNWords": {
+      "label": "Termes par thème (N-TF-IDF et N-Simi)",
+      "what": "Définit le nombre maximal de termes caractéristiques de chaque thème dans les listes N-TF-IDF et N-Simi. Seuls sont inclus les termes présents dans au moins 2 documents du thème."
+    },
+    "labelSource": {
+      "label": "Étiquettes par",
+      "what": "Définit de quelle liste de termes proviennent les étiquettes automatiques des thèmes : N-TF-IDF, N-Simi ou χ². Le changement ne refait pas le modèle ; les étiquettes modifiées et les masques restent en vigueur.",
+      "refinedNote": "Modèle affiné. Cet aperçu montre le modèle initial.",
+      "fallbackNote_one": "{{count}} thème sans terme dans {{source}} · étiquette par le N-TF-IDF",
+      "fallbackNote_other": "{{count}} thèmes sans terme dans {{source}} · étiquette par le N-TF-IDF"
+    },
+    "idfWeighting": {
+      "label": "Pondérer par la rareté entre thèmes",
+      "what": "Multiplie le N-TF-IDF par un IDF calculé entre thèmes, qui réduit le poids des termes les plus fréquents dans l'ensemble des thèmes, sans les retirer de la liste. N'affecte que le N-TF-IDF et la taille des termes dans les nuages.",
+      "on": "activée",
+      "off": "désactivée"
+    },
+    "previewTitle_one": "Aperçu de {{count}} thème identifié",
+    "previewTitle_other": "Aperçu de {{count}} thèmes identifiés",
+    "previewCounts": "{{classified}}/{{total}} · {{pct}} % classés",
+    "cardHeader": "Thème {{n}} · N = {{count}} · {{pct}} %",
+    "side": {
+      "summary": "Résumé du modèle",
+      "kTopics": "thèmes",
+      "kClassified": "classés",
+      "kLabels": "étiquettes",
+      "labelsValue": "{{source}} · {{count}} termes",
+      "kSize": "documents par thème",
+      "sizeHint": "Documents par thème, sans les non classés.",
+      "kRange": "intervalle",
+      "rangeValue": "{{min}} à {{max}}",
+      "kMedian": "médiane",
+      "kMean": "moyenne",
+      "kMethod": "méthode",
+      "kVariable": "variable",
+      "kMinClusterSize": "taille minimale",
+      "kChdRequested": "classes demandées",
+      "kChdMin": "minimum par classe",
+      "chdMinAuto": "{{n}} (automatique)",
+      "kChdRetained": "classes retenues",
+      "kChdBelow": "en dessous du minimum",
+      "chdBelowValue": "{{classes}} classes · {{docs}} documents",
+      "kChdNoTerms": "sans termes restants",
+      "chdNoTermsHint": "Documents qui ont perdu tous leurs termes lors des coupes de la CHD.",
+      "kChdCriterion": "division suivante",
+      "about": "Regroupe les documents en thèmes. HDBSCAN identifie des régions de forte densité dans l'espace vectoriel ; la CHD divise successivement le corpus selon le vocabulaire ; le mode supervisé utilise les valeurs d'une variable de type thème."
+    },
+    "maxChi2Words": {
+      "label": "Termes par thème (χ²)",
+      "what": "Définit le nombre maximal de termes du vocabulaire χ² de chaque thème, en gardant ceux au score le plus élevé. La limite affecte le marquage des textes, les scores, les réseaux et le rapport ; le tableau des associations garde tous les termes testés."
+    }
+  },
+  "refine": {
+    "kicker": "Étape 07 · Raffinement",
+    "ctxUpdating": "mise à jour du modèle avec la configuration actuelle…",
+    "ctxWaiting": "en attente de la modélisation de l'Étape 06",
+    "ctxLoading": "chargement…",
+    "ctxLoadFailed": "échec du chargement",
+    "snapshotUnavailable": "enregistrement indisponible",
+    "ctxOutliersReduced": "non classés réduits",
+    "ctxOutliersReducedTip": "Une partie des non classés a été classée dans des thèmes dans l'onglet Non classés",
+    "ctxExcluded_one": "<b>{{n}}</b> exclu",
+    "ctxExcluded_other": "<b>{{n}}</b> exclus",
+    "ctxExcludedTip": "Thèmes exclus : leurs documents sont redevenus non classés",
+    "outliersSuccess_one": "Réduction terminée · {{n}} document classé",
+    "outliersSuccess_other": "Réduction terminée · {{n}} documents classés",
+    "fusionSuccess": "Fusion appliquée · {{before}} → {{after}} thèmes",
+    "labelsRestored": "Étiquettes automatiques restaurées",
+    "labelsUpdated_one": "{{count}} étiquette mise à jour",
+    "labelsUpdated_other": "{{count}} étiquettes mises à jour",
+    "preFusionRestored": "Étiquettes originales du modèle initial restaurées",
+    "preFusionUpdated_one": "{{count}} étiquette du modèle initial mise à jour",
+    "preFusionUpdated_other": "{{count}} étiquettes du modèle initial mises à jour",
+    "excludeConfirmTitle_one": "Exclure {{count}} thème ?",
+    "excludeConfirmTitle_other": "Exclure {{count}} thèmes ?",
+    "excludeConfirmMessage_one": "Thème {{ids}} · {{docs}} documents redeviennent non classés. Le modèle est réajusté et les thèmes renumérotés. Il est possible d'annuler avec « restaurer », dans la barre, jusqu'à la prochaine fusion ou réduction des non classés.",
+    "excludeConfirmMessage_other": "Thèmes {{ids}} · {{docs}} documents redeviennent non classés. Le modèle est réajusté et les thèmes renumérotés. Il est possible d'annuler avec « restaurer », dans la barre, jusqu'à la prochaine fusion ou réduction des non classés.",
+    "pendingN_one": "{{count}} modification",
+    "pendingN_other": "{{count}} modifications",
+    "discardLink": "abandonner",
+    "excludeConfirmOk": "Exclure les thèmes",
+    "excludeSuccess_one": "{{count}} thème exclu · {{remaining}} thèmes restants",
+    "excludeSuccess_other": "{{count}} thèmes exclus · {{remaining}} thèmes restants",
+    "restoreSuccess": "Thèmes exclus restaurés · {{count}} thèmes",
+    "tabs": {
+      "fusion": "Fusion",
+      "outliers": "Non classés",
+      "topics": "Thèmes",
+      "masks": "Masques"
+    },
+    "masks": {
+      "original": "Original",
+      "title": "Masque",
+      "newButton": "Nouveau masque",
+      "none": "Aucun masque. Les résultats utilisent les étiquettes de l'Original.",
+      "showToggle": "afficher dans les résultats",
+      "shownOn": "affiché dans les résultats",
+      "shownOff": "non affiché",
+      "shownTitle": "Affiché dans les résultats",
+      "cardCoverage": "thèmes {{count}}/{{total}}",
+      "menuTitle": "Actions du masque",
+      "nameLabel": "Nom du masque",
+      "nameEmpty": "Donnez un nom au masque.",
+      "newTitle": "Nouveau masque",
+      "duplicateTitle": "Dupliquer {{name}}",
+      "copyOf": "{{name}} (copie)",
+      "renameTitle": "Renommer {{name}}",
+      "deleteTitle": "Supprimer le masque {{name}} ?",
+      "deleteMessage": "Les étiquettes de ce masque sont effacées. Les autres masques et le modèle ne changent pas.",
+      "deleteOk": "Supprimer le masque",
+      "rename": "Renommer",
+      "duplicate": "Dupliquer",
+      "exportTip": "Télécharger la feuille d'étiquettes de ce masque (.xlsx)",
+      "importTip": "Importer les étiquettes d'une feuille de calcul (.xlsx ou .csv) dans ce masque",
+      "delete": "Supprimer le masque",
+      "newEmpty": "Nouveau masque vide",
+      "searchPlaceholder": "rechercher",
+      "staleTitle": "Masque obsolète",
+      "staleNote": "Thèmes renumérotés par une nouvelle modélisation. Vérifiez et enregistrez pour réappliquer.",
+      "scopeTopics": "Thèmes",
+      "scopePreFusion": "Thèmes avant la fusion",
+      "scopeVocabulary": "Vocabulaire du modèle",
+      "scopeMetadata": "Variables",
+      "save": "Enregistrer",
+      "fillFromCurrent": "Remplir les thèmes vides avec les étiquettes de l'Original",
+      "exported": "Feuille de {{name}} exportée",
+      "imported_one": "{{count}} étiquette importée · {{skipped}} lignes ignorées",
+      "imported_other": "{{count}} étiquettes importées · {{skipped}} lignes ignorées",
+      "importBadFormat": "Fichier sans les colonnes portée, clé et étiquette.",
+      "importEmpty": "Aucune ligne exploitable dans le fichier.",
+      "vocabulary": {
+        "loading": "Chargement du noyau du vocabulaire…",
+        "noMatch": "Aucun terme ne correspond à la recherche.",
+        "coreHint": "{{count}} termes sur {{total}}",
+        "truncated_one": "encore {{count}} terme sans étiquette.",
+        "truncated_other": "encore {{count}} termes sans étiquette.",
+        "extraTitle": "hors du noyau · provient de la recherche ou d'une feuille de calcul",
+        "collision": "Même étiquette pour des termes différents ({{labels}}) : ils restent séparés dans les données et les résultats.",
+        "outsideTitle_one": "{{count}} étiquette hors du vocabulaire actuel :",
+        "outsideTitle_other": "{{count}} étiquettes hors du vocabulaire actuel :",
+        "prune_one": "Effacer {{count}} étiquette",
+        "prune_other": "Effacer {{count}} étiquettes",
+        "outsideCore": "hors du noyau :",
+        "orderLabel": "ordre",
+        "order": {
+          "topic": "par thème",
+          "alpha": "alphabétique",
+          "n": "par N (documents)"
+        },
+        "extraSection": "hors du noyau",
+        "termTitle": "N = {{n}} documents classés · thèmes {{topics}}"
+      },
+      "metadata": {
+        "loading": "Chargement des variables…",
+        "none": "Ce projet n'a pas de variables de contexte.",
+        "noMatch": "Aucune variable ne correspond à la recherche.",
+        "analysis": "Catégorielles",
+        "analysisHint": "sont prises en compte dans les associations (χ²), dans l'AC et dans le réseau de thèmes, mots et variables de contexte",
+        "descriptive": "Descriptives",
+        "descriptiveHint": "servent seulement à décrire : onglet Corpus, ligne des variables, infobulle de l'UMAP",
+        "boolean": "présent",
+        "namePlaceholder": "nom de la variable",
+        "nameTitle": "Étiquette du nom de la variable. Ne change que le nom, pas les valeurs",
+        "truncated": "{{shown}} sur {{total}}",
+        "rare_one": "{{count}} valeur rare, hors des résultats",
+        "rare_other": "{{count}} valeurs rares, hors des résultats",
+        "excludedTitle": "Hors des résultats :",
+        "excludedHint": "n'apparaissent dans aucun résultat.",
+        "excludedItem": "{{name}} ({{n}} valeurs · {{reason}})",
+        "reason": {
+          "constant": "valeur unique",
+          "rare": "toutes les valeurs en dessous de la fréquence minimale"
+        }
+      },
+      "unsavedTitle": "Ce masque comporte des modifications non enregistrées",
+      "savedAll_one": "{{count}} modification enregistrée dans {{name}}",
+      "savedAll_other": "{{count}} modifications enregistrées dans {{name}}",
+      "createFromCurrent": "Nouveau avec les étiquettes de l'Original",
+      "searchVocabulary": "rechercher ou ajouter un terme",
+      "filter": {
+        "all": "tous",
+        "pending": "en attente",
+        "done": "avec étiquette"
+      },
+      "clearScopeNamed": "Effacer {{scope}}",
+      "clearScopeTitle": "Effacer {{scope}} ?",
+      "clearScopeMessage_one": "{{count}} étiquette de {{scope}} du masque {{name}} est effacée. La suppression n'est enregistrée qu'à l'enregistrement.",
+      "clearScopeMessage_other": "{{count}} étiquettes de {{scope}} du masque {{name}} sont effacées. La suppression n'est enregistrée qu'à l'enregistrement.",
+      "clearScopeOk": "Effacer",
+      "clearAll": "Tout effacer",
+      "clearAllTitle": "Effacer le masque {{name}} ?",
+      "clearAllMessage": "Les étiquettes des thèmes, du vocabulaire et des variables de ce masque sont effacées. Rien n'est enregistré tant que vous n'enregistrez pas.",
+      "clearAllOk": "Tout effacer",
+      "staleShort": "obsolète · vérifiez et enregistrez"
+    },
+    "saving": "Enregistrement…",
+    "applyLabels": "Appliquer les étiquettes",
+    "clear": "Effacer",
+    "draftsDiscarded": "Les thèmes ont été renumérotés. Les brouillons par numéro de thème ont été abandonnés.",
+    "excluding": "Exclusion…",
+    "excludeBtn_one": "Exclure {{count}} thème",
+    "excludeBtn_other": "Exclure {{count}} thèmes",
+    "restoreFusionTitle": "Annuler la fusion ?",
+    "restoreFusionMessage": "Le modèle est redéfini sur les thèmes initiaux, avec les étiquettes d'avant la fusion. Les étiquettes données aux thèmes fusionnés sont supprimées.",
+    "restoreFusionUndoesLater": "La réduction des non classés et les exclusions faites après la fusion sont aussi annulées.",
+    "restoreFusionOk": "Annuler",
+    "restoreFusionSuccess": "Fusion annulée · {{count}} thèmes",
+    "restoreUnavailable": "Restauration indisponible : il y a eu une fusion ou une réduction des non classés. Exécutez à nouveau l'Étape 06.",
+    "applying": "Application…",
+    "bySelection": "par sélection",
+    "fusionManual": {
+      "emptyHint": "vide · cliquez sur les thèmes",
+      "labelPlaceholder": "étiquette (facultative)",
+      "labelTitle": "Étiquette du thème fusionné · vide = automatique",
+      "removeGroup": "Retirer le groupe",
+      "newGroup": "Nouveau groupe",
+      "docs_one": "{{n}} document",
+      "docs_other": "{{n}} documents",
+      "nearTitle": "Fusionner ce thème et son voisin dans G{{group}}. Le nombre est la distance cosinus moyenne jusqu'à lui (1 − similarité)",
+      "nearTitleRemove": "Retirer ce thème et son voisin de G{{group}}",
+      "nearMany": "{{count}} thèmes",
+      "summary": "résultat : {{before}} → {{after}} thèmes",
+      "largest": "le plus grand : {{docs}} documents (G{{group}})",
+      "pending_one": "{{groups}} doit contenir au moins 2 thèmes pour que la fusion ait lieu",
+      "pending_other": "{{groups}} doivent contenir au moins 2 thèmes pour que la fusion ait lieu",
+      "tooFew": "il resterait moins de 2 thèmes",
+      "noDestination": "sans destination",
+      "confirmTitle_one": "Fusionner {{count}} groupe ?",
+      "confirmTitle_other": "Fusionner {{count}} groupes ?",
+      "confirmMessage": "{{groups}} · {{before}} → {{after}} thèmes. La fusion ne peut être faite qu'une fois, quel que soit le critère.",
+      "confirmOk": "Fusionner"
+    },
+    "applyFusion": "Appliquer la fusion",
+    "merging": "Fusion…",
+    "hist": {
+      "calculating": "Calcul de l'aperçu de la réduction des non classés…",
+      "noOutliers": "Aucun document non classé. La réduction n'a pas d'effet sur ce modèle.",
+      "xAxis": "Cosinus au centroïde le plus proche (0 = neutre)",
+      "thresholdCos": "cos ≥ {{value}}",
+      "thresholdShare": "plus proche du centroïde du thème que {{pct}} % des classés"
+    },
+    "side": {
+      "title": "Résumé du raffinement",
+      "kRenamed": "thèmes renommés",
+      "renamedHint": "Thèmes dont l'étiquette a été modifiée dans l'Original. Les étiquettes de masque ne sont pas prises en compte.",
+      "kOutliers": "réduction des non classés",
+      "kFusion": "fusion",
+      "kExcluded": "thèmes exclus",
+      "kBeforeAfter": "initial → actuel",
+      "kTopicsBeforeAfter": "thèmes",
+      "kClassifiedBeforeAfter": "classés",
+      "beforeAfterHint": "Modèle de l'Étape 06 → modèle actuel, avec toutes les opérations de raffinement",
+      "kMask": "masque actif",
+      "applied": "appliquée",
+      "about": "Ajustements facultatifs du modèle : renommer, exclure et fusionner des thèmes, ainsi que réduire les non classés. Les masques ne changent que les étiquettes affichées. L'exclusion, la fusion et la réduction des non classés peuvent être annulées tant qu'aucune opération ultérieure ne l'empêche. Réexécuter l'Étape 06 ramène au modèle initial."
+    },
+    "topics": {
+      "title": "Modifier",
+      "viewLabels": "Étiquettes",
+      "viewExclude": "Exclusion",
+      "restoreLink": "restaurer",
+      "reset": "Rétablir les étiquettes automatiques",
+      "resetTitle": "Rétablir les étiquettes",
+      "resetModelMessage": "Tous les thèmes reviennent aux étiquettes automatiques. Les étiquettes modifiées sont perdues.",
+      "resetOk": "Rétablir",
+      "excludeHint": "cliquez sur les thèmes à exclure",
+      "marked_one": "{{count}} marqué · {{docs}} documents → non classés",
+      "marked_other": "{{count}} marqués · {{docs}} documents → non classés",
+      "excludedCount_one": "{{count}} exclu",
+      "excludedCount_other": "{{count}} exclus"
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "aucune opération · modèle initial",
+      "outliers": "non classés réduits",
+      "outliersAt": "non classés réduits · similarité ≥ {{value}}",
+      "fusion": "fusion",
+      "fusionCut": "fusion · coupe {{value}}",
+      "fusionTarget_one": "fusion · cible de {{count}} thème",
+      "fusionTarget_other": "fusion · cible de {{count}} thèmes",
+      "fusionManual_one": "fusion par sélection · {{count}} groupe",
+      "fusionManual_other": "fusion par sélection · {{count}} groupes",
+      "exclude_one": "exclusion de {{count}} thème",
+      "exclude_other": "exclusion de {{count}} thèmes",
+      "restoreExcluded": "exclus restaurés",
+      "restoreFusion": "fusion annulée",
+      "labels_one": "{{count}} étiquette enregistrée",
+      "labels_other": "{{count}} étiquettes enregistrées",
+      "labelsReset": "étiquettes rétablies en automatiques",
+      "labelsPreFusion_one": "{{count}} étiquette d'avant la fusion enregistrée",
+      "labelsPreFusion_other": "{{count}} étiquettes d'avant la fusion enregistrées",
+      "labelsPreFusionReset": "étiquettes d'avant la fusion restaurées",
+      "restoreOutliers": "réduction des non classés annulée"
+    },
+    "more": "Plus d'actions",
+    "docsShort_one": "{{n}} document",
+    "docsShort_other": "{{n}} documents",
+    "help": {
+      "topics": {
+        "what": "Modification des étiquettes de l'Original et exclusion de thèmes. Les étiquettes sont utilisées dans toute l'application et dans les exportations, et ne sont remplacées que par un masque actif. L'exclusion renvoie les documents du thème aux non classés et redéfinit la numérotation des thèmes."
+      },
+      "fusion": {
+        "what": "Fusionne des thèmes proches en nouvelles catégories, et le modèle est recalculé avec la solution finale. La fusion peut se faire de deux manières, mais elle n'est exécutée qu'une seule fois.\nPar le dendrogramme : une coupe dans l'arbre de similarité ou en un point des divisions de la CHD, le cas échéant, définit les nouveaux regroupements.\nPar sélection : les groupes de thèmes sont définis manuellement.\nDans l'arbre de similarité, la distance entre deux thèmes est 1 − le cosinus entre leurs centroïdes (la moyenne des vecteurs de leurs documents), de 0 à 2 ; quand il y a plus d'un thème, la hauteur de la jonction est la moyenne des distances entre paires. Dans l'arbre de la CHD, la hauteur suit l'ordre des divisions et la fusion revient à arrêter la CHD plus tôt."
+      },
+      "outliers": {
+        "what": "Attribue chaque document non classé au thème dont le centroïde est le plus proche, si le cosinus jusqu'à lui satisfait le seuil établi. Le cosinus va de −1 à 1, et 0 est neutre. Des seuils élevés classent moins de documents. Des seuils bas en classent davantage, mais les documents ajoutés pèsent plus sur l'extraction du vocabulaire et sur le centroïde du thème."
+      },
+      "masks": {
+        "what": "Étiquettes alternatives pour les thèmes, le vocabulaire et les variables (autre langue, autre nomenclature), enregistrées sous un nom. Le masque affiché remplace les étiquettes dans toute l'application, y compris dans les exportations, sans modifier le modèle."
+      }
+    },
+    "fusion": {
+      "titleBefore": "Regrouper par",
+      "titleAfter": "Étiquettes d'avant la fusion",
+      "viewDendro": "Dendrogramme",
+      "viewSelection": "Sélection",
+      "groupsTitle": "Groupes",
+      "treeChd": "Arbre CHD",
+      "treeSimilarity": "Arbre de similarité",
+      "treeChdUnavailable": "L'arbre de la CHD ne représente plus les thèmes : il y a eu une fusion en dehors d'une branche entière.",
+      "chdKeeps": "l'arbre de la CHD reste valide",
+      "chdBreaks": "l'arbre de la CHD est invalidé : {{groups}} ne sont pas des branches entières",
+      "distance": "distance (1 − similarité moyenne)",
+      "topicsAfter": "thèmes après",
+      "groups_one": "{{count}} groupe",
+      "groups_other": "{{count}} groupes",
+      "noGroups": "aucun groupe à cette coupe",
+      "appliedInfo": "{{before}} → {{after}} thèmes",
+      "undoLink": "annuler la fusion",
+      "cannotUndo": "impossible d'annuler",
+      "restoreLabels": "Restaurer les étiquettes d'avant la fusion",
+      "resetTitle": "Restaurer les étiquettes d'avant la fusion ?",
+      "resetMessage": "Les thèmes d'avant la fusion reprennent les étiquettes qu'ils avaient au moment de la fusion. Les modifications faites ensuite sont perdues.",
+      "legend": "nº · étiquette d'avant la fusion · → thème actuel",
+      "confirmTitle": "Fusionner {{before}} → {{after}} thèmes ?",
+      "masksMigrate_one": "Le masque {{names}} reporte les étiquettes des thèmes vers la portée d'avant la fusion. Les thèmes fusionnés restent sans étiquette jusqu'à leur mise à jour. Annuler la fusion rétablit les étiquettes.",
+      "masksMigrate_other": "Les masques {{names}} reportent les étiquettes des thèmes vers la portée d'avant la fusion. Les thèmes fusionnés restent sans étiquette jusqu'à leur mise à jour. Annuler la fusion rétablit les étiquettes."
+    },
+    "outliers": {
+      "title": "Réduire les non classés",
+      "minSimilarity": "cosinus minimal",
+      "chdUnavailable": "Les thèmes ont été identifiés par la CHD et la réduction des non classés n'est pas indiquée.",
+      "unclassified_one": "{{n}} non classé",
+      "unclassified_other": "{{n}} non classés",
+      "reassignN": "Classer {{n}}",
+      "reducedInfo": "{{before}} → {{after}} non classés",
+      "restoreLink": "restaurer",
+      "cannotUndo": "impossible d'annuler",
+      "cannotUndoTitle": "Une fusion ou une exclusion a été faite après la réduction des non classés. Annulez cette opération ou exécutez à nouveau l'Étape 06.",
+      "restored": "Réduction annulée · {{count}} non classés",
+      "thresholdUsed": "cosinus minimal {{value}}",
+      "reassignedTotal_one": "{{n}} document classé",
+      "reassignedTotal_other": "{{n}} documents classés",
+      "colTopic": "nº",
+      "colLabel": "thème",
+      "colReceived": "reçus"
+    }
+  }
+}

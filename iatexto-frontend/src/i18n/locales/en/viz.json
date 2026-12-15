@@ -1,0 +1,202 @@
+{
+  "api": {
+    "packageMissing": "This content was not included in the results package.",
+    "exportNeedsInstall": "This format is only generated in the installed app.",
+    "chi2NotIncluded": "χ² table not included in this package.",
+    "coherenceNeedsInstall": "Recomputing coherence requires the installed IATexto.",
+    "coherenceNothingToClear": "Nothing to clear: this package does not recompute coherence.",
+    "wordSearchNotIncluded": "Searching texts by term is not included in this package.",
+    "edgeSearchNotIncluded": "Searching texts by link is not included in this package.",
+    "textSearchNotIncluded": "Text search is not included in this package.",
+    "networkExportNeedsInstall": "Exporting the network as a file requires the installed IATexto.",
+    "requestFailed": "request failed",
+    "httpError": "API {{status}}: {{message}}",
+    "parseJsonFailed": "Could not parse the JSON response",
+    "uploadFailed": "upload failed",
+    "uploadHttpError": "Upload {{status}}: {{message}}",
+    "uploadNetworkError": "Network error during upload"
+  },
+  "topicDetail": {
+    "loading": "Loading the details of topic {{n}}…",
+    "chi2VsCorpus": "χ² (relative to the corpus)",
+    "coherence": "coherence {{value}}",
+    "documentsCount": "{{n}} documents",
+    "sim": "sim {{value}}",
+    "exampleDocs": "Example documents",
+    "closestToCentroid": "closest to the centroid"
+  },
+  "dendrogram": {
+    "computing": "Computing the dendrogram…",
+    "noTopics": "No topics for the dendrogram.",
+    "legend": "{{n}} topics · UPGMA · 1 − mean similarity · maximum {{max}}",
+    "afterFusion_one": " · after merging: {{count}} topic",
+    "afterFusion_many": " · after merging: {{count}} topics",
+    "afterFusion_other": " · after merging: {{count}} topics",
+    "cut": "cut {{value}}",
+    "legendChd_one": "{{n}} topics · CHD tree · {{count}} division",
+    "legendChd_many": "{{n}} topics · CHD tree · {{count}} divisions",
+    "legendChd_other": "{{n}} topics · CHD tree · {{count}} divisions",
+    "cutChd_one": "cut · {{count}} division kept",
+    "cutChd_many": "cut · {{count}} divisions kept",
+    "cutChd_other": "cut · {{count}} divisions kept",
+    "beyondMax": " (beyond the maximum)",
+    "computingTopics": "Computing the topic dendrogram…",
+    "loadError": "Error loading the dendrogram: {{message}}",
+    "preFusionUnavailableTitle": "Pre-merge dendrogram · unavailable",
+    "preFusionUnavailableBody": "The pre-merge dendrogram is only available after topic merging in Step 07."
+  },
+  "umap": {
+    "computingFirstTime": "Computing UMAP…",
+    "noPoints": "No points to project.",
+    "title": "UMAP 2D · documents and topics",
+    "documentsCount": "{{n}} documents",
+    "sampleSuffix": " (sample: {{n}})",
+    "topicsCount": "{{n}} topics"
+  },
+  "afc": {
+    "computingShort": "Computing the CA…",
+    "computing": "Computing the Correspondence Analysis…",
+    "noPoints": "No points to project.",
+    "title": "Correspondence Analysis (CA)",
+    "counts": "{{topics}} topics · {{words}} terms · {{metadata}} variables",
+    "show": "Show",
+    "loadError": "Error loading the CA: {{message}}"
+  },
+  "timeSeries": {
+    "fewerIntervals": "{{n}} of {{total}} intervals",
+    "outside_one": "{{count}} document outside the series · empty or unrecognized value",
+    "outside_other": "{{count}} documents outside the series · empty or unrecognized value",
+    "noYear": "Dates without a year, ordered as if they were from a single year",
+    "computing": "Computing the time series…",
+    "loadError": "Error loading the time series: {{message}}"
+  },
+  "wordMap": {
+    "computing": "Computing the semantic map…",
+    "loadError": "Error loading the semantic map: {{message}}"
+  },
+  "wordcloud": {
+    "generating": "Computing the word cloud of topic {{n}}…",
+    "alt": "Word cloud · Topic {{n}}",
+    "methods_one": "{{count}} method",
+    "methods_many": "{{count}} methods",
+    "methods_other": "{{count}} methods"
+  },
+  "table": {
+    "sigLegend": " · *** p < 0.001 · ** p < 0.01 · * p < 0.05",
+    "colSig": "Sig.",
+    "tipSig": "Critical χ² (df = 1): *** 10.828 · ** 6.635 · * 3.841"
+  },
+  "vocabulary": {
+    "loading": "Loading the vocabulary of topic {{n}}…",
+    "empty": "No term in the vocabulary of this topic.",
+    "noMatch": "No term matches the search.",
+    "countFiltered": "{{filtered}} of {{total}} terms",
+    "count_one": "{{n}} term",
+    "count_many": "{{n}} terms",
+    "count_other": "{{n}} terms",
+    "colWord": "Term",
+    "colOrigForms": "Original forms",
+    "tipF": "f: frequency of the term in the topic",
+    "tipFCorpus": "F: frequency of the term in the classified documents",
+    "tipFPct": "f%: f/F as a percentage",
+    "tipN": "n: documents in the topic with this term",
+    "tipNCorpus": "N: classified documents with this term",
+    "tipNPct": "n%: n/N as a percentage",
+    "tipTfidf": "N-TF-IDF: mean TF-IDF of the term in the topic's documents",
+    "tipSimi": "N-Simi: closeness of the term to the topic centroid",
+    "tipChi2": "χ²: overrepresentation of the term in the topic",
+    "rowTitle": "Click to see the documents of this topic with \"{{word}}\""
+  },
+  "metadataVars": {
+    "loading": "Loading the variables of topic {{n}}…",
+    "emptyTitle": "No context variable associated with this topic.",
+    "emptyHint": "Shown are the overrepresented variables with significant χ² and at least 2 documents in the topic.",
+    "noMatch": "No variable matches the search.",
+    "countFiltered": "{{filtered}} of {{total}} variables",
+    "count_one": "{{n}} variable",
+    "count_many": "{{n}} variables",
+    "count_other": "{{n}} variables",
+    "overrepresented_one": " · overrepresented · n ≥ 2",
+    "overrepresented_many": " · overrepresented · n ≥ 2",
+    "overrepresented_other": " · overrepresented · n ≥ 2",
+    "colCategory": "Variable",
+    "tipN": "n: documents in the topic with this variable",
+    "tipNCorpus": "N: classified documents with this variable",
+    "tipNPct": "n%: n/N as a percentage",
+    "tipChi2": "χ²: overrepresentation of the variable in the topic",
+    "rowTitle": "Click to see the documents of this topic with {{label}}"
+  },
+  "chi2": {
+    "rowTooltip": "{{caracteristica}} · click to see the corpus documents",
+    "cellTooltip": "{{value}} · click to see the documents of the topic with \"{{caracteristica}}\"",
+    "tabScores": "χ² scores",
+    "tabContingency": "Contingency",
+    "searchPlaceholder": "search characteristic…",
+    "noneContains": "No characteristic contains \"{{query}}\".",
+    "noData": "No data available.",
+    "colCharacteristic": "Characteristic"
+  },
+  "texts": {
+    "empty": "No characteristic documents for this topic.",
+    "withSearch_one": "{{count}} document with this search",
+    "withSearch_many": "{{count}} documents with this search",
+    "withSearch_other": "{{count}} documents with this search",
+    "ordered": "{{n}} documents"
+  },
+  "charts": {
+    "timeSeries": {
+      "yAbsolute": "Frequency",
+      "yRelative": "Relative frequency",
+      "xTitle": "Period",
+      "quarter": "{{ano}}Q{{n}}",
+      "legendTitle": "<b>Topics<br></b>"
+    },
+    "afc": {
+      "axisTitle": "D{{d}} · {{pct}}% of inertia",
+      "show": "Show"
+    },
+    "dendrogram": {
+      "xTitle": "1 − mean similarity",
+      "xTitleChd": "CHD divisions (1st at the top)",
+      "chdDivision": "CHD division {{ordem}}<br>χ²/T {{inercia}}<br>{{a}} | {{b}} documents",
+      "xTitleCut": "1 − mean similarity<br><span style=\"font-size: 10px\">(cut point: {{cut}})</span>",
+      "joinHover": "{{name}}<br>distance {{distance}} · mean similarity {{similarity}}"
+    }
+  },
+  "vocabularyMask": {
+    "coverage": "{{done}} of {{total}} terms with a label in {{name}} · edit the mask in Step 07"
+  },
+  "wordNeighbors": {
+    "title": "{{term}} · N = {{n}} · F = {{f}}",
+    "subtitle": "Closest terms · cosine in the original {{dims}}-dimensional space",
+    "subtitleLoading": "Closest terms",
+    "scopeMap": "On the map",
+    "scopeAll": "Whole vocabulary",
+    "loading": "Computing the closest terms…",
+    "loadError": "Error fetching the closest terms: {{message}}",
+    "empty": "No other term to compare.",
+    "outOfMap": "off the map",
+    "outOfMapTitle": "The term does not meet the map filters (frequency or term limit).",
+    "openNeighbor": "See the terms closest to this one",
+    "backTitle": "Back to {{word}}",
+    "freqTitle": "F · occurrences in the corpus"
+  },
+  "underrepresented": {
+    "loading": "Loading the underrepresented items of topic {{n}}…",
+    "count_one": "{{n}} item",
+    "count_many": "{{n}} items",
+    "count_other": "{{n}} items",
+    "countFiltered": "{{filtered}} of {{total}} items",
+    "groupAll": "All",
+    "groupTerms": "Terms",
+    "groupVariables": "Variables",
+    "noMatch": "No item matches the search.",
+    "colItem": "Term or variable",
+    "colExpected": "Expected",
+    "tipN": "n: documents in the topic with the item",
+    "tipNCorpus": "N: classified documents with the item",
+    "tipExpected": "Expected: the n the topic would have without association",
+    "tipChi2": "χ²: underrepresentation of the item in the topic",
+    "rowTitle": "Click to see the documents with {{label}}"
+  }
+}

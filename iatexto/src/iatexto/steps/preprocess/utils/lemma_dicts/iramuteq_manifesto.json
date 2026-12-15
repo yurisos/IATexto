@@ -1,0 +1,123 @@
+{
+  "fonte": "IRaMuTeQ",
+  "versao": "0.8a7",
+  "key_cfg_sha256": "1c520087f839acd283804831b505432f8b51b9697848036a565e82c0db3da456",
+  "classes_fora_do_key_cfg": {
+    "conj": 2,
+    "pro_int": 2,
+    "prep": 2,
+    "int": 2,
+    "pronpers": 2,
+    "pronindef": 2,
+    "pronrel": 2,
+    "pronrefl": 2,
+    "pronposs": 2,
+    "advabbr": 2,
+    "det": 2,
+    "abr": 2,
+    "encl": 2,
+    "pron": 2,
+    "pron_dem": 2,
+    "interj": 2,
+    "npr": 1,
+    "nomnom": 1,
+    "t": 1,
+    "adl": 1,
+    "pe": 1,
+    "symb": 1,
+    "imot": 1
+  },
+  "idiomas": {
+    "de": {
+      "lexico": "lexique_de.txt",
+      "sha256": "3d8e29f79690212154ee822f7d4be5b557bda4081da6ae5019d025884b2ef250",
+      "formas": 735,
+      "lematiza": false,
+      "palavras_vazias": 728
+    },
+    "el": {
+      "lexico": "lexique_gr.txt",
+      "sha256": "5e6354f5be691dced6c4803e67a4c904fce701d4e2a8334bb619bd9baa977ea6",
+      "formas": 458,
+      "lematiza": false,
+      "palavras_vazias": 458
+    },
+    "en": {
+      "lexico": "lexique_en.txt",
+      "sha256": "41b48243ffaf210574a87a0c8b0dab4768dcc153a4cb40bdce2f12dbc34425cc",
+      "formas": 97894,
+      "lematiza": true,
+      "palavras_vazias": 880
+    },
+    "es": {
+      "lexico": "lexique_sp.txt",
+      "sha256": "e0ad2f582a3fc97353801e19835882a5e3868e8f0348825ad7ca2979332bf209",
+      "formas": 44368,
+      "lematiza": true,
+      "palavras_vazias": 561
+    },
+    "fr": {
+      "lexico": "lexique_fr.txt",
+      "sha256": "da108edcb82a256af17487786ddacdc7238cfd7bed4fb765ad7ad53adb467163",
+      "formas": 124719,
+      "lematiza": true,
+      "palavras_vazias": 1236
+    },
+    "gl": {
+      "lexico": "lexique_gl.txt",
+      "sha256": "30e1dedc1096b757ad108623cbe5ec336c69c3288902bc5462250e9d94670c1e",
+      "formas": 490173,
+      "lematiza": true,
+      "palavras_vazias": 405
+    },
+    "it": {
+      "lexico": "lexique_it.txt",
+      "sha256": "ced52a08e6b065fc8db443daa2c60f28d5d21cc49388f6c819585e2f840b9b89",
+      "formas": 167964,
+      "lematiza": true,
+      "palavras_vazias": 2146
+    },
+    "la": {
+      "lexico": "lexique_la.txt",
+      "sha256": "eec945359334d88184bdbed4d9fa8de6b5bf5cb37159bfee3313482537873b6b",
+      "formas": 991670,
+      "lematiza": true,
+      "palavras_vazias": 2510
+    },
+    "nl": {
+      "lexico": "lexique_nl.txt",
+      "sha256": "ac19254875829ed34c36fae8e1e2708f92044b4c7908afca4a22e824c7a41722",
+      "formas": 97211,
+      "lematiza": true,
+      "palavras_vazias": 966
+    },
+    "nn": {
+      "lexico": "lexique_nn.txt",
+      "sha256": "7487da837f670e63034e3c0d1b5886c8522aa32b3a30831542a2fef606574ec4",
+      "formas": 11199,
+      "lematiza": true,
+      "palavras_vazias": 359
+    },
+    "pt": {
+      "lexico": "lexique_pt.txt",
+      "sha256": "b624f045a197184a4476e82ffbd67bad918cdcdb95a7128a9b0a9a86606ff8ab",
+      "formas": 142615,
+      "lematiza": true,
+      "palavras_vazias": 1348
+    },
+    "ro": {
+      "lexico": "lexique_ro.txt",
+      "sha256": "712e912d3b90bd8b46dfa0f6d94605990c2b6872be5088f23256fb1d42bd5f23",
+      "formas": 305720,
+      "lematiza": true,
+      "palavras_vazias": 30203
+    },
+    "sv": {
+      "lexico": "lexique_sw.txt",
+      "sha256": "679ab60705d9610aaf76887fdb1730cb6cf1c7ff93f0d5c9087626f3c638a5bf",
+      "formas": 656206,
+      "lematiza": true,
+      "palavras_vazias": 13
+    }
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "app": {
+    "backendUnavailable": "Analysis engine unavailable: {{message}}",
+    "sessionExpired": "The session expired in the analysis engine."
+  },
+  "closeApp": {
+    "title": "Close IATexto",
+    "message": "Are you sure you want to close the app?",
+    "confirm": "Close"
+  },
+  "projectDialogs": {
+    "newTitle": "New project",
+    "nameLabel": "Project name",
+    "namePlaceholder": "e.g. Pilot study · March 2026",
+    "createOk": "Create",
+    "nameRequired": "Enter a name for the project.",
+    "createFailed": "Failed to create the project",
+    "openFailedTitle": "Could not load the project configuration",
+    "openFailedMessage": "{{message}}\nThe project was not opened so as not to overwrite the saved configuration.",
+    "editTitle": "Rename project",
+    "editNameLabel": "Name",
+    "saveFailed": "Failed to rename",
+    "exportFailed": "Failed to export the project",
+    "importedTitle": "\"{{name}}\" imported",
+    "importedMessage": "Open the project and use \"Rebuild analysis\" to redo the pipeline.",
+    "importedReplay_one": "The refinement ({{count}} operation) is reapplied at the end.",
+    "importedReplay_other": "The refinement ({{count}} operations) is reapplied at the end.",
+    "importFailed": "Failed to import the project",
+    "deleteTitle": "Remove project",
+    "deleteFallbackName": "this project",
+    "deleteMessage": "Are you sure you want to remove \"{{name}}\"? Corpus, configuration and trained model will be deleted from disk. This action cannot be undone.",
+    "deleteBackendFailed": "Failed to remove the project",
+    "freeSpaceTitle": "Free up space",
+    "freeSpaceMessage": "Deletes the processed results of \"{{name}}\" (segmentation, preprocessing, representation, topic model) and keeps the corpus and the configuration. The project returns to the first step and can be reprocessed from scratch whenever you want. This action cannot be undone.",
+    "freeSpaceFailed": "Failed to free up space",
+    "duplicateFailed": "Failed to duplicate",
+    "archiveFailed": "Failed to archive",
+    "unarchiveFailed": "Failed to restore"
+  },
+  "topbar": {
+    "brandTitle": "IATexto v{{version}} · go to start",
+    "openFolderFailed": "Could not open the folder",
+    "openFolderFailedMessage": "{{message}}\nPath: {{path}}",
+    "pathCopied": "Path copied",
+    "outputFolder": "Output folder",
+    "outputFolderTitle": "Output folder · {{path}}",
+    "syncError": "Error",
+    "backToProjects": "Back to projects"
+  },
+  "log": {
+    "link": "Log",
+    "title": "Project log",
+    "filterAll": "All",
+    "filterProblems": "Warnings and errors",
+    "loading": "Loading…",
+    "empty": "No events recorded.",
+    "emptyProblems": "No warnings or errors recorded.",
+    "copy": "Copy",
+    "copied": "Log copied",
+    "copyFailed": "Could not copy",
+    "close": "Close",
+    "details": "details",
+    "unseenError": "There is an error you have not seen yet",
+    "stageFailedTitle": "The step failed",
+    "seeDetails": "See details",
+    "appLog": "App log",
+    "appLogTitle": "Opens the folder of backend.log, with what does not belong to any project",
+    "projectFolder": "Project folder",
+    "projectFolderTitle": "Opens the project's logs/ folder, with the eventos.jsonl file",
+    "openFolderFailed": "Could not open the folder",
+    "levels": {
+      "info": "Information",
+      "ok": "Done",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "events": {
+      "stage": {
+        "start": "Step started",
+        "done": "Step completed in {{seconds}}",
+        "error": "The step failed: {{message}}",
+        "cancelled": "Run stopped by the user"
+      },
+      "stages": {
+        "skipped": "Steps already valid, skipped: {{stages}}"
+      },
+      "run": {
+        "failed": "The run failed: {{message}}"
+      },
+      "action": {
+        "failed": "The action failed: {{message}}"
+      },
+      "load": {
+        "dropped": "{{count}} empty texts discarded on reading"
+      },
+      "vectorize": {
+        "dropped": "{{count}} documents discarded for being left without valid vocabulary"
+      },
+      "embed": {
+        "encoded": "Semantic representation · {{approach}} ({{model}}) · {{seconds}}",
+        "reused": "Semantic representation reused · {{approach}} ({{model}}) · only UMAP was redone",
+        "reduced": "Dimensionality reduction · UMAP ({{components}} dimensions) · {{seconds}}",
+        "warmup": {
+          "ready": "UMAP preloaded when the app opened · {{seconds}}",
+          "running": "UMAP still preloading",
+          "off": "UMAP preloading turned off · the first reduction includes the preparation time",
+          "failed": "UMAP preloading failed · the first reduction includes the preparation time"
+        },
+        "device": {
+          "gpu": "Semantic representation on the GPU · {{gpu}}",
+          "cpu": "Semantic representation on the CPU",
+          "oom": "The GPU ran out of memory · the semantic representation was redone on the CPU"
+        }
+      },
+      "model": {
+        "clustered": "Clustering · {{method}} · {{seconds}}",
+        "extracted": "Topic extraction and characterization · {{seconds}}",
+        "labelSource": "Automatic labels by {{source}} (before: {{previous}})"
+      },
+      "refine": {
+        "outliers": "Reduction of unclassified (minimum similarity {{min_similarity}}) · {{topics}} topics",
+        "fusion": "Topics merged · {{topics}} topics",
+        "labels": "Topics renamed ({{renamed}})",
+        "exclude": "Topics excluded: {{excluded}} · {{topics}} topics",
+        "restore": "Excluded topics restored · {{topics}} topics",
+        "labels_pre_fusion": "Pre-merge labels edited ({{renamed}})",
+        "fusion_manual": "Topics merged by selection ({{groups}} groups) · {{topics}} topics",
+        "fusion_restore": "Merge undone · {{topics}} topics",
+        "replayed": "Refinement reapplied: {{applied}} of {{total}} operations",
+        "outliers_restore": "Reduction of unclassified undone · {{topics}} topics"
+      },
+      "mask": {
+        "created": "Label mask created: {{name}}",
+        "renamed": "Label mask renamed: {{name}} → {{new_name}}",
+        "deleted": "Label mask deleted: {{name}}",
+        "activated": "Active label mask: {{name}}",
+        "labels": "Labels of mask {{name}} edited ({{renamed}})"
+      },
+      "coherence": {
+        "run": "Coherence evaluated · {{source}} · {{metric}} ({{scope}})",
+        "cleared": "Coherence evaluation deleted ({{scope}})",
+        "curve": "Coherence curve · {{source}} · {{metric}} · N {{n}} ({{scope}})",
+        "curveCleared": "Coherence curve deleted ({{scope}})",
+        "external": {
+          "imported": "External topics imported: {{name}} · {{format}} · {{topics}} topics",
+          "deleted": "External topics deleted: {{name}}"
+        }
+      },
+      "export": {
+        "report": "Methodological report generated",
+        "package": "Results package generated · {{size}}",
+        "project": "Project package exported · {{size}}",
+        "view": "Data exported · {{vista}} · {{formato}} · {{modo}}"
+      },
+      "lemmas": {
+        "edited": "Lexical normalization dictionary ({{lang}}) edited · {{upserted}} changes, {{removed}} removals",
+        "uploaded": "Lexical normalization dictionary loaded from {{file}} · {{pairs}} pairs ({{langs}})",
+        "cleared": "Lexical normalization dictionary for {{lang}} deleted",
+        "deleted": "Project lexical normalization dictionary deleted"
+      },
+      "project": {
+        "imported": "Project imported from {{file}} (IATexto {{version}})",
+        "archived": "Project archived",
+        "unarchived": "Project unarchived",
+        "space_freed": "Space freed · {{size}}",
+        "corpus_removed": "Corpus file removed · {{file}}"
+      },
+      "results": {
+        "afc": "Correspondence Analysis computed · {{seconds}}",
+        "umap_hover": "Semantic map documents prepared · {{seconds}}",
+        "umap_projection": "UMAP {{dims}}D projection computed",
+        "time_series_undated": "Time series · {{n}} documents without a recognizable date in {{column}} were not considered",
+        "network": "{{kind}} computed · {{seconds}}"
+      }
+    },
+    "summary": {
+      "file": "{{value}}",
+      "texts": "{{value}} texts",
+      "columns": "{{value}} columns",
+      "documents": "{{value}} documents",
+      "vocabulary": "vocabulary of {{value}} terms",
+      "topics": "{{value}} topics",
+      "classified_pct": "{{value}}% classified"
+    },
+    "networks": {
+      "global_word": "Corpus word network",
+      "enriched": "Topic network"
+    },
+    "methods": {
+      "hdbscan": "HDBSCAN",
+      "manual": "manual topics"
+    },
+    "scopes": {
+      "initial": "Step 06",
+      "final": "Step 08"
+    }
+  },
+  "workspace": {
+    "changeFailed": "Could not change the folder",
+    "unknownError": "Unknown error.",
+    "changed": "Projects folder changed",
+    "restored": "Default folder restored",
+    "changeTitle": "Change projects folder",
+    "changeMessage": "Existing projects stay in the current folder: they are NOT moved. To take them along, copy the subfolders manually to the new folder afterwards.\n\nCurrent folder: {{dir}}",
+    "chooseOk": "Choose new folder…",
+    "resetTitle": "Restore default folder",
+    "resetMessage": "Go back to using the default folder?\n\n{{dir}}",
+    "resetOk": "Restore",
+    "folderLabel": "Projects folder",
+    "kindCustom": "custom",
+    "kindDefault": "default",
+    "busyNote": "Restarting the analysis engine with the new folder. It takes up to a minute, like opening the app. Please wait…",
+    "idleNote": "Changing it restarts the analysis engine (up to ~1 min).",
+    "restarting": "↻ Restarting…",
+    "changeBtn": "Change…",
+    "resetBtn": "Restore default"
+  },
+  "settings": {
+    "open": "Settings",
+    "title": "Settings",
+    "close": "Close",
+    "sections": {
+      "general": "General",
+      "storage": "Storage and processing",
+      "updates": "Updates",
+      "about": "About"
+    },
+    "language": "Interface language",
+    "languageSearch": "Search language",
+    "workspaceBrowserOnly": "The projects folder can only be changed in the desktop app.",
+    "scale": "Interface scale",
+    "scaleHint": "Enlarges or shrinks the interface elements.",
+    "layoutResetTitle": "Reset the interface?",
+    "layoutResetMessage": "The visual elements of the app return to the default.",
+    "layoutRestored": "Interface reset",
+    "version": "Version",
+    "betaNotice": "Because this is a beta version, it may contain errors. Reports can be sent through the repository Issues.",
+    "versionMismatch": "The analysis engine responds with version {{backend}}.",
+    "openAppLogs": "Open the app's logs folder",
+    "licenses": "Licenses",
+    "licenseBackend": "Analysis engine (backend): GPL-3.0-or-later (free software).",
+    "licenseUi": "Graphical interface (frontend): PolyForm Strict 1.0.0 (non-commercial use, no modification or redistribution).",
+    "licenseDocs": "Documentation: CC BY-NC 4.0 (with attribution and non-commercial).",
+    "howToCite": "How to cite",
+    "citeSoftware": "Software",
+    "citeVersion": "Version",
+    "citeTitle": "IATexto - Textual Data Analysis with Lexicometry and Machine Learning",
+    "citeType": "Computer software",
+    "umapWarmup": "Preload UMAP",
+    "umapWarmupHint": "Prepares UMAP in the background when the app opens.",
+    "umapWarmupBrowserOnly": "In the browser, preloading is always on.",
+    "gpu": {
+      "title": "Graphics card (GPU)",
+      "browserOnly": "The GPU can only be configured in the desktop app.",
+      "noCard": "No NVIDIA card found. Step 05 runs on the CPU.",
+      "detectAgain": "Search again",
+      "card": "Card",
+      "memory": "Memory",
+      "driver": "Driver",
+      "notInstalled": "GPU support not installed.",
+      "install": "Install ({{gb}} GB)",
+      "installHint": "Downloads PyTorch for CUDA from the official server (download.pytorch.org) and takes {{gb}} GB on disk. An interrupted download resumes where it stopped.",
+      "oldVersions": "There are files from a previous version of GPU support. Installing the current version deletes them.",
+      "tasks": {
+        "espaco": "Checking disk space…",
+        "baixando": "Downloading · {{pct}}% · {{feito}} of {{total}} GB",
+        "conferindo": "Checking the downloaded file…",
+        "instalando": "Installing…"
+      },
+      "cancel": "Cancel",
+      "use": "Use the GPU in Step 05",
+      "useHint": "Only the semantic representation (SBERT and Qwen3) uses the GPU. CPU and GPU give slightly different vectors, and the topics may change.",
+      "statusOn": "In use · {{gpu}}",
+      "statusFailed": "The GPU did not respond. Step 05 runs on the CPU ({{motivo}}).",
+      "statusOff": "Off. Step 05 runs on the CPU",
+      "restarting": "Restarting the analysis engine…",
+      "confirmTitle": "Restart the analysis engine?",
+      "confirmMessage": "Switching between CPU and GPU restarts the analysis engine. A step in progress will be interrupted.",
+      "confirmOk": "Restart",
+      "failedTitle": "The GPU did not respond",
+      "failedFallback": "The analysis engine went back to the CPU.",
+      "backendDownTitle": "Failed to restart the analysis engine",
+      "backendDown": "The GPU was turned off. Close and open the app so the analysis runs on the CPU again ({{motivo}}).",
+      "remove": "Remove",
+      "removeTitle": "Remove GPU support?",
+      "removeMessage": "Deletes {{gb}} GB in {{pasta}}. Step 05 goes back to the CPU.",
+      "removed": "GPU support removed",
+      "erros": {
+        "falhou": "The GPU was turned off because the analysis engine failed. Step 05 runs on the CPU ({{motivo}}).",
+        "espaco": "Not enough space: {{precisaGb}} GB free are needed, and there are {{livresGb}} GB.",
+        "download": "The download failed ({{motivo}}). Trying again resumes where it stopped.",
+        "sha256": "The downloaded file does not match the published one. Try again.",
+        "descompactar": "Could not unpack ({{motivo}}).",
+        "versao": "The downloaded file has another version of PyTorch."
+      }
+    },
+    "updates": {
+      "auto": "Check for updates when the app opens",
+      "check": "Check for updates",
+      "checking": "Checking…",
+      "upToDate": "This is the latest version.",
+      "available": "Version {{versao}} available",
+      "notes": "What's new",
+      "download": "Download ({{mb}} MB)",
+      "openSite": "Open the download page",
+      "linkHint": "This installation does not update itself: download the new version from the website.",
+      "cancel": "Cancel",
+      "downloading": "Downloading · {{pct}}% ({{feito}} of {{total}} MB)",
+      "verifying": "Checking the file",
+      "extracting": "Preparing the new version",
+      "ready": "Version {{versao}} ready to install",
+      "install": "Restart and install",
+      "installHint": "When you click restart and install, the app closes, updates and reopens in the new version. Projects, downloaded models and GPU installation stay as they were. The current version is kept in a folder as the previous version.",
+      "busyProcessing": "A step is being processed. Install when it finishes.",
+      "errors": {
+        "consulta": "Could not check for the new version ({{motivo}}).",
+        "assinatura": "The new version notice did not pass the authenticity check and was ignored.",
+        "download": "The download failed ({{motivo}}). When you try again, it resumes where it stopped.",
+        "sha256": "The downloaded file does not match the original and was deleted. Try again.",
+        "espaco": "Not enough disk space: {{precisaGb}} GB are needed and there are {{livresGb}} GB free.",
+        "extrair": "Could not unpack the new version ({{motivo}}).",
+        "conteudo": "The downloaded file does not contain the expected version.",
+        "naoPronta": "The new version is not ready. Download it again.",
+        "trocaFalhou": "Version {{versao}} did not open, and the app went back to the previous version.",
+        "voltaFalhou": "Version {{versao}} did not open and the app stayed on version {{atual}}."
+      },
+      "previous": {
+        "title": "Previous version",
+        "hint": "Version {{versao}} is kept. Going back to it closes the app and reopens it in that version, with the same projects, downloaded models and GPU installation.",
+        "revert": "Go back to version {{versao}}",
+        "confirmTitle": "Go back to version {{versao}}?",
+        "confirmMessage": "The app closes and reopens in version {{versao}}. Projects created or modified in the current version may not open in the previous one.",
+        "confirmOk": "Go back and restart",
+        "failed": "Could not go back to the previous version."
+      }
+    }
+  },
+  "projectList": {
+    "noneFoundForSearch": "No project found for \"{{query}}\".",
+    "allArchived": "All projects are archived.",
+    "freeSpaceCardTitle": "Free up space of \"{{name}}\" (deletes the processed results, keeps corpus and configuration)",
+    "freeSpaceCardAria": "Free up space of {{name}}",
+    "emptyNoProjects": "No projects yet.",
+    "searchPlaceholder": "Search project",
+    "title": "Analysis projects",
+    "import": "Import",
+    "create": "New project",
+    "learnMore": "Learn more",
+    "updateAvailable": "New version available",
+    "openList": "Open projects",
+    "openHint": "Click to access the projects",
+    "introCount_one": "{{count}} project",
+    "introCount_other": "{{count}} projects",
+    "editCardTitle": "Rename \"{{name}}\"",
+    "editCardAria": "Rename {{name}}",
+    "exportCardTitle": "Export \"{{name}}\" as a package (.zip)",
+    "exportCardAria": "Export {{name}}",
+    "removeCardTitle": "Remove \"{{name}}\"",
+    "removeCardAria": "Remove {{name}}",
+    "opening": "opening…",
+    "tabActive": "Active",
+    "tabArchived": "Archived",
+    "restoreCardTitle": "Restore \"{{name}}\"",
+    "restoreCardAria": "Restore {{name}}",
+    "duplicateCardTitle": "Duplicate \"{{name}}\"",
+    "duplicateCardAria": "Duplicate {{name}}",
+    "archiveCardTitle": "Archive \"{{name}}\"",
+    "archiveCardAria": "Archive {{name}}",
+    "noneForFilters": "No project with these filters.",
+    "tagRebuild": "rebuild analysis",
+    "tagError": "error",
+    "tagErrorStep": "error in Step {{etapa}}",
+    "topicsCell": "{{topics}} · {{pct}}%",
+    "today": "today {{hora}}",
+    "yesterday": "yesterday {{hora}}",
+    "dateNever": "never",
+    "col": {
+      "name": "Name",
+      "documents": "Documents",
+      "topics": "Topics",
+      "method": "Method",
+      "step": "Step",
+      "size": "Size",
+      "created": "Created",
+      "analyzed": "Modified",
+      "opened": "Opened",
+      "actions": "Actions"
+    },
+    "colHint": {
+      "created": "When the project was created",
+      "analyzed": "Last time a step finished or the refinement recorded an operation",
+      "opened": "Last time the project was opened"
+    },
+    "dateTitle": {
+      "created": "Created on {{data}}",
+      "analyzed": "Modified on {{data}}",
+      "opened": "Opened on {{data}}"
+    },
+    "situation": {
+      "label": "Status",
+      "all": "All",
+      "setup": "Being configured",
+      "inProgress": "In progress",
+      "withTopics": "With topics",
+      "rebuild": "Rebuild",
+      "error": "With error"
+    },
+    "approach": {
+      "sbert": "SBERT",
+      "qwen": "Qwen3",
+      "lsa": "LSA",
+      "doc2vec": "Doc2Vec"
+    },
+    "clustering": {
+      "hdbscan": "HDBSCAN",
+      "chd": "CHD",
+      "supervisionado": "Supervised"
+    }
+  },
+  "steps": {
+    "corpus": "Database",
+    "unit": "Text preparation"
+  },
+  "rebuild": {
+    "partial": "Refinement partially reapplied: {{applied}} of {{total}} operations. Stopped at: {{error}}",
+    "replayed": "Refinement from the source reapplied: {{applied}} of {{total}} operations.",
+    "pendingTitle": "Project imported. The analysis still needs to be rebuilt.",
+    "pendingBody": "The package brings the corpus and the configuration. The steps are redone in the app, and the processing time can be long, depending on the size of the corpus and the parameters used.",
+    "rebuilding": "↻ Rebuilding…",
+    "rebuildBtn": "Rebuild analysis"
+  },
+  "wizard": {
+    "stageLabels": {
+      "segment": "segmentation",
+      "preprocess": "preprocessing",
+      "vectorize": "lexical statistics",
+      "embed": "representation",
+      "model": "topic model"
+    },
+    "stageFailed": "Failed to run this step.",
+    "lockedSuffix": " · complete the previous steps",
+    "firstStep": "This is the first step.",
+    "backTo": "Back to {{step}}",
+    "showSide": "Show side panel",
+    "hideSide": "Hide side panel",
+    "corpusRequired": "Upload at least one corpus file before continuing.",
+    "runAndAdvance": "Run {{stage}} and go on to {{step}}.",
+    "continueTo": "Continue to {{step}}"
+  },
+  "railRun": {
+    "stepFallback": "step",
+    "running": "Running {{target}}…",
+    "failed": "Failed · click to try again.\n{{error}}",
+    "rerun": "Rerun {{target}}. Invalidates the following steps.",
+    "run": "Run {{target}}. Runs the pipeline up to and including this step.",
+    "stale": "Run {{target}}. The parameters changed since the last run · redoes {{stages}}.",
+    "waitOther": "Wait for the step \"{{stage}}\" to finish before running this one.",
+    "stop": "Click to stop.",
+    "stopping": "Stopping…",
+    "dropsTopics": "Discards the current topics and the refinement"
+  },
+  "editable": {
+    "numberTitle": "Click to type a value",
+    "textTitleClick": "Click to rename",
+    "textTitleDouble": "Double-click to rename"
+  },
+  "toggle": {
+    "on": "enabled",
+    "off": "disabled"
+  },
+  "split": {
+    "handle": "Drag to resize · double-click returns to the default",
+    "handleRecolher": "Drag to resize or, beyond the limit, collapse · double-click collapses",
+    "reabrirConfig": "Show configuration",
+    "handleReabrir": "Drag or double-click to reopen"
+  },
+  "pager": {
+    "perPage": "per page",
+    "range": "{{from}}–{{to}} of {{total}}",
+    "first": "First page",
+    "prev": "Previous page",
+    "next": "Next page",
+    "last": "Last page"
+  },
+  "configPopover": {
+    "title": "Configuration"
+  },
+  "plotDims": {
+    "caption": "Chart size (px)",
+    "width": "Width",
+    "height": "Height",
+    "auto": "automatic"
+  },
+  "plotPoints": {
+    "section": "Markers",
+    "scale": "Scale",
+    "opacity": "Opacity %",
+    "termsAndVariables": "Terms and variables"
+  },
+  "plotLabels": {
+    "section": "Word labels",
+    "visibleSection": "Visible labels",
+    "visible": "Visible",
+    "visibleHint": "Maximum number of labels in the visible area. 0 = only the space limits.",
+    "gap": "Spacing",
+    "gapCompact": "Compact",
+    "gapNormal": "Normal",
+    "gapWide": "Wide",
+    "gapExtraWide": "Very wide"
+  },
+  "variableSelect": {
+    "selectAll": "Check all",
+    "clear": "clear",
+    "expand": "Show the values",
+    "collapse": "Hide the values",
+    "showMore_one": "+ {{count}} value",
+    "showMore_other": "+ {{count}} values",
+    "showLess": "− show less"
+  },
+  "configPrompt": {
+    "label": "Configure and run"
+  },
+  "modal": {
+    "promptTitle": "Input",
+    "ok": "OK"
+  },
+  "docs": {
+    "searchPlaceholder": "Search the documentation…",
+    "empty": "No topic found.",
+    "findPlaceholder": "Search this page…",
+    "findCount": "{{current}} of {{total}}",
+    "findNone": "no results",
+    "findPrev": "Previous occurrence (Shift + Enter)",
+    "findNext": "Next occurrence (Enter)",
+    "fullLicense": {
+      "kicker": "Full text",
+      "note": "Official text of the license, in English.",
+      "gpl": {
+        "label": "Analysis engine (backend) · GPL-3.0",
+        "keywords": "license gpl gnu general public license full text backend free software"
+      },
+      "polyform": {
+        "label": "Graphical interface (frontend) · PolyForm Strict",
+        "keywords": "license polyform strict full text interface frontend source-available"
+      }
+    }
+  }
+}

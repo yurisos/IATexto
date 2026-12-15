@@ -1,0 +1,565 @@
+{
+  "maskPill": {
+    "kicker": "mask",
+    "title": "Active label mask. Exports follow the mask.",
+    "original": "Original",
+    "editHint": "Edit in Step 07"
+  },
+  "standalone": {
+    "exportedProjectName": "Exported project",
+    "corruptTitle": "Corrupted results package",
+    "corruptText": "The analysis data was not found in this file. Open the file <code>{{file}}</code> from inside the package exported by IATexto, not an isolated copy."
+  },
+  "textMarks": {
+    "chi2": "χ² (bold)",
+    "simi": "N-Simi (italics)",
+    "tfidf": "N-TF-IDF (underlined)",
+    "highlightLabel": "highlight:",
+    "highlightTitle": "Colors the background according to the number of criteria that mark the same term as characteristic of the topic.",
+    "highlightAria": "Highlight by agreement of criteria"
+  },
+  "tabs": {
+    "topicNetwork": "Topic network",
+    "semanticMap": "Semantic map",
+    "correspondence": "CA",
+    "wordNetwork": "Word network",
+    "chi2": "χ²",
+    "topicCoherence": "Evaluation",
+    "profile": "Profile",
+    "associatedVariables": "Associated variables",
+    "representativeTexts": "Documents",
+    "wordCloud": "Word cloud",
+    "corpus": "Corpus",
+    "underrepresented": "Underrepresented"
+  },
+  "header": {
+    "kicker": "Step 08 · Results",
+    "about": "Explores the final model. The overview brings together the visualizations of the corpus and of the topics as a whole. The topic in detail shows vocabulary, associated variables and characteristic documents.",
+    "updatingModel": "updating the model with the current configuration…",
+    "waitingModeling": "waiting for the Step 06 modeling",
+    "loadingTopics": "loading topics…",
+    "loadFailed": "failed to load",
+    "topicDocs": "<b>{{docs}}</b>/{{total}} · <b>{{pct}}%</b>",
+    "topicDocsTip": "Percentage of documents of the topic among the classified documents"
+  },
+  "rail": {
+    "overview": "Main",
+    "overviewSub": "{{count}} topics · {{pct}}%",
+    "chooseTopic": "Choose a topic in the left panel to see this visualization.",
+    "filter": "filter by label or term",
+    "filterCount": "{{shown}} of {{total}}",
+    "clearFilter": "Clear filter",
+    "filterNone": "no topic with this term",
+    "rename": "Rename (double-click)",
+    "renameInMask": "Rename in mask {{name}} (double-click)",
+    "renameEmpty": "empty returns to the automatic label",
+    "renameEmptyMask": "empty returns to the Original label",
+    "renameStale": "Out-of-date mask · review in Step 07"
+  },
+  "misc": {
+    "clear": "clear",
+    "allMasculine": "all"
+  },
+  "semanticMapConfig": {
+    "fit": "Map fit",
+    "samplePerTopic": "% documents per topic"
+  },
+  "afcConfig": {
+    "title": "CA configuration",
+    "display": "Show",
+    "reduceExtremes": "Compress extremes (log)",
+    "metadataVariables": "Variables",
+    "showOnPlane": "Show on the plane",
+    "topN": "Maximum variables (0 = all)",
+    "contingency": "Contingency (N)",
+    "caFit": "CA fit",
+    "minWordPresence": "Minimum term presence (documents)",
+    "minWordPresenceHint": "The only field that redoes the computation. The others filter what has already been computed.",
+    "no3dHint": "3D needs a third axis, which only exists from 4 topics on.",
+    "fontSize": "Font size (px)",
+    "min": "Minimum",
+    "max": "Maximum",
+    "circleLabels": "Labels ○"
+  },
+  "timeSeriesConfig": {
+    "title": "Time series configuration",
+    "dateFormat": "Date format",
+    "formatDetected": "{{formato}} · detected",
+    "grouping": "Grouping",
+    "groupingAuto": "Automatic (calendar)",
+    "groupingManual": "Intervals of equal duration",
+    "groupingByCount": "Intervals with the same number of documents",
+    "groupingEach": "One point per value",
+    "bins": "Intervals",
+    "binsZero": " · 0 = one point per date",
+    "topNTopics": "Maximum topics (0 = all)",
+    "axisLabels": "Axis labels",
+    "axisLabelsStart": "Start of the period",
+    "axisLabelsInterval": "Slanted interval",
+    "selectSpecificTopics": "Select specific topics",
+    "topicsToShow": "Topics to show"
+  },
+  "dendrogramConfig": {
+    "title": "Dendrogram configuration",
+    "titleDims": "Dendrogram size",
+    "crop": "Crop",
+    "allTopics": "All topics",
+    "topN": "Maximum topics"
+  },
+  "wordcloudConfig": {
+    "title": "Cloud configuration",
+    "shape": "Shape",
+    "shapes": {
+      "retangulo": "Rectangle",
+      "circulo": "Circle"
+    },
+    "sizePx": "Size (px)",
+    "width": "Width",
+    "height": "Height",
+    "diameter": "Diameter",
+    "maxTerms": "Maximum terms (5–100)",
+    "layout": "Arrangement (0–1)",
+    "sizeContrast": "Contrast",
+    "horizontal": "Horizontal"
+  },
+  "sections": {
+    "topicNetwork": {
+      "configure": "Configure topic network",
+      "help": {
+        "what": "Topics, characteristic terms and associated variables in a network representation.\nLink between topics: similarity between the centroids.\nLink between topic and term: score of the term in the characteristic vocabulary, the mean of N-TF-IDF, N-Simi and χ².\nLink between topic and variable: χ² of the association, with the variable overrepresented in the topic."
+      }
+    },
+    "dendrogram": {
+      "final": "Final",
+      "preFusion": "Pre-merge",
+      "tree": "Tree",
+      "treeChd": "CHD",
+      "treeSimilarity": "Similarity",
+      "treeChdUnavailable": "The CHD tree no longer represents the topics: there was a merge outside a whole branch.",
+      "hintTopN": "{{n}} topics",
+      "configure": "Configure dendrogram",
+      "configurePreFusion": "Configure the size of the pre-merge dendrogram",
+      "help": {
+        "what": "Hierarchical tree of the relationship between the topics.\nThe similarity dendrogram is built by the UPGMA clustering method over the cosine distance between the centroids. Topics that join further to the left are more alike: each junction sits at 1 − the mean similarity between the topics on the two sides (0 = identical, 1 = neutral, up to 2 = opposite).\nThe CHD tree reflects the divisions of the classification, in the order in which they occurred (available only when the modeling used CHD).\nPre-merge: the model before the Step 07 merge, with that model's numbering and labels (available only when a merge operation is performed)."
+      },
+      "preFusionUnavailable": "Without topic merging in Step 07, there is no pre-merge tree."
+    },
+    "resultsMap": {
+      "hint": "sample of {{sample}}% of the documents",
+      "configure": "Configure semantic map",
+      "help": {
+        "what": "Documents, topics, terms and variables positioned together in a UMAP projection of the Step 05 vectors, in 2D or 3D. Circles in the topic color are documents, and the smaller light-gray ones are the unclassified; dark circles are terms, sized by N; “x” are variables; numbered boxes are topics. Only the terms characteristic of some topic appear. N, F and the forms consider the classified documents. Each topic and each variable sits at the mean of the positions of its classified documents, so a variable present in many topics stays near the center. Closeness indicates similar meaning, but it is approximate. Double-click returns to the initial view."
+      },
+      "hintExtremes": "compressed extremes (log)"
+    },
+    "texts": {
+      "configure": "Configure characteristic documents",
+      "countLabel": "Number per topic in the exported package",
+      "help": {
+        "what": "Documents of the topic, from most to least representative.\nBold: χ².\nItalics: N-Simi.\nUnderlined: N-TF-IDF.\nThe stronger background marks terms included in the characteristic vocabulary by all three criteria."
+      },
+      "title": "Characteristic documents"
+    },
+    "wordcloud": {
+      "hint": "size = N-TF-IDF · color = agreement between methods",
+      "configure": "Configure the cloud",
+      "help": {
+        "what": "Terms from the topic's three lists, sized in proportion to N-TF-IDF. The color indicates the agreement between the three methods (N-TF-IDF, N-Simi and χ²)."
+      }
+    },
+    "afc": {
+      "title": "Correspondence Analysis (CA)",
+      "hintPresence": "presence ≥ {{n}}",
+      "configure": "Configure CA",
+      "prompt": "Configure the Correspondence Analysis parameters before running.",
+      "help": {
+        "what": "Topics, terms and variables projected on the same plane. The axes are computed only with the terms, and the variables are supplementary."
+      },
+      "helpViewer": {
+        "what": "Topics, terms and variables projected on the same plane. The axes are computed only with the terms, and the variables are supplementary."
+      }
+    },
+    "timeSeries": {
+      "hintAuto": "automatic grouping",
+      "hintNoBinning": "one point per date",
+      "hintBins": "{{n}} intervals",
+      "hintSelectedTopics_one": "{{count}} topic",
+      "hintSelectedTopics_other": "{{count}} topics",
+      "configure": "Configure time series",
+      "prompt": "Configure the time series parameters before running.",
+      "absolute": "Absolute",
+      "relative": "Relative",
+      "tipPoint": "Tooltip per point",
+      "tipPeriod": "Tooltip per period",
+      "help": {
+        "what": "Frequency of each topic over time, by the temporal variable defined in Step 01. Documents without a recognizable date are not considered.\nAbsolute: number of documents per period.\nRelative: proportion of the period's total, to compare periods of different sizes."
+      }
+    },
+    "chi2": {
+      "title": "Statistical associations (χ²)",
+      "help": {
+        "what": "All associations between topics and terms or variables, in a table.\nPositive χ² scores indicate overrepresentation in the topic; negative, underrepresentation. Above 3.841, the association is considered significant (p < 0.05).\nThe contingency gives the number of documents with each characteristic in the topic."
+      }
+    },
+    "coherence": {
+      "help": {
+        "what": "Degree to which the terms of each topic appear together in the corpus, measured on the final model, after refinement."
+      }
+    },
+    "corpus": {
+      "help": {
+        "what": "The whole corpus in its original order, with each document shown in the color of its topic. Passages in gray were left without vocabulary and did not enter the model."
+      },
+      "title": "Text corpus"
+    },
+    "profile": {
+      "help": {
+        "what": "Terms and variables overrepresented in the topic, with significant association and at least 2 documents of the topic, and, separately, the underrepresented ones."
+      }
+    }
+  },
+  "export": {
+    "trigger": "Export results package",
+    "sizeWarning": "Large package: the word networks add up to about {{mb}} MB in the viewer, which may take a while to open. Delete networks or reduce the number of terms to decrease the size.",
+    "wait": "Generating…",
+    "packageTitle": "Results package",
+    "downloadPackage": "Download package",
+    "presetFull": "Full",
+    "presetFullDesc": "Interactive viewer, report, tables and Alceste/IRaMuTeQ corpus.",
+    "presetViz": "Visualizations only",
+    "presetVizDesc": "Report and interactive viewer (networks, charts and model tables).",
+    "presetTables": "Tables only",
+    "presetTablesDesc": "Report, spreadsheets (classified base, topic list, vocabulary, χ², contingency) with a CSV copy, and Alceste/IRaMuTeQ corpus.",
+    "interactiveViewer": "Interactive viewer (.html)",
+    "iramuteqText": "Text",
+    "iramuteqRawText": "raw",
+    "iramuteqProcessedText": "processed",
+    "iramuteqTextWhat": "Raw: writes each document as it was segmented.\nProcessed: writes the text after Step 03, in lowercase, without stopwords, lemmatized and without n-grams.",
+    "textsPerTopicReportHint": "0 omits the documents block from the report.",
+    "textsPerTopicViewerHint": "Fixed sample of documents embedded in the HTML.",
+    "fillWith": "Fill",
+    "always": "Always: report (.html) and config.json",
+    "reportTexts": "Documents per topic in the report",
+    "viewerTexts": "Documents per topic",
+    "viewDataLine": "Chart data",
+    "tablesLine": "Tables",
+    "iramuteqCorpusLine": "Alceste/IRaMuTeQ corpus (.txt)",
+    "documentSetsLine": "All documents, by topic",
+    "txtRaw": "raw .txt",
+    "txtProcessed": "processed .txt",
+    "viewsLine": "Views",
+    "viewsHint": "The tabs open in the app are already checked. Check the others to include them in the viewer.",
+    "viewsLoading": "loading…"
+  },
+  "coherence": {
+    "clearAction": {
+      "matrix": "Clear the matrix",
+      "matrixConfirm": "Delete the {{count}} measurements in the matrix?",
+      "curve": "Clear the curve",
+      "curveConfirm": "Delete the {{count}} measurements in the curve for this window?",
+      "message": "Measuring again redoes the computation.",
+      "ok": "Delete"
+    },
+    "help": {
+      "source": {
+        "what": "Defines which list of characteristic terms of each topic will be evaluated.\nN-TF-IDF: terms with the highest mean TF-IDF within the topic.\nN-Simi: terms closest to the topic centroid in the semantic space.\nχ²: terms statistically overrepresented in the topic.\nExternal vocabularies: topics generated outside the app on the same database (for example, the specific vocabulary of the IRaMuTeQ classes)."
+      },
+      "metric": {
+        "what": "Defines how to measure whether the terms of a topic tend to appear together. Values from different metrics are not comparable.\nC_V: combines a sliding window, normalized mutual information and cosine similarity.\nC_NPMI and C_UCI: use co-occurrence in a window, are more demanding and can show negative values.\nU_MASS: measures co-occurrence in the whole document."
+      },
+      "topN": {
+        "what": "Defines how many terms of each topic enter the computation. Few terms evaluate only the most characteristic terms of the topic and tend to result in higher scores."
+      },
+      "window": {
+        "what": "Defines the size of the neighborhood of terms around a word used to evaluate co-occurrences. In 'default', each metric uses gensim's initial settings (110 terms for C_V, 10 for C_NPMI and C_UCI); U_MASS ignores this parameter."
+      }
+    },
+    "form": {
+      "evaluatedVocabulary": "Evaluated vocabulary",
+      "metric": "Coherence metric",
+      "topNWords": "Terms per topic",
+      "contextWindow": "Context window",
+      "windowDefaultValue": "default",
+      "windowDefaultOne": "default: {{n}}",
+      "windowDefaultAll": "default: C_V 110 · others 10",
+      "allSources": "All",
+      "allMetrics": "All",
+      "chi2FirstRun": "the first χ² run computes the chi-square before measuring",
+      "measuring": "measuring the co-occurrence of the terms in the corpus",
+      "evaluating": "Evaluating…",
+      "evaluateCombinations": "Evaluate {{count}} combinations",
+      "evaluate": "Evaluate coherence",
+      "runModelingFirst": "Run the modeling first",
+      "runModelingNote": "Run the modeling to evaluate the coherence of the topics. Running it again deletes the previous evaluations.",
+      "frozenByRefine": "Evaluation frozen by the Step 07 refinement",
+      "needsUnigrams": "Coherence needs unigrams in the vocabulary",
+      "missingSet": "external set unavailable"
+    },
+    "sweepFailures": "{{failed}} of {{total}} combinations could not be evaluated. The first: {{first}}",
+    "note": {
+      "partitions": "{{fontes}} · the number of topics can affect the scores, and partitions of different sizes are not directly comparable",
+      "partitionItem_one": "{{source}}: {{count}} topic",
+      "partitionItem_other": "{{source}}: {{count}} topics",
+      "refinedRuns": "One or more runs were measured on the already refined model and do not describe the initial model. Run the modeling again.",
+      "frozenNote": "Step 07 refined the topics and the initial model is no longer available. The existing evaluations describe the initial solution; coherence and diversity of the final model can be evaluated in Step 08.",
+      "needsUnigramsNote": "Coherence measures co-occurrence between single words, but Step 03 extracted only n-grams of {{min}} to {{max}} words. To evaluate, start the n-gram range at 1."
+    },
+    "detail": {
+      "reusedFrom": {
+        "matriz": "reused from the matrix",
+        "curva": "reused from the curve by N"
+      },
+      "runInfo": "{{source}} · {{metric}} · {{words}} terms · window {{window}}",
+      "evaluatedWith": "{{title}}\n\nEvaluated with: {{words}}",
+      "notMeasured": "not measured",
+      "topic": "topic",
+      "score": "score"
+    },
+    "matrix": {
+      "params": "{{topN}} terms per topic · window {{window}}",
+      "vocabulary": "vocabulary",
+      "coherence": "coherence",
+      "sortByMetric": "Sort the vocabularies by {{metric}}",
+      "best": "best in the column",
+      "diffToBest": "{{diff}} relative to the best ({{source}})",
+      "diversity": "diversity",
+      "diversityHint": "Proportion of distinct terms among the first N of all topics. It ranges from 0 (topics repeat the same terms) to 1 (no term repeats).",
+      "cellInfo": "{{words}} terms · window {{window}}",
+      "classified": "{{pct}}% of the documents classified",
+      "irboHint": "Inverted Rank-Biased Overlap: 1 minus the mean overlap between the term lists of each pair of topics, with more weight on the first terms. It ranges from 0 (identical lists) to 1 (no term in common).",
+      "externalClassified": "Classified share provided at import: {{pct}}%",
+      "externalClassifiedNone": "Classified share not provided at import",
+      "notEvaluated": "not evaluated",
+      "fewerWordsNote": "* evaluated with fewer terms than the requested N: the smallest topic of the vocabulary does not have enough terms."
+    },
+    "emptyIntro": "Choose the vocabulary and the metric, then click “Evaluate coherence”",
+    "emptyFinal": ", measured on the current model.",
+    "emptyInitial": ", measured on the initial model.",
+    "clickCell": "Click a table cell to see the score of each topic.",
+    "menu": {
+      "title": "More coherence actions",
+      "importTip": "Import external topics (.csv, .tsv, .txt)",
+      "manage": "Manage external topics…"
+    },
+    "curve": {
+      "tab": {
+        "matrix": "Matrix",
+        "curve": "Curve by N"
+      },
+      "form": {
+        "nLabel": "N of terms",
+        "mode": {
+          "curta": "3 · 4 · 5 · … · 10",
+          "longa": "5 · 10 · 15 · 20",
+          "avulso": "Single N"
+        },
+        "evaluateMeasurements": "Evaluate {{count}} measurements"
+      },
+      "help": {
+        "series": {
+          "what": "Defines the values of N (terms per topic) at which each vocabulary is evaluated.\n3 to 10: fits within the terms per topic extracted by default in Step 06 and suits small topics.\n5 · 10 · 15 · 20: requires 20 terms per topic in Step 06.\nSingle N: each evaluation adds the chosen N."
+        }
+      },
+      "view": {
+        "coerencia": "Coherence",
+        "diversidade": "Diversity"
+      },
+      "axisN": "Topic cardinality (N)",
+      "params": "window {{window}}",
+      "table": {
+        "removeN": "Remove N = {{n}} from the curve",
+        "meanShort": "mean",
+        "mean": "mean (N = {{valores}})",
+        "meanNone": "mean · no common N"
+      },
+      "note": {
+        "stops": "{{source}}: the smallest topic has {{n}} terms · the line stops at {{n}}",
+        "aboveTopN": "the vocabularies have {{max}} terms · to measure {{valores}}, increase Step 06 › Terms per topic"
+      },
+      "empty": "Choose the vocabulary and the metric and click “Evaluate”. Each measurement adds a point to the curve.",
+      "notMeasured": "Nothing measured with this vocabulary, this metric and this window.",
+      "fileCoherence": "coherence-curve",
+      "fileDiversity": "diversity-curve"
+    },
+    "external": {
+      "title": "Import external topics",
+      "reading": "Reading the file and evaluating the terms in the corpus…",
+      "import": "Import",
+      "importing": "Importing…",
+      "format": "Format",
+      "name": "Name",
+      "classified": "Classified share (%)",
+      "optional": "optional",
+      "manageTitle": "External topics",
+      "none": "No set imported.",
+      "file": "file",
+      "colTopics": "topics",
+      "classifiedShort": "classified share",
+      "delete": "Delete",
+      "deleteConfirm": "The runs and curve points of {{name}} are removed from Steps 06 and 08.",
+      "close": "Close",
+      "colTopic": "topic",
+      "colTerms": "terms · original → evaluated",
+      "colCoverage": "coverage",
+      "formats": {
+        "iramuteq": "IRaMuTeQ · chisqtable.csv",
+        "csv_largo": "CSV · one column per topic",
+        "csv_longo": "CSV · topic, term and weight",
+        "txt": "TXT · one topic per line"
+      },
+      "status": {
+        "line_one": "{{count}} topic · coverage {{coverage}}",
+        "line_other": "{{count}} topics · coverage {{coverage}}",
+        "stopword": "removed as a stopword by the project's preprocessing",
+        "fora": "does not appear in the processed corpus",
+        "ngrama": "has more than one word · coherence measures single terms"
+      },
+      "help": {
+        "format": {
+          "what": "Defines how the file organizes the topics. The format is detected automatically.\nIRaMuTeQ: the CHD chisqtable.csv; the forms with χ² above 3.84 are kept, without the variables.\nColumn CSV: each column is a topic, with the name in the header.\nRow CSV: topic, term and, if present, weight.\nTXT: one topic per line, terms separated by comma, semicolon or space."
+        },
+        "classified": {
+          "what": "Percentage of documents that another software classified (in IRaMuTeQ, the CHD classified share). It does not affect the score, but it goes along with the report."
+        }
+      }
+    },
+    "download": {
+      "what": "Coherence",
+      "all": "All (.zip)",
+      "allTip": "The two charts (coherence and diversity) in PNG and SVG, as on screen, and the spreadsheet on screen",
+      "vocabularies": "Vocabularies (.zip)",
+      "vocabulariesTip": "The term lists of the topics, one CSV per vocabulary, in the format the external topics import reads"
+    }
+  },
+  "texts": {
+    "less": "− less",
+    "scoreLine": "N-TF-IDF {{tfidf}} · N-Simi {{simi}} · χ² {{chi2}} · score {{score}}",
+    "tfidfLine": "tfidf {{tfidf}}",
+    "searchPlaceholder": "search the documents…",
+    "searching": "searching…",
+    "loading": "loading…",
+    "loadingTexts": "Loading the documents…",
+    "packageSample": "package sample · the {{n}} highest-scoring documents, out of {{total}} in the topic; the counts refer to the sample",
+    "matchCount_one": "{{count}} document with this search",
+    "matchCount_other": "{{count}} documents with this search",
+    "empty": "No document found.",
+    "emptySearch": "No document found for this search.",
+    "outOfWindow": "outside the window"
+  },
+  "corpus": {
+    "summary_one": "{{count}} text in the corpus",
+    "summary_other": "{{count}} texts in the corpus",
+    "searchPlaceholder": "search the corpus…",
+    "loading": "Loading the corpus…",
+    "matchCount_one": "{{count}} text with this search",
+    "matchCount_other": "{{count}} texts with this search",
+    "empty": "No text in the corpus.",
+    "emptySearch": "No text found for this search.",
+    "textN": "Text {{n}}",
+    "docCount_one": "{{count}} document",
+    "docCount_other": "{{count}} documents",
+    "excluded": "no vocabulary",
+    "excludedTitle": "Document excluded in Step 03 for having no valid vocabulary. It did not enter the modeling.",
+    "openTopic": "Open {{topic}}",
+    "compositionAria": "Composition of the text by topic",
+    "compositionPct": "{{pct}}%",
+    "goTo": "go to",
+    "goToPlaceholder": "no.",
+    "filteredCount_one": "{{count}} text in this selection",
+    "filteredCount_other": "{{count}} texts in this selection",
+    "filter": {
+      "open": "Filter the corpus",
+      "openActive": "Filter active",
+      "title": "Filter the corpus",
+      "topics": "Topics present",
+      "topicsHint": "With more than one topic checked, the text must have at least one document of each.",
+      "docs": "Documents of the text",
+      "docsHint": "Empty field: no limit.",
+      "docsMin": "from",
+      "docsMax": "to",
+      "docsMaxHint": "maximum in the corpus: {{n}}",
+      "diversity": "Topic diversity",
+      "diversityAny": "Any text",
+      "diversitySingle": "Only texts of a single topic",
+      "diversityMulti": "Only texts with more than one topic",
+      "variables": "Context variables",
+      "variablesHint": "Within a variable, one of the checked values is enough. Across variables, all must be met.",
+      "present": "present",
+      "truncated": "Only the most frequent values are shown",
+      "clear": "Clear",
+      "cancel": "Cancel",
+      "apply": "Apply"
+    }
+  },
+  "catalogo": {
+    "open": "Open result",
+    "stateOpen": "open",
+    "stateHidden": "hidden",
+    "close": "Hide {{nome}}",
+    "items": {
+      "topicNetwork": {
+        "name": "Topic network",
+        "desc": "Topics linked by the similarity between them, with the terms and variables overrepresented in each."
+      },
+      "dendrogram": {
+        "name": "Dendrogram",
+        "desc": "Tree of closeness between the topics; with merging, also the pre-merge tree."
+      },
+      "semanticMap": {
+        "name": "Semantic map",
+        "desc": "Documents, topics, terms and variables in the same semantic space, in 2D or 3D."
+      },
+      "ac": {
+        "name": "Correspondence Analysis (CA)",
+        "desc": "Topics, terms and variables projected on the same factorial plane."
+      },
+      "timeSeries": {
+        "name": "Time series",
+        "desc": "Frequency of each topic along the temporal variable."
+      },
+      "wordNetwork": {
+        "name": "Corpus word network",
+        "desc": "Terms of the corpus linked by NPMI, Jaccard, co-occurrence or semantic similarity."
+      },
+      "chi2": {
+        "name": "Statistical associations (χ²)",
+        "desc": "All associations tested between topics and terms or variables, in a table."
+      },
+      "coherence": {
+        "name": "Coherence and diversity",
+        "desc": "Evaluation of the topics of the final model: co-occurrence of the terms of each topic and difference between the lists."
+      },
+      "corpus": {
+        "name": "Text corpus",
+        "desc": "The whole corpus in its original order, with each document in the color of its topic."
+      },
+      "profile": {
+        "name": "Profile",
+        "desc": "Characteristic vocabulary of the topic, variables associated with it, and underrepresented terms and variables."
+      },
+      "topicWordNetwork": {
+        "name": "Topic word network",
+        "desc": "Terms of the topic linked by NPMI, Jaccard, co-occurrence or semantic similarity."
+      },
+      "wordCloud": {
+        "name": "Word cloud",
+        "desc": "Characteristic terms of the topic, sized in proportion to N-TF-IDF."
+      },
+      "texts": {
+        "name": "Characteristic documents",
+        "desc": "Documents of the topic, from most to least representative, with the characteristic terms marked."
+      }
+    },
+    "unavailable": {
+      "timeSeries": "Unavailable: no variable marked as temporal in Step 01.",
+      "ac": "Unavailable: CA does not apply to a multilingual corpus."
+    },
+    "hide": {
+      "title": "Hide {{nome}}?",
+      "message": "The result stays in the project and can be reopened with the +.",
+      "ok": "Hide",
+      "dontAsk": "Do not ask again in this session"
+    },
+    "empty": "No tab open. Open a result with the +"
+  }
+}

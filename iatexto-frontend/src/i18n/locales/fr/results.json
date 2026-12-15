@@ -1,0 +1,565 @@
+{
+  "maskPill": {
+    "kicker": "masque",
+    "title": "Masque d'étiquettes actif. Les exportations suivent le masque.",
+    "original": "Original",
+    "editHint": "Modifier à l'Étape 07"
+  },
+  "standalone": {
+    "exportedProjectName": "Projet exporté",
+    "corruptTitle": "Paquet de résultats corrompu",
+    "corruptText": "Les données de l'analyse sont introuvables dans ce fichier. Ouvrez le fichier <code>{{file}}</code> depuis le paquet exporté par IATexto, et non une copie isolée."
+  },
+  "textMarks": {
+    "chi2": "χ² (gras)",
+    "simi": "N-Simi (italique)",
+    "tfidf": "N-TF-IDF (souligné)",
+    "highlightLabel": "mettre en évidence :",
+    "highlightTitle": "Colore le fond selon le nombre de critères qui marquent le même terme comme caractéristique du thème.",
+    "highlightAria": "Mettre en évidence par convergence des critères"
+  },
+  "tabs": {
+    "topicNetwork": "Réseau de thèmes",
+    "semanticMap": "Carte sémantique",
+    "correspondence": "AC",
+    "wordNetwork": "Réseau de mots",
+    "chi2": "χ²",
+    "topicCoherence": "Évaluation",
+    "profile": "Profil",
+    "associatedVariables": "Variables associées",
+    "representativeTexts": "Documents",
+    "wordCloud": "Nuage de mots",
+    "corpus": "Corpus",
+    "underrepresented": "Sous-représentés"
+  },
+  "header": {
+    "kicker": "Étape 08 · Résultats",
+    "about": "Explore le modèle final. La vue d'ensemble réunit les visualisations du corpus et des thèmes ensemble. Le thème en détail montre le vocabulaire, les variables associées et les documents caractéristiques.",
+    "updatingModel": "mise à jour du modèle avec la configuration actuelle…",
+    "waitingModeling": "en attente de la modélisation de l'Étape 06",
+    "loadingTopics": "chargement des thèmes…",
+    "loadFailed": "échec du chargement",
+    "topicDocs": "<b>{{docs}}</b>/{{total}} · <b>{{pct}} %</b>",
+    "topicDocsTip": "Pourcentage de documents du thème parmi les documents classés"
+  },
+  "rail": {
+    "overview": "Principal",
+    "overviewSub": "{{count}} thèmes · {{pct}} %",
+    "chooseTopic": "Choisissez un thème dans le panneau de gauche pour voir cette visualisation.",
+    "filter": "filtrer par étiquette ou terme",
+    "filterCount": "{{shown}} sur {{total}}",
+    "clearFilter": "Effacer le filtre",
+    "filterNone": "aucun thème avec ce terme",
+    "rename": "Renommer (double-clic)",
+    "renameInMask": "Renommer dans le masque {{name}} (double-clic)",
+    "renameEmpty": "vide revient à l'étiquette automatique",
+    "renameEmptyMask": "vide revient à l'étiquette de l'Original",
+    "renameStale": "Masque obsolète · revoyez-le à l'Étape 07"
+  },
+  "misc": {
+    "clear": "effacer",
+    "allMasculine": "tous"
+  },
+  "semanticMapConfig": {
+    "fit": "Ajustement de la carte",
+    "samplePerTopic": "% de documents par thème"
+  },
+  "afcConfig": {
+    "title": "Configuration de l'AC",
+    "display": "Afficher",
+    "reduceExtremes": "Compresser les extrêmes (log)",
+    "metadataVariables": "Variables",
+    "showOnPlane": "Afficher sur le plan",
+    "topN": "Maximum de variables (0 = toutes)",
+    "contingency": "Contingence (N)",
+    "caFit": "Ajustement de l'AC",
+    "minWordPresence": "Présence minimale du terme (documents)",
+    "minWordPresenceHint": "Seul champ qui refait le calcul. Les autres filtrent ce qui a déjà été calculé.",
+    "no3dHint": "La 3D nécessite un troisième axe, qui n'existe qu'à partir de 4 thèmes.",
+    "fontSize": "Taille de police (px)",
+    "min": "Minimum",
+    "max": "Maximum",
+    "circleLabels": "Étiquettes ○"
+  },
+  "timeSeriesConfig": {
+    "title": "Configuration de la série temporelle",
+    "dateFormat": "Format de date",
+    "formatDetected": "{{formato}} · identifié",
+    "grouping": "Regroupement",
+    "groupingAuto": "Automatique (calendrier)",
+    "groupingManual": "Intervalles de même durée",
+    "groupingByCount": "Intervalles avec le même nombre de documents",
+    "groupingEach": "Un point par valeur",
+    "bins": "Intervalles",
+    "binsZero": " · 0 = un point par date",
+    "topNTopics": "Maximum de thèmes (0 = tous)",
+    "axisLabels": "Étiquettes de l'axe",
+    "axisLabelsStart": "Début de la période",
+    "axisLabelsInterval": "Intervalle incliné",
+    "selectSpecificTopics": "Sélectionner des thèmes précis",
+    "topicsToShow": "Thèmes à afficher"
+  },
+  "dendrogramConfig": {
+    "title": "Configuration du dendrogramme",
+    "titleDims": "Taille du dendrogramme",
+    "crop": "Découpage",
+    "allTopics": "Tous les thèmes",
+    "topN": "Maximum de thèmes"
+  },
+  "wordcloudConfig": {
+    "title": "Configuration du nuage",
+    "shape": "Forme",
+    "shapes": {
+      "retangulo": "Rectangle",
+      "circulo": "Cercle"
+    },
+    "sizePx": "Taille (px)",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "diameter": "Diamètre",
+    "maxTerms": "Maximum de termes (5–100)",
+    "layout": "Disposition (0–1)",
+    "sizeContrast": "Contraste",
+    "horizontal": "Horizontaux"
+  },
+  "sections": {
+    "topicNetwork": {
+      "configure": "Configurer le réseau de thèmes",
+      "help": {
+        "what": "Thèmes, termes caractéristiques et variables associées dans une représentation en réseau.\nLien entre thèmes : similarité entre les centroïdes.\nLien entre thème et terme : score du terme dans le vocabulaire caractéristique, la moyenne de N-TF-IDF, N-Simi et χ².\nLien entre thème et variable : χ² de l'association, avec la variable surreprésentée dans le thème."
+      }
+    },
+    "dendrogram": {
+      "final": "Final",
+      "preFusion": "Avant la fusion",
+      "tree": "Arbre",
+      "treeChd": "CHD",
+      "treeSimilarity": "Similarité",
+      "treeChdUnavailable": "L'arbre de la CHD ne représente plus les thèmes : il y a eu une fusion en dehors d'une branche entière.",
+      "hintTopN": "{{n}} thèmes",
+      "configure": "Configurer le dendrogramme",
+      "configurePreFusion": "Configurer la taille du dendrogramme avant la fusion",
+      "help": {
+        "what": "Arbre hiérarchique des relations entre les thèmes.\nLe dendrogramme des similarités est construit par la méthode de regroupement UPGMA sur la distance cosinus entre les centroïdes. Les thèmes qui se rejoignent plus à gauche sont plus semblables : chaque jonction se situe à 1 − la similarité moyenne entre les thèmes des deux côtés (0 = identiques, 1 = neutres, jusqu'à 2 = opposés).\nL'arbre de la CHD reflète les divisions de la classification, dans l'ordre où elles ont eu lieu (disponible seulement quand la modélisation a utilisé la CHD).\nAvant la fusion : le modèle antérieur à la fusion de l'Étape 07, avec la numérotation et les étiquettes de ce modèle (disponible seulement quand une opération de fusion est réalisée)."
+      },
+      "preFusionUnavailable": "Sans fusion de thèmes à l'Étape 07, il n'y a pas d'arbre d'avant la fusion."
+    },
+    "resultsMap": {
+      "hint": "échantillon de {{sample}} % des documents",
+      "configure": "Configurer la carte sémantique",
+      "help": {
+        "what": "Documents, thèmes, termes et variables positionnés ensemble dans une projection UMAP des vecteurs de l'Étape 05, en 2D ou 3D. Les cercles de la couleur du thème sont des documents, et les plus petits gris clair sont les non classés ; les cercles foncés sont des termes, de taille selon le N ; les « x » sont des variables ; les boîtes numérotées sont des thèmes. Seuls apparaissent les termes caractéristiques d'un thème. N, F et les formes portent sur les documents classés. Chaque thème et chaque variable se situe à la moyenne des positions de ses documents classés, donc une variable présente dans de nombreux thèmes reste près du centre. La proximité indique un sens voisin, mais elle est approximative. Un double-clic revient à la vue initiale."
+      },
+      "hintExtremes": "extrêmes compressés (log)"
+    },
+    "texts": {
+      "configure": "Configurer les documents caractéristiques",
+      "countLabel": "Quantité par thème dans le paquet exporté",
+      "help": {
+        "what": "Documents du thème, du plus au moins représentatif.\nGras : χ².\nItalique : N-Simi.\nSouligné : N-TF-IDF.\nLe fond plus marqué signale les termes inclus dans le vocabulaire caractéristique par les trois critères."
+      },
+      "title": "Documents caractéristiques"
+    },
+    "wordcloud": {
+      "hint": "taille = N-TF-IDF · couleur = convergence entre méthodes",
+      "configure": "Configurer le nuage",
+      "help": {
+        "what": "Termes des trois listes du thème, de taille proportionnelle au N-TF-IDF. La couleur indique la convergence entre les trois méthodes (N-TF-IDF, N-Simi et χ²)."
+      }
+    },
+    "afc": {
+      "title": "Analyse des correspondances (AC)",
+      "hintPresence": "présence ≥ {{n}}",
+      "configure": "Configurer l'AC",
+      "prompt": "Configurez les paramètres de l'analyse des correspondances avant de l'exécuter.",
+      "help": {
+        "what": "Thèmes, termes et variables projetés sur le même plan. Les axes sont calculés uniquement avec les termes, et les variables sont supplémentaires."
+      },
+      "helpViewer": {
+        "what": "Thèmes, termes et variables projetés sur le même plan. Les axes sont calculés uniquement avec les termes, et les variables sont supplémentaires."
+      }
+    },
+    "timeSeries": {
+      "hintAuto": "regroupement automatique",
+      "hintNoBinning": "un point par date",
+      "hintBins": "{{n}} intervalles",
+      "hintSelectedTopics_one": "{{count}} thème",
+      "hintSelectedTopics_other": "{{count}} thèmes",
+      "configure": "Configurer la série temporelle",
+      "prompt": "Configurez les paramètres de la série temporelle avant de l'exécuter.",
+      "absolute": "Absolues",
+      "relative": "Relatives",
+      "tipPoint": "Infobulle par point",
+      "tipPeriod": "Infobulle par période",
+      "help": {
+        "what": "Fréquence de chaque thème au fil du temps, selon la variable temporelle définie à l'Étape 01. Les documents sans date reconnaissable ne sont pas pris en compte.\nAbsolues : nombre de documents par période.\nRelatives : proportion sur le total de la période, pour comparer des périodes de tailles différentes."
+      }
+    },
+    "chi2": {
+      "title": "Associations statistiques (χ²)",
+      "help": {
+        "what": "Toutes les associations entre thèmes et termes ou variables, en tableau.\nLes scores χ² positifs indiquent une surreprésentation dans le thème ; négatifs, une sous-représentation. Au-dessus de 3,841, l'association est considérée comme significative (p < 0,05).\nLa contingence indique le nombre de documents avec chaque caractéristique dans le thème."
+      }
+    },
+    "coherence": {
+      "help": {
+        "what": "Degré auquel les termes de chaque thème apparaissent ensemble dans le corpus, mesuré sur le modèle final, après le raffinement."
+      }
+    },
+    "corpus": {
+      "help": {
+        "what": "Le corpus entier dans l'ordre original, chaque document étant présenté avec la couleur de son thème. Les extraits en gris sont restés sans vocabulaire et ne sont pas entrés dans le modèle."
+      },
+      "title": "Corpus textuel"
+    },
+    "profile": {
+      "help": {
+        "what": "Termes et variables surreprésentés dans le thème, avec une association significative et au moins 2 documents du thème, et, à part, les sous-représentés."
+      }
+    }
+  },
+  "export": {
+    "trigger": "Exporter le paquet de résultats",
+    "sizeWarning": "Paquet volumineux : les réseaux de mots représentent environ {{mb}} Mo dans le visualiseur, qui peut être lent à ouvrir. Supprimez des réseaux ou réduisez le nombre de termes pour diminuer la taille.",
+    "wait": "Génération…",
+    "packageTitle": "Paquet de résultats",
+    "downloadPackage": "Télécharger le paquet",
+    "presetFull": "Complet",
+    "presetFullDesc": "Visualiseur interactif, rapport, tableaux et corpus Alceste/IRaMuTeQ.",
+    "presetViz": "Visualisations seulement",
+    "presetVizDesc": "Rapport et visualiseur interactif (réseaux, graphiques et tableaux du modèle).",
+    "presetTables": "Tableaux seulement",
+    "presetTablesDesc": "Rapport, feuilles de calcul (base classée, liste des thèmes, vocabulaire, χ², contingence) avec copie en CSV et corpus Alceste/IRaMuTeQ.",
+    "interactiveViewer": "Visualiseur interactif (.html)",
+    "iramuteqText": "Texte",
+    "iramuteqRawText": "brut",
+    "iramuteqProcessedText": "traité",
+    "iramuteqTextWhat": "Brut : enregistre chaque document tel qu'il a été segmenté.\nTraité : enregistre le texte après l'Étape 03, en minuscules, sans mots vides, lemmatisé et sans n-grammes.",
+    "textsPerTopicReportHint": "0 omet le bloc de documents du rapport.",
+    "textsPerTopicViewerHint": "Échantillon fixe de documents intégré au HTML.",
+    "fillWith": "Remplir",
+    "always": "Toujours : rapport (.html) et config.json",
+    "reportTexts": "Documents par thème dans le rapport",
+    "viewerTexts": "Documents par thème",
+    "viewDataLine": "Données des graphiques",
+    "tablesLine": "Tableaux",
+    "iramuteqCorpusLine": "Corpus Alceste/IRaMuTeQ (.txt)",
+    "documentSetsLine": "Tous les documents, par thème",
+    "txtRaw": ".txt brut",
+    "txtProcessed": ".txt traité",
+    "viewsLine": "Vues",
+    "viewsHint": "Les onglets ouverts dans l'application sont déjà cochés. Cochez les autres pour les inclure dans le visualiseur.",
+    "viewsLoading": "chargement…"
+  },
+  "coherence": {
+    "clearAction": {
+      "matrix": "Effacer la matrice",
+      "matrixConfirm": "Effacer les {{count}} mesures de la matrice ?",
+      "curve": "Effacer la courbe",
+      "curveConfirm": "Effacer les {{count}} mesures de la courbe dans cette fenêtre ?",
+      "message": "Mesurer à nouveau refait le calcul.",
+      "ok": "Effacer"
+    },
+    "help": {
+      "source": {
+        "what": "Définit quelle liste de termes caractéristiques de chaque thème sera évaluée.\nN-TF-IDF : termes ayant le TF-IDF moyen le plus élevé dans le thème.\nN-Simi : termes les plus proches du centroïde du thème dans l'espace sémantique.\nχ² : termes statistiquement surreprésentés dans le thème.\nVocabulaires externes : thèmes générés hors de l'application sur la même base (par exemple, le vocabulaire spécifique des classes d'IRaMuTeQ)."
+      },
+      "metric": {
+        "what": "Définit comment mesurer si les termes d'un thème ont tendance à apparaître ensemble. Les valeurs de métriques différentes ne sont pas comparables.\nC_V : combine fenêtre glissante, information mutuelle normalisée et similarité cosinus.\nC_NPMI et C_UCI : utilisent la cooccurrence dans une fenêtre, sont plus exigeantes et peuvent présenter des valeurs négatives.\nU_MASS : mesure la cooccurrence dans le document entier."
+      },
+      "topN": {
+        "what": "Définit combien de termes de chaque thème entrent dans le calcul. Peu de termes n'évaluent que les termes les plus caractéristiques du thème et tendent à donner des scores plus élevés."
+      },
+      "window": {
+        "what": "Définit la taille du voisinage de termes autour d'un mot pour évaluer les cooccurrences. En « par défaut », chaque métrique utilise les réglages initiaux de gensim (110 termes pour C_V, 10 pour C_NPMI et C_UCI) ; U_MASS ignore ce paramètre."
+      }
+    },
+    "form": {
+      "evaluatedVocabulary": "Vocabulaire évalué",
+      "metric": "Métrique de cohérence",
+      "topNWords": "Termes par thème",
+      "contextWindow": "Fenêtre de contexte",
+      "windowDefaultValue": "par défaut",
+      "windowDefaultOne": "par défaut : {{n}}",
+      "windowDefaultAll": "par défaut : C_V 110 · autres 10",
+      "allSources": "Tous",
+      "allMetrics": "Toutes",
+      "chi2FirstRun": "la première série de χ² calcule le khi-deux avant de mesurer",
+      "measuring": "mesure de la cooccurrence des termes dans le corpus",
+      "evaluating": "Évaluation…",
+      "evaluateCombinations": "Évaluer {{count}} combinaisons",
+      "evaluate": "Évaluer la cohérence",
+      "runModelingFirst": "Exécutez d'abord la modélisation",
+      "runModelingNote": "Exécutez la modélisation pour évaluer la cohérence des thèmes. L'exécuter à nouveau efface les évaluations précédentes.",
+      "frozenByRefine": "Évaluation figée par le raffinement de l'Étape 07",
+      "needsUnigrams": "La cohérence a besoin d'unigrammes dans le vocabulaire",
+      "missingSet": "ensemble externe indisponible"
+    },
+    "sweepFailures": "{{failed}} combinaisons sur {{total}} n'ont pas pu être évaluées. La première : {{first}}",
+    "note": {
+      "partitions": "{{fontes}} · le nombre de thèmes peut influer sur les scores, et des partitions de tailles différentes ne se comparent pas directement",
+      "partitionItem_one": "{{source}} : {{count}} thème",
+      "partitionItem_other": "{{source}} : {{count}} thèmes",
+      "refinedRuns": "Une ou plusieurs séries ont été mesurées sur le modèle déjà affiné et ne décrivent pas le modèle initial. Exécutez à nouveau la modélisation.",
+      "frozenNote": "L'Étape 07 a affiné les thèmes et le modèle initial n'est plus disponible. Les évaluations existantes décrivent la solution initiale ; la cohérence et la diversité du modèle final peuvent être évaluées à l'Étape 08.",
+      "needsUnigramsNote": "La cohérence mesure la cooccurrence entre mots isolés, mais l'Étape 03 n'a extrait que des n-grammes de {{min}} à {{max}} mots. Pour évaluer, commencez la plage de n-grammes à 1."
+    },
+    "detail": {
+      "reusedFrom": {
+        "matriz": "réutilisée de la matrice",
+        "curva": "réutilisée de la courbe par N"
+      },
+      "runInfo": "{{source}} · {{metric}} · {{words}} termes · fenêtre {{window}}",
+      "evaluatedWith": "{{title}}\n\nÉvalué avec : {{words}}",
+      "notMeasured": "hors de la mesure",
+      "topic": "thème",
+      "score": "score"
+    },
+    "matrix": {
+      "params": "{{topN}} termes par thème · fenêtre {{window}}",
+      "vocabulary": "vocabulaire",
+      "coherence": "cohérence",
+      "sortByMetric": "Trier les vocabulaires par {{metric}}",
+      "best": "meilleur de la colonne",
+      "diffToBest": "{{diff}} par rapport au meilleur ({{source}})",
+      "diversity": "diversité",
+      "diversityHint": "Proportion de termes distincts parmi les N premiers de tous les thèmes. Va de 0 (les thèmes répètent les mêmes termes) à 1 (aucun terme ne se répète).",
+      "cellInfo": "{{words}} termes · fenêtre {{window}}",
+      "classified": "{{pct}} % des documents classés",
+      "irboHint": "Inverted Rank-Biased Overlap : 1 moins le recouvrement moyen entre les listes de termes de chaque paire de thèmes, avec plus de poids pour les premiers termes. Va de 0 (listes identiques) à 1 (aucun terme en commun).",
+      "externalClassified": "Taux de classement indiqué à l'importation : {{pct}} %",
+      "externalClassifiedNone": "Taux de classement non indiqué à l'importation",
+      "notEvaluated": "non évalué",
+      "fewerWordsNote": "* évalué avec moins de termes que le N demandé : le plus petit thème du vocabulaire n'a pas assez de termes."
+    },
+    "emptyIntro": "Choisissez le vocabulaire et la métrique, puis cliquez sur « Évaluer la cohérence »",
+    "emptyFinal": ", mesurée sur le modèle actuel.",
+    "emptyInitial": ", mesurée sur le modèle initial.",
+    "clickCell": "Cliquez sur une cellule du tableau pour voir le score de chaque thème.",
+    "menu": {
+      "title": "Plus d'actions de cohérence",
+      "importTip": "Importer des thèmes externes (.csv, .tsv, .txt)",
+      "manage": "Gérer les thèmes externes…"
+    },
+    "curve": {
+      "tab": {
+        "matrix": "Matrice",
+        "curve": "Courbe par N"
+      },
+      "form": {
+        "nLabel": "N de termes",
+        "mode": {
+          "curta": "3 · 4 · 5 · … · 10",
+          "longa": "5 · 10 · 15 · 20",
+          "avulso": "N isolé"
+        },
+        "evaluateMeasurements": "Évaluer {{count}} mesures"
+      },
+      "help": {
+        "series": {
+          "what": "Définit les valeurs de N (termes par thème) pour lesquelles chaque vocabulaire est évalué.\n3 à 10 : tient dans les termes par thème extraits par défaut à l'Étape 06 et convient aux petits thèmes.\n5 · 10 · 15 · 20 : exige 20 termes par thème à l'Étape 06.\nN isolé : chaque évaluation ajoute le N choisi."
+        }
+      },
+      "view": {
+        "coerencia": "Cohérence",
+        "diversidade": "Diversité"
+      },
+      "axisN": "Cardinalité du thème (N)",
+      "params": "fenêtre {{window}}",
+      "table": {
+        "removeN": "Retirer N = {{n}} de la courbe",
+        "meanShort": "moyenne",
+        "mean": "moyenne (N = {{valores}})",
+        "meanNone": "moyenne · sans N commun"
+      },
+      "note": {
+        "stops": "{{source}} : le plus petit thème a {{n}} termes · la ligne s'arrête à {{n}}",
+        "aboveTopN": "les vocabulaires ont {{max}} termes · pour mesurer {{valores}}, augmentez Étape 06 › Termes par thème"
+      },
+      "empty": "Choisissez le vocabulaire et la métrique et cliquez sur « Évaluer ». Chaque mesure ajoute un point à la courbe.",
+      "notMeasured": "Rien n'a été mesuré avec ce vocabulaire, cette métrique et cette fenêtre.",
+      "fileCoherence": "courbe-coherence",
+      "fileDiversity": "courbe-diversite"
+    },
+    "external": {
+      "title": "Importer des thèmes externes",
+      "reading": "Lecture du fichier et évaluation des termes dans le corpus…",
+      "import": "Importer",
+      "importing": "Importation…",
+      "format": "Format",
+      "name": "Nom",
+      "classified": "Taux de classement (%)",
+      "optional": "facultatif",
+      "manageTitle": "Thèmes externes",
+      "none": "Aucun ensemble importé.",
+      "file": "fichier",
+      "colTopics": "thèmes",
+      "classifiedShort": "taux de classement",
+      "delete": "Supprimer",
+      "deleteConfirm": "Les séries et les points de courbe de {{name}} sont retirés des Étapes 06 et 08.",
+      "close": "Fermer",
+      "colTopic": "thème",
+      "colTerms": "termes · original → évalué",
+      "colCoverage": "couverture",
+      "formats": {
+        "iramuteq": "IRaMuTeQ · chisqtable.csv",
+        "csv_largo": "CSV · une colonne par thème",
+        "csv_longo": "CSV · thème, terme et poids",
+        "txt": "TXT · un thème par ligne"
+      },
+      "status": {
+        "line_one": "{{count}} thème · couverture {{coverage}}",
+        "line_other": "{{count}} thèmes · couverture {{coverage}}",
+        "stopword": "retiré comme mot vide par le prétraitement du projet",
+        "fora": "n'apparaît pas dans le corpus traité",
+        "ngrama": "a plus d'un mot · la cohérence mesure des termes isolés"
+      },
+      "help": {
+        "format": {
+          "what": "Définit comment le fichier organise les thèmes. Le format est détecté automatiquement.\nIRaMuTeQ : le chisqtable.csv de la CHD ; sont retenues les formes avec un χ² supérieur à 3,84, sans les variables.\nCSV en colonnes : chaque colonne est un thème, avec le nom dans l'en-tête.\nCSV en lignes : thème, terme et, le cas échéant, poids.\nTXT : un thème par ligne, termes séparés par une virgule, un point-virgule ou une espace."
+        },
+        "classified": {
+          "what": "Pourcentage de documents qu'un autre logiciel a classés (dans IRaMuTeQ, le taux de classement de la CHD). N'influe pas sur le score, mais accompagne le rapport."
+        }
+      }
+    },
+    "download": {
+      "what": "Cohérence",
+      "all": "Tout (.zip)",
+      "allTip": "Les deux graphiques (cohérence et diversité) en PNG et SVG, comme à l'écran, et la feuille de calcul de l'écran",
+      "vocabularies": "Vocabulaires (.zip)",
+      "vocabulariesTip": "Les listes de termes des thèmes, un CSV par vocabulaire, au format que lit l'importation de thèmes externes"
+    }
+  },
+  "texts": {
+    "less": "− moins",
+    "scoreLine": "N-TF-IDF {{tfidf}} · N-Simi {{simi}} · χ² {{chi2}} · score {{score}}",
+    "tfidfLine": "tfidf {{tfidf}}",
+    "searchPlaceholder": "rechercher dans les documents…",
+    "searching": "recherche…",
+    "loading": "chargement…",
+    "loadingTexts": "Chargement des documents…",
+    "packageSample": "échantillon du paquet · les {{n}} documents au score le plus élevé, sur {{total}} dans le thème ; les comptes portent sur l'échantillon",
+    "matchCount_one": "{{count}} document avec cette recherche",
+    "matchCount_other": "{{count}} documents avec cette recherche",
+    "empty": "Aucun document trouvé.",
+    "emptySearch": "Aucun document trouvé pour cette recherche.",
+    "outOfWindow": "hors de la fenêtre"
+  },
+  "corpus": {
+    "summary_one": "{{count}} texte dans le corpus",
+    "summary_other": "{{count}} textes dans le corpus",
+    "searchPlaceholder": "rechercher dans le corpus…",
+    "loading": "Chargement du corpus…",
+    "matchCount_one": "{{count}} texte avec cette recherche",
+    "matchCount_other": "{{count}} textes avec cette recherche",
+    "empty": "Aucun texte dans le corpus.",
+    "emptySearch": "Aucun texte trouvé pour cette recherche.",
+    "textN": "Texte {{n}}",
+    "docCount_one": "{{count}} document",
+    "docCount_other": "{{count}} documents",
+    "excluded": "sans vocabulaire",
+    "excludedTitle": "Document exclu à l'Étape 03 faute de vocabulaire valide. Il n'est pas entré dans la modélisation.",
+    "openTopic": "Ouvrir {{topic}}",
+    "compositionAria": "Composition du texte par thème",
+    "compositionPct": "{{pct}} %",
+    "goTo": "aller à",
+    "goToPlaceholder": "nº",
+    "filteredCount_one": "{{count}} texte dans cette sélection",
+    "filteredCount_other": "{{count}} textes dans cette sélection",
+    "filter": {
+      "open": "Filtrer le corpus",
+      "openActive": "Filtre actif",
+      "title": "Filtrer le corpus",
+      "topics": "Thèmes présents",
+      "topicsHint": "Avec plus d'un thème coché, le texte doit avoir au moins un document de chacun.",
+      "docs": "Documents du texte",
+      "docsHint": "Champ vide : sans limite.",
+      "docsMin": "de",
+      "docsMax": "à",
+      "docsMaxHint": "maximum dans le corpus : {{n}}",
+      "diversity": "Diversité des thèmes",
+      "diversityAny": "N'importe quel texte",
+      "diversitySingle": "Seulement les textes d'un seul thème",
+      "diversityMulti": "Seulement les textes avec plus d'un thème",
+      "variables": "Variables de contexte",
+      "variablesHint": "Au sein d'une variable, une seule des valeurs cochées suffit. Entre variables, toutes doivent être satisfaites.",
+      "present": "présent",
+      "truncated": "Seules les valeurs les plus fréquentes sont affichées",
+      "clear": "Effacer",
+      "cancel": "Annuler",
+      "apply": "Appliquer"
+    }
+  },
+  "catalogo": {
+    "open": "Ouvrir un résultat",
+    "stateOpen": "ouverte",
+    "stateHidden": "masquée",
+    "close": "Masquer {{nome}}",
+    "items": {
+      "topicNetwork": {
+        "name": "Réseau de thèmes",
+        "desc": "Thèmes reliés par leur similarité, avec les termes et les variables surreprésentés dans chacun."
+      },
+      "dendrogram": {
+        "name": "Dendrogramme",
+        "desc": "Arbre de proximité entre les thèmes ; avec fusion, aussi l'arbre d'avant la fusion."
+      },
+      "semanticMap": {
+        "name": "Carte sémantique",
+        "desc": "Documents, thèmes, termes et variables dans le même espace sémantique, en 2D ou 3D."
+      },
+      "ac": {
+        "name": "Analyse des correspondances (AC)",
+        "desc": "Thèmes, termes et variables projetés sur un même plan factoriel."
+      },
+      "timeSeries": {
+        "name": "Série temporelle",
+        "desc": "Fréquence de chaque thème le long de la variable temporelle."
+      },
+      "wordNetwork": {
+        "name": "Réseau de mots du corpus",
+        "desc": "Termes du corpus reliés par NPMI, Jaccard, cooccurrence ou similarité sémantique."
+      },
+      "chi2": {
+        "name": "Associations statistiques (χ²)",
+        "desc": "Toutes les associations testées entre thèmes et termes ou variables, en tableau."
+      },
+      "coherence": {
+        "name": "Cohérence et diversité",
+        "desc": "Évaluation des thèmes du modèle final : cooccurrence des termes de chaque thème et différence entre les listes."
+      },
+      "corpus": {
+        "name": "Corpus textuel",
+        "desc": "Le corpus entier dans l'ordre original, chaque document dans la couleur de son thème."
+      },
+      "profile": {
+        "name": "Profil",
+        "desc": "Vocabulaire caractéristique du thème, variables qui lui sont associées et termes et variables sous-représentés."
+      },
+      "topicWordNetwork": {
+        "name": "Réseau de mots du thème",
+        "desc": "Termes du thème reliés par NPMI, Jaccard, cooccurrence ou similarité sémantique."
+      },
+      "wordCloud": {
+        "name": "Nuage de mots",
+        "desc": "Termes caractéristiques du thème, de taille proportionnelle au N-TF-IDF."
+      },
+      "texts": {
+        "name": "Documents caractéristiques",
+        "desc": "Documents du thème, du plus au moins représentatif, avec les termes caractéristiques marqués."
+      }
+    },
+    "unavailable": {
+      "timeSeries": "Indisponible : aucune variable marquée comme temporelle à l'Étape 01.",
+      "ac": "Indisponible : l'AC ne s'applique pas à un corpus multilingue."
+    },
+    "hide": {
+      "title": "Masquer {{nome}} ?",
+      "message": "Le résultat reste dans le projet et peut être rouvert par le +.",
+      "ok": "Masquer",
+      "dontAsk": "Ne plus demander pendant cette session"
+    },
+    "empty": "Aucun onglet ouvert. Ouvrez un résultat par le +"
+  }
+}

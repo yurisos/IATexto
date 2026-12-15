@@ -1,0 +1,654 @@
+/* Arquivo gerado a partir das fontes do google/fonts (commit 4662aa00aa3c).
+   Não editar à mão. */
+
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./sans-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./sans-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./sans-400i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./sans-700i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./leitura-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./leitura-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./leitura-400i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./leitura-700i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Leitura";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Marca";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./marca-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Marca";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-serif-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Marca";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-serif-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Marca";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-serif-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./mono-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./mono-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./mono-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./mono-400i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./mono-500i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-arabe-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-400.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./noto-sans-armenio-400.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./mono-600i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./mono-700i.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Rotulo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./rotulo-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Rotulo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Rotulo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Rotulo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+@font-face {
+  font-family: "IATexto Nuvem";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./nuvem-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IATexto Nuvem";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-arabe-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "IATexto Nuvem";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-hebraico-700.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "IATexto Nuvem";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-armenio-700.woff2") format("woff2");
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}

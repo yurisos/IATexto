@@ -1,0 +1,4 @@
+# Scripts de shell com LF sempre, mesmo num checkout do Windows com
+# core.autocrlf: um .sh com CRLF quebra o /bin/sh (ex.: trocar-versao.sh,
+# que o atualizador roda no mac e no Linux).
+*.sh text eol=lf
