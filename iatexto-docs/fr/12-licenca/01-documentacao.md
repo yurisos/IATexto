@@ -23,9 +23,9 @@ Commons Attribution - Pas d'Utilisation Commerciale 4.0 International (CC BY-NC 
 
 - **Attribution.** Mention appropriée de la source, lien vers la licence et indication
   des modifications effectuées, le cas échéant. Forme de la mention : *Sousa, Y. S. O. (2026).
-  Documentation d'IATexto - Analyse de Données Textuelles par Lexicométrie et
+  Documentation d'IATexto : Analyse de Données Textuelles par Lexicométrie et
   Apprentissage Automatique (Version 1.0.0-beta.1). Zenodo. CC BY-NC 4.0.
-  https://doi.org/10.5281/zenodo.25206428*
+  https://doi.org/10.5281/zenodo.25206427*
 - **Pas d'utilisation commerciale.** Le matériel ne peut pas être utilisé à une fin
   principalement destinée à un avantage commercial ou à une compensation monétaire (par
   exemple, dans un cours, un livre ou un produit vendu).

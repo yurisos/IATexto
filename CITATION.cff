@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Ao usar o IATexto, cite o software com a versão usada na análise."
 type: software
-title: "IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina"
+title: "IATexto: Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina"
 version: "1.0.0-beta.1"
 date-released: "2026-12-15"
 authors:

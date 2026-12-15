@@ -23,9 +23,9 @@ Con fines no comerciales:
 
 - **Atribución.** Crédito apropiado, enlace a la licencia e indicación de si
   hubo cambios, si corresponde. Forma de crédito: *Sousa, Y. S. O. (2026).
-  Documentación de IATexto - Análisis de Datos Textuales con Lexicometría y
+  Documentación de IATexto: Análisis de Datos Textuales con Lexicometría y
   Aprendizaje Automático (Versión 1.0.0-beta.1). Zenodo. CC BY-NC 4.0.
-  https://doi.org/10.5281/zenodo.25206428*
+  https://doi.org/10.5281/zenodo.25206427*
 - **No comercial.** El material no se puede usar con una finalidad
   principalmente orientada a la ventaja comercial o a la compensación monetaria (por
   ejemplo, en un curso, libro o producto que se vende).

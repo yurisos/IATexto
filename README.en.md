@@ -1,4 +1,4 @@
-# IATexto - Textual Data Analysis with Lexicometry and Machine Learning
+# IATexto: Textual Data Analysis with Lexicometry and Machine Learning
 
 [Português](README.md) · English · [Español](README.es.md) · [Français](README.fr.md)
 
@@ -78,7 +78,7 @@ and new versions. Details in [Privacy](iatexto-docs/en/13-privacidade.md).
 When reporting an analysis, cite the software with the version used: parameters
 and procedures change between versions.
 
-> Sousa, Y. S. O. (year). *IATexto - Textual Data Analysis with Lexicometry and
+> Sousa, Y. S. O. (year). *IATexto: Textual Data Analysis with Lexicometry and
 > Machine Learning* (Version X.Y.Z) [Computer software].
 > https://iatexto.com.br
 

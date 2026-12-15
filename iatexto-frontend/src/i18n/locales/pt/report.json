@@ -608,6 +608,6 @@
   "cite": {
     "title": "Como citar",
     "intro": "A referência do software, com a versão utilizada nesta análise, é:",
-    "reference": "Sousa, Y. S. O. ({{year}}). IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina (Versão {{version}}) [Software]. https://iatexto.com.br"
+    "reference": "Sousa, Y. S. O. ({{year}}). IATexto: Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina (Versão {{version}}) [Software]. https://iatexto.com.br"
   }
 }

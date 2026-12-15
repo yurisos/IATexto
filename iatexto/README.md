@@ -27,7 +27,7 @@ This installs the API server, started with `iatexto-api` (http://127.0.0.1:8000)
 ### How to Cite
 If you use IATexto in your research or academic work, please cite it as follows:
 
-Sousa, Y. S. O. (year). *IATexto - Textual Data Analysis with Lexicometry and Machine Learning* (Version X.Y.Z) [Computer software]. https://iatexto.com.br
+Sousa, Y. S. O. (year). *IATexto: Textual Data Analysis with Lexicometry and Machine Learning* (Version X.Y.Z) [Computer software]. https://iatexto.com.br
 
 The reference with the year and the version in use already filled in is in the app, under **Settings › How to cite**, and at the end of the methodological report.
 
@@ -68,7 +68,7 @@ Isso instala o servidor da API, iniciado com `iatexto-api` (http://127.0.0.1:800
 ### Como Citar
 Se você utilizar o IATexto em sua pesquisa ou trabalho acadêmico, por favor, cite-o da seguinte forma:
 
-Sousa, Y. S. O. (ano). *IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina* (Versão X.Y.Z) [Software]. https://iatexto.com.br
+Sousa, Y. S. O. (ano). *IATexto: Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina* (Versão X.Y.Z) [Software]. https://iatexto.com.br
 
 A referência com o ano e a versão em uso já preenchidos está no app, em **Configurações › Como citar**, e no fim do relatório metodológico.
 

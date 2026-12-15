@@ -23,9 +23,9 @@ For noncommercial purposes:
 
 - **Attribution.** Appropriate credit, a link to the license and an indication of
   whether changes were made, if applicable. Credit form: *Sousa, Y. S. O. (2026).
-  Documentation for IATexto - Textual Data Analysis with Lexicometry and
+  Documentation for IATexto: Textual Data Analysis with Lexicometry and
   Machine Learning (Version 1.0.0-beta.1). Zenodo. CC BY-NC 4.0.
-  https://doi.org/10.5281/zenodo.25206428*
+  https://doi.org/10.5281/zenodo.25206427*
 - **NonCommercial.** The material cannot be used for purposes
   primarily intended for commercial advantage or monetary compensation (for
   example, in a course, book or product that is sold).

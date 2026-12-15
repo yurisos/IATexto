@@ -1,4 +1,4 @@
-# IATexto - Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina
+# IATexto: Análise de Dados Textuais com Lexicometria e Aprendizado de Máquina
 
 Português · [English](README.en.md) · [Español](README.es.md) · [Français](README.fr.md)
 
@@ -78,7 +78,7 @@ versões novas. Detalhes em [Privacidade](iatexto-docs/13-privacidade.md).
 Ao relatar uma análise, cite o software com a versão usada: parâmetros e
 procedimentos mudam entre versões.
 
-> Sousa, Y. S. O. (ano). *IATexto - Análise de Dados Textuais com
+> Sousa, Y. S. O. (ano). *IATexto: Análise de Dados Textuais com
 > Lexicometria e Aprendizado de Máquina* (Versão X.Y.Z) [Software].
 > https://iatexto.com.br
 

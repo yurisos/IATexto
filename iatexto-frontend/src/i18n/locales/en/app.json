@@ -244,7 +244,7 @@
     "howToCite": "How to cite",
     "citeSoftware": "Software",
     "citeVersion": "Version",
-    "citeTitle": "IATexto - Textual Data Analysis with Lexicometry and Machine Learning",
+    "citeTitle": "IATexto: Textual Data Analysis with Lexicometry and Machine Learning",
     "citeType": "Computer software",
     "umapWarmup": "Preload UMAP",
     "umapWarmupHint": "Prepares UMAP in the background when the app opens.",
